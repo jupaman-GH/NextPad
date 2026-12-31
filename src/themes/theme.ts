@@ -6,6 +6,7 @@ import {
   clampEditorOpacity,
   clampWindowOpacity,
   editorMaterialStyle,
+  frostedPanelStyle,
   materialStyle,
 } from '../lib/material';
 
@@ -411,6 +412,11 @@ export function applyThemeToDocument(theme: Theme, systemDark: boolean): void {
   }
   for (const [name, value] of Object.entries(
     editorMaterialStyle(material.editorTint || editor.bg, material.editorOpacity),
+  )) {
+    style.setProperty(name, value);
+  }
+  for (const [name, value] of Object.entries(
+    frostedPanelStyle(material.tint, material.opacity, material.editorOpacity),
   )) {
     style.setProperty(name, value);
   }

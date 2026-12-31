@@ -7,6 +7,8 @@ export type NativeMaterial = 'solid' | 'mica' | 'micaAlt' | 'acrylic';
 export const WINDOW_OPACITY_MIN = 0;
 /** El editor tiene un mínimo de cuerpo para que el texto se lea. */
 export const EDITOR_OPACITY_MIN = 0.3;
+/** Opacidad mínima del panel acrílico del editor de temas. */
+export const FROSTED_PANEL_MIN_OPACITY = 0.5;
 export const DEFAULT_EDITOR_OPACITY = 0.85;
 
 function clamp(value: number, min: number, max: number, fallback: number): number {
@@ -87,5 +89,23 @@ export function editorMaterialStyle(tint: string, editorOpacity: number): Record
     '--editor-opacity': String(safe),
     '--editor-surface-rgba': rgba,
     '--panel-surface-rgba': rgba,
+  };
+}
+
+/**
+ * Variables CSS del panel lateral acrílico (editor de temas). Es difuminado y
+ * siempre tiene al menos 50 % de cuerpo; sigue a los deslizadores de opacidad.
+ */
+export function frostedPanelStyle(
+  tint: string,
+  windowOpacity: number,
+  editorOpacity: number,
+): Record<string, string> {
+  const base = Math.max(clampWindowOpacity(windowOpacity), clampEditorOpacity(editorOpacity));
+  const alpha = FROSTED_PANEL_MIN_OPACITY + (1 - FROSTED_PANEL_MIN_OPACITY) * base;
+  const cardAlpha = Math.min(1, alpha + 0.2);
+  return {
+    '--theme-panel-rgba': hexToRgba(tint, alpha),
+    '--settings-card-rgba': hexToRgba(tint, cardAlpha),
   };
 }

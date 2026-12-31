@@ -775,7 +775,9 @@ body {
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px 12px;
-  background: var(--surface);
+  background: var(--theme-panel-rgba, var(--surface));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
   border-left: 1px solid var(--border);
   box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
   color: var(--text-primary);
@@ -1114,6 +1116,13 @@ body,
 :root[data-material='micaAlt'] .side-panel,
 :root[data-material='acrylic'] .side-panel,
 :root[data-material='diffuse'] .side-panel,
+:root[data-material='mica'] .editor-pane .cm-panels,
+:root[data-material='micaAlt'] .editor-pane .cm-panels,
+:root[data-material='acrylic'] .editor-pane .cm-panels,
+:root[data-material='diffuse'] .editor-pane .cm-panels {
+  background: var(--panel-surface-rgba);
+}
+
 :root[data-material='mica'] .theme-editor,
 :root[data-material='micaAlt'] .theme-editor,
 :root[data-material='acrylic'] .theme-editor,
@@ -1121,12 +1130,58 @@ body,
 :root[data-material='mica'] .settings-panel,
 :root[data-material='micaAlt'] .settings-panel,
 :root[data-material='acrylic'] .settings-panel,
-:root[data-material='diffuse'] .settings-panel,
-:root[data-material='mica'] .editor-pane .cm-panels,
-:root[data-material='micaAlt'] .editor-pane .cm-panels,
-:root[data-material='acrylic'] .editor-pane .cm-panels,
-:root[data-material='diffuse'] .editor-pane .cm-panels {
-  background: var(--panel-surface-rgba);
+:root[data-material='diffuse'] .settings-panel {
+  background: var(--theme-panel-rgba, var(--surface));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+:root[data-material='mica'] .theme-editor,
+:root[data-material='micaAlt'] .theme-editor,
+:root[data-material='acrylic'] .theme-editor,
+:root[data-material='diffuse'] .theme-editor {
+  border-left-color: var(--material-border-rgba);
+}
+
+:root[data-material='mica'] .settings-header,
+:root[data-material='micaAlt'] .settings-header,
+:root[data-material='acrylic'] .settings-header,
+:root[data-material='diffuse'] .settings-header {
+  background: var(--material-tint-rgba);
+  border-bottom-color: var(--material-border-rgba);
+}
+
+:root[data-material='mica'] .settings-panel .settings-group,
+:root[data-material='micaAlt'] .settings-panel .settings-group,
+:root[data-material='acrylic'] .settings-panel .settings-group,
+:root[data-material='diffuse'] .settings-panel .settings-group,
+:root[data-material='mica'] .settings-panel input[type='text'],
+:root[data-material='micaAlt'] .settings-panel input[type='text'],
+:root[data-material='acrylic'] .settings-panel input[type='text'],
+:root[data-material='diffuse'] .settings-panel input[type='text'],
+:root[data-material='mica'] .settings-panel input[type='number'],
+:root[data-material='micaAlt'] .settings-panel input[type='number'],
+:root[data-material='acrylic'] .settings-panel input[type='number'],
+:root[data-material='diffuse'] .settings-panel input[type='number'],
+:root[data-material='mica'] .settings-panel select,
+:root[data-material='micaAlt'] .settings-panel select,
+:root[data-material='acrylic'] .settings-panel select,
+:root[data-material='diffuse'] .settings-panel select,
+:root[data-material='mica'] .settings-panel textarea,
+:root[data-material='micaAlt'] .settings-panel textarea,
+:root[data-material='acrylic'] .settings-panel textarea,
+:root[data-material='diffuse'] .settings-panel textarea {
+  background: var(--settings-card-rgba, var(--surface));
+  border-color: var(--material-border-rgba);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+}
+
+:root[data-material='mica'] .settings-panel .settings-tab.active,
+:root[data-material='micaAlt'] .settings-panel .settings-tab.active,
+:root[data-material='acrylic'] .settings-panel .settings-tab.active,
+:root[data-material='diffuse'] .settings-panel .settings-tab.active {
+  background: color-mix(in srgb, var(--accent) 18%, var(--settings-card-rgba, var(--surface)));
 }
 
 /* Menú de la barra de título. */
@@ -1500,8 +1555,6 @@ body,
 
 :root[data-material-fallback='true'] .side-rail,
 :root[data-material-fallback='true'] .side-panel,
-:root[data-material-fallback='true'] .theme-editor,
-:root[data-material-fallback='true'] .settings-panel,
 :root[data-material-fallback='true'] .editor-pane .cm-panels {
   background: var(--surface);
 }

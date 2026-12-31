@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { editorMaterialStyle, hexToRgba, materialLabel, materialStyle, nativeMaterial } from './material';
+import { editorMaterialStyle, frostedPanelStyle, hexToRgba, materialLabel, materialStyle, nativeMaterial } from './material';
 import { BUILTIN_THEMES, applyThemeToDocument, resolveTheme } from '../themes/theme';
 
 describe('materiales de ventana', () => {
@@ -29,6 +29,15 @@ describe('materiales de ventana', () => {
   it('el tinte central usa el fondo del editor si está vacío y la opacidad baja hasta el 30 %', () => {
     expect(editorMaterialStyle('#AABBCC', 0.1)['--editor-surface-rgba']).toBe('rgba(170, 187, 204, 0.300)');
     expect(editorMaterialStyle('#AABBCC', 1)['--panel-surface-rgba']).toBe('rgba(170, 187, 204, 1.000)');
+  });
+
+  it('el panel del editor de temas es acrílico con al menos 50 % de cuerpo y sigue la opacidad', () => {
+    expect(frostedPanelStyle('#112233', 0, 0.3)['--theme-panel-rgba']).toBe('rgba(17, 34, 51, 0.650)');
+    expect(frostedPanelStyle('#112233', 0, 0.3)['--settings-card-rgba']).toBe('rgba(17, 34, 51, 0.850)');
+    expect(frostedPanelStyle('#112233', 1, 1)['--theme-panel-rgba']).toBe('rgba(17, 34, 51, 1.000)');
+    expect(frostedPanelStyle('#112233', 1, 1)['--settings-card-rgba']).toBe('rgba(17, 34, 51, 1.000)');
+    expect(frostedPanelStyle('#112233', 0.2, 0.85)['--theme-panel-rgba']).toBe('rgba(17, 34, 51, 0.925)');
+    expect(frostedPanelStyle('#112233', 0.2, 0.85)['--settings-card-rgba']).toBe('rgba(17, 34, 51, 1.000)');
   });
 
   it('aplica el material del tema como atributo del documento', () => {
