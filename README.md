@@ -1,50 +1,58 @@
 # NextPad
 
-Bloc de notas y editor de código de escritorio para Windows, hecho con **Tauri 2 + React 19 + TypeScript + Rust**.
+English | [Español](README.es.md)
 
-Este repositorio es la versión propia de NextPad. Toma como referencia funcional el fork de NotepadNext (C++/Qt) y sigue el plan de migración de [`PLAN.md`](PLAN.md).
+Desktop notepad and code editor for Windows, built with **Tauri 2 + React 19 + TypeScript + Rust**.
 
-## Estado actual: versión 0.8.0
+This repository is the own version of NextPad. It takes the NotepadNext fork (C++/Qt) as a functional reference and follows the migration plan in [`PLAN.md`](PLAN.md).
 
-- Esqueleto Tauri 2 + React 19 + TypeScript + Vite.
-- Núcleo Rust `crates/nextpad-core`: leer y guardar archivos con UTF-8/UTF-16, BOM, fin de línea y guardado atómico.
-- Ventana sin marco con barra de título propia (tema Sólido).
-- Abrir, guardar y guardar como `.txt`, con atajos `Ctrl+O`, `Ctrl+S` y `Ctrl+Shift+S`.
-- Instancia única: una segunda instancia enfoque la ventana abierta y le reenvía archivos.
-- Pruebas Rust y Vitest.
-- Barra de accesos rápidos, panel lateral persistente y actualización automática desde GitHub Releases.
+## Current status: version 0.8.0
 
-## Instalación y actualizaciones
+- Tauri 2 + React 19 + TypeScript + Vite skeleton.
+- Rust core `crates/nextpad-core`: read and save files with UTF-8/UTF-16, BOM, line endings and atomic save.
+- Frameless window with its own title bar (Solid theme).
+- Open, save and save as `.txt`, with shortcuts `Ctrl+O`, `Ctrl+S` and `Ctrl+Shift+S`.
+- Single instance: a second instance focuses the open window and forwards files to it.
+- Rust and Vitest tests.
+- Quick access toolbar, persistent side panel and automatic update from GitHub Releases.
 
-Descarga `NextPad_0.8.0_x64-setup.exe` en [Releases](https://github.com/jupaman-GH/NextPad/releases). La app comprueba al iniciar si hay una versión nueva y la instala en modo pasivo con barra de progreso. Para firmar una compilación nueva se necesita la clave privada del actualizador (`TAURI_SIGNING_PRIVATE_KEY`); no se guarda en el repositorio.
+## Install and updates
 
-## Requisitos
+Download `NextPad_0.8.0_x64-setup.exe` from [Releases](https://github.com/jupaman-GH/NextPad/releases). The app checks for a new version at start and installs it in passive mode with a progress bar. To sign a new build, you need the updater private key (`TAURI_SIGNING_PRIVATE_KEY`); it is not stored in the repository.
 
-- Node.js 20 o superior
-- Rust estable (MSVC en Windows)
-- WebView2 (viene con Windows 11 y Windows 10 actualizado)
+## Requirements
 
-## Desarrollo
+- Node.js 20 or higher
+- Stable Rust (MSVC on Windows)
+- WebView2 (comes with Windows 11 and updated Windows 10)
+
+## Development
 
 ```bash
 npm install
-npm run app:dev        # inicia Vite + Tauri en modo desarrollo
-npm run typecheck      # comprueba TypeScript
-npm run build          # compila el frontend
-npm test               # pruebas Vitest
+npm run app:dev        # starts Vite + Tauri in development mode
+npm run typecheck      # checks TypeScript
+npm run build          # builds the frontend
+npm test               # Vitest tests
 cargo test --manifest-path crates/nextpad-core/Cargo.toml
 ```
 
-## Estructura
+## Structure
 
 ```text
-src/                 interfaz React
-src-tauri/           capa Tauri, comandos y ventana
-crates/nextpad-core/ núcleo Rust de archivos
-docs/                decisiones y estado de fases
-PLAN.md              plan completo de migración
+src/                 React interface
+src-tauri/           Tauri layer, commands and window
+crates/nextpad-core/ Rust core for files
+docs/                decisions and phase status
+PLAN.md              full migration plan
 ```
 
-## Licencia
+## Donations
 
-GPL-3.0-o-later. Ver [`LICENSE`](LICENSE). NextPad deriva su comportamiento y sus datos de lenguajes de NotepadNext (GPL-3.0).
+I am developing several more pieces of software that try to make everyone's daily life easier. Every software under development will be free. Donating is the real way for every coin the developer receives to be because they truly deserve it, given voluntarily. THANK YOU!
+
+[![ko-fi](assets/ko-fi-logomark.png)](https://ko-fi.com/friezasama) BUY ME A COFFEE
+
+## License
+
+GPL-3.0-o-later. See [`LICENSE`](LICENSE). NextPad derives its behavior and its language data from NotepadNext (GPL-3.0).
