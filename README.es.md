@@ -51,7 +51,7 @@ PLAN.md              plan completo de migración
 
 Estoy desarrollando varios softwares mas que intentan facilitar la vida diaria de cada uno. Todos los softwares en desarrollo serán gratuitos. La donación es la verdadera forma de que cada moneda que recibe el desarrollador es por que realmente se lo merece por ser de manera voluntaria. GRACIAS!
 
-[![ko-fi](assets/ko-fi-logomark.png)](https://ko-fi.com/friezasama) BUY ME A COFFEE
+[![ko-fi](assets/ko-fi-logomark.webp)](https://ko-fi.com/friezasama) BUY ME A COFFEE
 
 ## Licencia
 

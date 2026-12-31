@@ -51,7 +51,7 @@ PLAN.md              full migration plan
 
 I am developing several more pieces of software that try to make everyone's daily life easier. Every software under development will be free. Donating is the real way for every coin the developer receives to be because they truly deserve it, given voluntarily. THANK YOU!
 
-[![ko-fi](assets/ko-fi-logomark.png)](https://ko-fi.com/friezasama) BUY ME A COFFEE
+[![ko-fi](assets/ko-fi-logomark.webp)](https://ko-fi.com/friezasama) BUY ME A COFFEE
 
 ## License
 
