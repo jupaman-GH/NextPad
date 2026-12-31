@@ -416,7 +416,7 @@ export function applyThemeToDocument(theme: Theme, systemDark: boolean): void {
     style.setProperty(name, value);
   }
   for (const [name, value] of Object.entries(
-    frostedPanelStyle(material.tint, material.opacity, material.editorOpacity),
+    frostedPanelStyle(material.editorTint || editor.bg, material.opacity, material.editorOpacity),
   )) {
     style.setProperty(name, value);
   }

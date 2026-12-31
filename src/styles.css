@@ -1147,7 +1147,7 @@ body,
 :root[data-material='micaAlt'] .settings-header,
 :root[data-material='acrylic'] .settings-header,
 :root[data-material='diffuse'] .settings-header {
-  background: var(--material-tint-rgba);
+  background: transparent;
   border-bottom-color: var(--material-border-rgba);
 }
 
