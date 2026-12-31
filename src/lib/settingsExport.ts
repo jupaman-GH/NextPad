@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import type { Settings } from './ipc';
 import { sanitizeSnippets } from './snippets';
 
@@ -65,6 +66,7 @@ export function mergeImportedSettings(fallback: Settings, raw: unknown): Setting
     sidebarWidth: num('sidebarWidth', fallback.sidebarWidth),
     showSidebar: bool('showSidebar', fallback.showSidebar),
     sidePanelOpen: bool('sidePanelOpen', fallback.sidePanelOpen),
+    language: str('language', fallback.language) === 'en' ? 'en' : 'es',
     workspace: str('workspace', fallback.workspace),
     minimap: bool('minimap', fallback.minimap),
     breadcrumb: bool('breadcrumb', fallback.breadcrumb),
@@ -86,14 +88,14 @@ export function parseSettingsExport(text: string, fallback: Settings): { setting
   try {
     parsed = JSON.parse(text);
   } catch {
-    throw new Error('El archivo de ajustes no es un JSON válido.');
+    throw new Error(t("El archivo de ajustes no es un JSON válido."));
   }
   if (!parsed || typeof parsed !== 'object') {
-    throw new Error('El archivo de ajustes está vacío o tiene un formato incorrecto.');
+    throw new Error(t("El archivo de ajustes está vacío o tiene un formato incorrecto."));
   }
   const data = parsed as Partial<SettingsExportFile>;
   if (data.format !== SETTINGS_EXPORT_FORMAT || typeof data.settings !== 'object' || data.settings === null) {
-    throw new Error('El archivo no es una exportación de ajustes de NextPad.');
+    throw new Error(t("El archivo no es una exportación de ajustes de NextPad."));
   }
   const themes = Array.isArray(data.themes) ? data.themes : [];
   return { settings: mergeImportedSettings(fallback, data.settings), themes };

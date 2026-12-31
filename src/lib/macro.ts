@@ -1,3 +1,4 @@
+import { t } from './i18n';
 export interface MacroStep {
   from: number;
   to: number;
@@ -28,7 +29,7 @@ export function parseMacros(raw: unknown): Macro[] {
     if (!id || seen.has(id)) {
       continue;
     }
-    const name = typeof record.name === 'string' && record.name.trim() ? record.name.trim().slice(0, 80) : `Macro ${result.length + 1}`;
+    const name = typeof record.name === 'string' && record.name.trim() ? record.name.trim().slice(0, 80) : t("Macro {0}", [result.length + 1]);
     seen.add(id);
     result.push({ id, name, steps: sanitizeSteps(record.steps) });
     if (result.length >= 200) {
@@ -42,15 +43,15 @@ export function parseMacros(raw: unknown): Macro[] {
 export function describeStep(step: MacroStep): string {
   const removed = step.to - step.from;
   if (removed > 0 && step.insert) {
-    return `Reemplazar ${removed} carácter(es)`;
+    return t("Reemplazar {0} carácter(es)", [removed]);
   }
   if (removed > 0) {
-    return `Borrar ${removed} carácter(es)`;
+    return t("Borrar {0} carácter(es)", [removed]);
   }
   if (step.insert) {
-    return 'Insertar texto';
+    return t("Insertar texto");
   }
-  return 'Sin cambio';
+  return t("Sin cambio");
 }
 
 /** Valida y normaliza una lista de pasos (posiciones no negativas y ordenadas). */
@@ -88,7 +89,7 @@ export function macroName(name: string, existing: Macro[]): string {
   if (trimmed) {
     return trimmed;
   }
-  const base = 'Macro';
+  const base = t("Macro");
   let index = existing.length + 1;
   const names = new Set(existing.map((item) => item.name.toLowerCase()));
   while (names.has(`${base} ${index}`.toLowerCase())) {
@@ -100,5 +101,5 @@ export function macroName(name: string, existing: Macro[]): string {
 /** Texto resumen para la barra de estado cuando se graba una macro. */
 export function recordingSummary(steps: MacroStep[]): string {
   const total = steps.reduce((sum, step) => sum + step.insert.length, 0);
-  return `${steps.length} paso(s) · ${total} carácter(es) insertado(s)`;
+  return t("{0} paso(s) · {1} carácter(es) insertado(s)", [steps.length, total]);
 }

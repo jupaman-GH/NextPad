@@ -42,6 +42,7 @@ export interface Settings {
   sidebarWidth: number;
   showSidebar: boolean;
   sidePanelOpen: boolean;
+  language: string;
   workspace: string;
   minimap: boolean;
   breadcrumb: boolean;

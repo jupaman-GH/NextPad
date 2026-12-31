@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { rankItems } from '../lib/fuzzy';
 import { baseNameOf } from '../lib/breadcrumb';
@@ -47,7 +48,7 @@ export function QuickOpen({ title, placeholder, initialQuery = '', items, load, 
       .catch(() => {
         if (!cancelled) {
           setAsyncItems([]);
-          setError('No se pudieron cargar los archivos.');
+          setError(t("No se pudieron cargar los archivos."));
         }
       });
     return () => {
@@ -102,7 +103,7 @@ export function QuickOpen({ title, placeholder, initialQuery = '', items, load, 
       >
         <div className="quick-header">
           <span>{title}</span>
-          <button type="button" className="quick-close" aria-label="Cerrar" onClick={onClose}>
+          <button type="button" className="quick-close" aria-label={t("Cerrar")} onClick={onClose}>
             ×
           </button>
         </div>
@@ -139,9 +140,9 @@ export function QuickOpen({ title, placeholder, initialQuery = '', items, load, 
           ))}
         </div>
         <div className="quick-footer">
-          <span>↑↓ moverse</span>
-          <span>Enter abrir</span>
-          <span>Esc cerrar</span>
+          <span>{t("↑↓ moverse")}</span>
+          <span>{t("Enter abrir")}</span>
+          <span>{t("Esc cerrar")}</span>
         </div>
       </div>
     </div>

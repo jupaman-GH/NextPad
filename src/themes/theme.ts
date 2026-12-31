@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { ROLES, type Language, type Role } from '../languages/types';
 import { languageLightColors } from '../languages/registry';
 import {
@@ -445,5 +446,5 @@ export function contrastRatio(foreground: string, background: string): number {
 export function contrastWarning(foreground: string, background: string): string | null {
   const ratio = contrastRatio(foreground, background);
   if (ratio >= 4.5) return null;
-  return `Contraste ${ratio.toFixed(2)}:1 (WCAG AA pide 4.5:1)`;
+  return t("Contraste {0}:1 (WCAG AA pide 4.5:1)", [ratio.toFixed(2)]);
 }

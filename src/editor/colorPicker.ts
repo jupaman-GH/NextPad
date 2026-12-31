@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import {
   Decoration,
   EditorView,
@@ -26,7 +27,7 @@ class ColorWidget extends WidgetType {
     const wrap = document.createElement('span');
     wrap.className = 'cm-color-swatch';
     wrap.style.setProperty('--swatch', this.match.hex);
-    wrap.title = `${this.match.hex} · clic para cambiar el color`;
+    wrap.title = t("{0} · clic para cambiar el color", [this.match.hex]);
     const match = this.match;
     wrap.addEventListener('mousedown', (event) => {
       event.preventDefault();
@@ -35,7 +36,7 @@ class ColorWidget extends WidgetType {
       input.type = 'color';
       input.className = 'cm-color-input';
       input.value = match.hex;
-      input.setAttribute('aria-label', `Cambiar color ${match.hex}`);
+      input.setAttribute('aria-label', t("Cambiar color {0}", [match.hex]));
       wrap.appendChild(input);
       input.addEventListener('change', () => {
         const replacement = colorReplacement(match, input.value);

@@ -128,6 +128,8 @@ pub struct Settings {
     pub show_sidebar: bool,
     /// Panel lateral desplegado (la barra de iconos se ve siempre que `show_sidebar` esté activo).
     pub side_panel_open: bool,
+    /// Idioma de la interfaz: `es` (español) o `en` (inglés).
+    pub language: String,
     /// Carpeta de trabajo abierta en el explorador.
     pub workspace: String,
     /// Minimapa visible en el editor.
@@ -171,6 +173,7 @@ impl Default for Settings {
             sidebar_width: 280,
             show_sidebar: true,
             side_panel_open: true,
+            language: "es".to_string(),
             workspace: String::new(),
             minimap: false,
             breadcrumb: true,
@@ -196,6 +199,11 @@ impl Settings {
             self.editor_font = "Cascadia Mono".to_string();
         }
         self.theme_id = sanitize_theme_id(&self.theme_id, &self.theme);
+        self.language = if self.language.trim().eq_ignore_ascii_case("en") {
+            "en".to_string()
+        } else {
+            "es".to_string()
+        };
         self.editor_font_size = self.editor_font_size.clamp(8, 48);
         self.tab_size = self.tab_size.clamp(1, 16);
         self.max_recent = self.max_recent.clamp(1, 50);
@@ -283,7 +291,12 @@ fn settings_path(root: &Path) -> PathBuf {
 pub fn load_settings(root: &Path) -> Result<Settings, String> {
     let path = settings_path(root);
     if !path.exists() {
-        return Ok(Settings::default());
+        // Primera ejecución: el instalador puede dejar el idioma elegido.
+        let mut settings = Settings::default();
+        if let Ok(text) = fs::read_to_string(root.join("installer-language.txt")) {
+            settings.language = text.trim().to_string();
+        }
+        return Ok(settings.sanitized());
     }
     let text = fs::read_to_string(&path)
         .map_err(|error| format!("No se pudieron leer los ajustes: {error}"))?;

@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import type { SearchHit, SearchOptions } from './ipc';
 
 export interface CompiledSearch {
@@ -48,7 +49,7 @@ export function compileSearch(query: string, options: SearchOptions): CompiledSe
   } catch (error) {
     return {
       regex: null,
-      error: error instanceof Error ? error.message : 'Expresión regular inválida.',
+      error: error instanceof Error ? error.message : t("Expresión regular inválida."),
     };
   }
 }

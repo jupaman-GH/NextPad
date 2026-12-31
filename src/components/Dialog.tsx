@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useEffect, useRef, type ReactNode } from 'react';
 
 const FOCUSABLE =
@@ -81,8 +82,8 @@ export function Dialog({ title, children, footer, onClose, width = 340 }: Props)
           <button
             type="button"
             className="dialog-close"
-            aria-label={`Cerrar ${title}`}
-            title="Cerrar (Escape)"
+            aria-label={t("Cerrar {0}", [title])}
+            title={t("Cerrar (Escape)")}
             onClick={onClose}
           >
             <svg viewBox="0 0 10 10" aria-hidden="true">

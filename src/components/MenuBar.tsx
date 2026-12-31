@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useEffect, useRef, useState } from 'react';
 
 export interface MenuEntry {
@@ -45,7 +46,7 @@ export function MenuBar({ menus }: Props) {
   }, [openId]);
 
   return (
-    <div className="menubar" role="menubar" aria-label="Menú principal" ref={barRef}>
+    <div className="menubar" role="menubar" aria-label={t("Menú principal")} ref={barRef}>
       {menus.map((menu) => {
         const open = openId === menu.id;
         return (

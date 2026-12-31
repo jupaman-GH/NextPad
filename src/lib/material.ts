@@ -1,3 +1,4 @@
+import { t } from './i18n';
 /** Utilidades de materiales de ventana y colores RGBA para la interfaz. */
 
 export type NativeMaterial = 'solid' | 'mica' | 'micaAlt' | 'acrylic';
@@ -44,11 +45,11 @@ export function materialLabel(material: string): string {
     case 'micaAlt':
       return 'Mica Alt';
     case 'acrylic':
-      return 'Acrílico';
+      return t("Acrílico");
     case 'diffuse':
-      return 'Difuso';
+      return t("Difuso");
     default:
-      return 'Sólido';
+      return t("Sólido");
   }
 }
 

@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useMemo } from 'react';
 import { diffLines } from '../lib/diff';
 import { Dialog } from './Dialog';
@@ -16,16 +17,16 @@ export function DiffView({ leftTitle, rightTitle, leftText, rightText, onClose }
 
   return (
     <Dialog
-      title="Comparar archivos"
+      title={t("Comparar archivos")}
       width={900}
       onClose={onClose}
       footer={
         <button type="button" className="primary" onClick={onClose}>
-          Cerrar
+          {t("Cerrar")}
         </button>
       }
     >
-      <div className="diff-view" aria-label="Diferencias entre archivos">
+      <div className="diff-view" aria-label={t("Diferencias entre archivos")}>
         <div className="diff-head">
           <div className="diff-title" title={leftTitle}>
             <span className="diff-tag left">A</span>
@@ -39,14 +40,14 @@ export function DiffView({ leftTitle, rightTitle, leftText, rightText, onClose }
         <div className="diff-summary">
           {result.changed ? (
             <>
-              <span className="diff-stat add">+{result.added} añadidas</span>
-              <span className="diff-stat del">−{result.removed} eliminadas</span>
+              <span className="diff-stat add">+{result.added} {t("añadidas")}</span>
+              <span className="diff-stat del">−{result.removed} {t("eliminadas")}</span>
             </>
           ) : (
-            <span className="diff-stat same">Los archivos son idénticos.</span>
+            <span className="diff-stat same">{t("Los archivos son idénticos.")}</span>
           )}
         </div>
-        <div className="diff-body" role="table" aria-label="Líneas comparadas">
+        <div className="diff-body" role="table" aria-label={t("Líneas comparadas")}>
           {result.lines.map((line, position) => (
             <div key={position} className={`diff-row ${line.type}`} role="row">
               <span className="diff-sign" aria-hidden="true">

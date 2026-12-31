@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import type { KeyboardEvent } from 'react';
 
 export interface FindPatch {
@@ -68,13 +69,13 @@ export function FindReplaceBar(props: Props) {
   const counter = props.error
     ? props.error
     : props.count === 0
-      ? 'Sin resultados'
-      : `${props.index + 1} de ${props.count}`;
+      ? t("Sin resultados")
+      : t("{0} de {1}", [props.index + 1, props.count]);
 
   return (
     <section
       className={`find-bar ${props.mode}`}
-      aria-label={props.mode === 'quick' ? 'Búsqueda rápida' : 'Buscar y reemplazar'}
+      aria-label={props.mode === 'quick' ? t("Búsqueda rápida") : t("Buscar y reemplazar")}
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
           event.preventDefault();
@@ -89,17 +90,17 @@ export function FindReplaceBar(props: Props) {
           className="find-input"
           type="text"
           value={props.query}
-          placeholder="Buscar…"
-          aria-label="Texto a buscar"
+          placeholder={t("Buscar…")}
+          aria-label={t("Texto a buscar")}
           onChange={(event) => props.onChange({ query: event.target.value })}
           onKeyDown={onFindKeyDown}
         />
-        <div className="find-toggles" role="group" aria-label="Opciones de búsqueda">
+        <div className="find-toggles" role="group" aria-label={t("Opciones de búsqueda")}>
           <button
             type="button"
             className={`find-toggle ${props.caseSensitive ? 'active' : ''}`}
             aria-pressed={props.caseSensitive}
-            title="Distinguir mayúsculas y minúsculas"
+            title={t("Distinguir mayúsculas y minúsculas")}
             onClick={() => props.onChange({ caseSensitive: !props.caseSensitive })}
           >
             Aa
@@ -108,7 +109,7 @@ export function FindReplaceBar(props: Props) {
             type="button"
             className={`find-toggle ${props.regex ? 'active' : ''}`}
             aria-pressed={props.regex}
-            title="Expresión regular"
+            title={t("Expresión regular")}
             onClick={() => props.onChange({ regex: !props.regex })}
           >
             .*
@@ -117,7 +118,7 @@ export function FindReplaceBar(props: Props) {
             type="button"
             className={`find-toggle ${props.wholeWord ? 'active' : ''}`}
             aria-pressed={props.wholeWord}
-            title="Palabra completa"
+            title={t("Palabra completa")}
             onClick={() => props.onChange({ wholeWord: !props.wholeWord })}
           >
             W
@@ -126,7 +127,7 @@ export function FindReplaceBar(props: Props) {
             type="button"
             className={`find-toggle ${props.selectionOnly ? 'active' : ''}`}
             aria-pressed={props.selectionOnly}
-            title="Buscar solo en la selección"
+            title={t("Buscar solo en la selección")}
             onClick={() => props.onChange({ selectionOnly: !props.selectionOnly })}
           >
             Sel
@@ -135,7 +136,7 @@ export function FindReplaceBar(props: Props) {
             type="button"
             className={`find-toggle ${props.wrap ? 'active' : ''}`}
             aria-pressed={props.wrap}
-            title="Envolver al llegar al final"
+            title={t("Envolver al llegar al final")}
             onClick={() => props.onChange({ wrap: !props.wrap })}
           >
             ↻
@@ -144,7 +145,7 @@ export function FindReplaceBar(props: Props) {
             type="button"
             className={`find-toggle ${props.backwards ? 'active' : ''}`}
             aria-pressed={props.backwards}
-            title="Buscar hacia atrás"
+            title={t("Buscar hacia atrás")}
             onClick={() => props.onChange({ backwards: !props.backwards })}
           >
             ↑
@@ -157,18 +158,18 @@ export function FindReplaceBar(props: Props) {
         >
           {counter}
         </span>
-        <button type="button" className="find-button" title="Anterior (Shift+Enter)" onClick={props.onPrev}>
+        <button type="button" className="find-button" title={t("Anterior (Shift+Enter)")} onClick={props.onPrev}>
           ↑
         </button>
-        <button type="button" className="find-button" title="Siguiente (Enter)" onClick={props.onNext}>
+        <button type="button" className="find-button" title={t("Siguiente (Enter)")} onClick={props.onNext}>
           ↓
         </button>
         {props.mode === 'quick' && (
-          <button type="button" className="find-button text" title="Abrir Buscar y reemplazar (Ctrl+H)" onClick={props.onExpand}>
-            Reemplazar…
+          <button type="button" className="find-button text" title={t("Abrir Buscar y reemplazar (Ctrl+H)")} onClick={props.onExpand}>
+            {t("Reemplazar…")}
           </button>
         )}
-        <button type="button" className="find-close" aria-label="Cerrar búsqueda" title="Cerrar (Esc)" onClick={props.onClose}>
+        <button type="button" className="find-close" aria-label={t("Cerrar búsqueda")} title={t("Cerrar (Esc)")} onClick={props.onClose}>
           ×
         </button>
       </div>
@@ -179,34 +180,34 @@ export function FindReplaceBar(props: Props) {
             className="find-input"
             type="text"
             value={props.replacement}
-            placeholder="Reemplazar con…"
-            aria-label="Texto de reemplazo"
+            placeholder={t("Reemplazar con…")}
+            aria-label={t("Texto de reemplazo")}
             onChange={(event) => props.onChange({ replacement: event.target.value })}
             onKeyDown={onReplaceKeyDown}
           />
           <button type="button" className="find-button text" onClick={props.onReplace} disabled={props.count === 0}>
-            Reemplazar
+            {t("Reemplazar")}
           </button>
           <button type="button" className="find-button text" onClick={props.onReplaceAll} disabled={props.count === 0}>
-            Reemplazar todo
+            {t("Reemplazar todo")}
           </button>
           <button
             type="button"
             className="find-button text"
-            title="Reemplazar todo en las pestañas abiertas (se puede deshacer en cada una)"
+            title={t("Reemplazar todo en las pestañas abiertas (se puede deshacer en cada una)")}
             onClick={props.onReplaceTabs}
             disabled={!props.query}
           >
-            En pestañas
+            {t("En pestañas")}
           </button>
           <button
             type="button"
             className="find-button text"
-            title={props.hasWorkspace ? 'Reemplazar todo en los archivos de la carpeta' : 'Abre una carpeta para reemplazar en ella'}
+            title={props.hasWorkspace ? t("Reemplazar todo en los archivos de la carpeta") : t("Abre una carpeta para reemplazar en ella")}
             onClick={props.onReplaceFolder}
             disabled={!props.hasWorkspace || !props.query}
           >
-            En carpeta…
+            {t("En carpeta…")}
           </button>
         </div>
       )}

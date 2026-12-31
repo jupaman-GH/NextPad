@@ -154,6 +154,7 @@
     "windows": {
       "nsis": {
         "installMode": "currentUser",
+        "displayLanguageSelector": true,
         "installerHooks": "nsis/installer-hooks.nsh",
         "languages": [
           "Spanish",

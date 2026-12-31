@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { RangeSetBuilder, StateEffect, StateField } from '@codemirror/state';
 import { Decoration, EditorView, ViewPlugin, type DecorationSet, type ViewUpdate } from '@codemirror/view';
 
@@ -30,13 +31,13 @@ function buildDecorations(view: EditorView): DecorationSet {
   const builder = new RangeSetBuilder<Decoration>();
   const marks: Array<{ line: number; cls: string; title: string }> = [];
   for (const line of changes.added) {
-    marks.push({ line, cls: 'cm-git-added', title: 'Añadido en Git' });
+    marks.push({ line, cls: 'cm-git-added', title: t("Añadido en Git") });
   }
   for (const line of changes.modified) {
-    marks.push({ line, cls: 'cm-git-modified', title: 'Modificado en Git' });
+    marks.push({ line, cls: 'cm-git-modified', title: t("Modificado en Git") });
   }
   for (const line of changes.deletedAt) {
-    marks.push({ line, cls: 'cm-git-deleted', title: 'Línea eliminada en Git' });
+    marks.push({ line, cls: 'cm-git-deleted', title: t("Línea eliminada en Git") });
   }
   marks.sort((a, b) => a.line - b.line);
   const seen = new Set<number>();

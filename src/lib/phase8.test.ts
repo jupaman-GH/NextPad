@@ -26,6 +26,7 @@ const baseSettings: Settings = {
   sidebarWidth: 280,
   showSidebar: true,
   sidePanelOpen: true,
+  language: 'es',
   workspace: '',
   minimap: false,
   breadcrumb: true,

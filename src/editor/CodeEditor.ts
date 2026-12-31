@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import {
   Annotation,
   Compartment,
@@ -320,7 +321,7 @@ export class EditorManager {
           from: problem.from,
           to: Math.max(problem.from, Math.min(problem.to, view.state.doc.length)),
           severity: problem.severity,
-          message: `${problem.message} (línea ${problem.line}, columna ${problem.column})`,
+          message: t("{0} (línea {1}, columna {2})", [problem.message, problem.line, problem.column]),
         }));
         return diagnostics;
       },

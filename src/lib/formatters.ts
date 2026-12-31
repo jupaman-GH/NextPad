@@ -1,3 +1,4 @@
+import { t } from './i18n';
 export type FormatterMode = 'stdin' | 'file';
 
 export interface FormatterDef {
@@ -190,9 +191,9 @@ export async function resolveFormatter(
 /** Mensaje cuando no hay formateador para el lenguaje indicado. */
 export function missingFormatterMessage(languageName: string, def: FormatterDef | undefined): string {
   if (def) {
-    return `No se encontró ${def.name}. Instálalo o escribe su ruta en Ajustes → Formateadores.`;
+    return t("No se encontró {0}. Instálalo o escribe su ruta en Ajustes → Formateadores.", [def.name]);
   }
-  return `No hay formateador registrado para ${languageName}.`;
+  return t("No hay formateador registrado para {0}.", [languageName]);
 }
 
 /**
@@ -215,7 +216,7 @@ export async function formatText(
   if (text.length > MAX_FORMAT_CHARS) {
     return {
       ok: false,
-      reason: `El texto supera los ${MAX_FORMAT_CHARS.toLocaleString('es')} caracteres; no se formateó.`,
+      reason: t("El texto supera los {0} caracteres; no se formateó.", [MAX_FORMAT_CHARS.toLocaleString('es')]),
     };
   }
   if (options.selection) {
@@ -223,7 +224,7 @@ export async function formatText(
     if (selectionDefs.length === 0) {
       return {
         ok: false,
-        reason: `${candidates[0].name} no admite formatear solo la selección; usa «Formatear documento».`,
+        reason: t("{0} no admite formatear solo la selección; usa «Formatear documento».", [candidates[0].name]),
       };
     }
     candidates.splice(0, candidates.length, ...selectionDefs);
@@ -249,11 +250,11 @@ export async function formatText(
       timeoutMs: FORMAT_TIMEOUT_MS,
     });
     if (response.code !== 0) {
-      const detail = response.stderr || `código ${response.code}`;
-      return { ok: false, reason: `${def.name} falló: ${detail}` };
+      const detail = response.stderr || t("código {0}", [response.code]);
+      return { ok: false, reason: t("{0} falló: {1}", [def.name, detail]) };
     }
     if (def.mode === 'stdin' && response.output === '') {
-      return { ok: false, reason: `${def.name} no devolvió texto formateado.` };
+      return { ok: false, reason: t("{0} no devolvió texto formateado.", [def.name]) };
     }
     return { ok: true, text: response.output, tool: def.name, unchanged: response.output === text };
   } catch (error) {

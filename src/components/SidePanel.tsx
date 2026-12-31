@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useMemo, type PointerEvent as ReactPointerEvent } from 'react';
 import { baseNameOf, parentFolder } from '../lib/breadcrumb';
 import type { FolderNode, SearchHit } from '../lib/ipc';
@@ -94,7 +95,7 @@ function TreeNodes({
             )}
             {node.isDir && isOpen && children.length === 0 && (
               <div className="tree-empty" style={{ paddingLeft: 22 + depth * 14 }}>
-                Carpeta vacía
+                {t("Carpeta vacía")}
               </div>
             )}
           </div>
@@ -105,10 +106,10 @@ function TreeNodes({
 }
 
 const SIDE_TABS: [SidePanelTab, string][] = [
-  ['explorer', 'Explorador'],
-  ['search', 'Búsqueda'],
-  ['outline', 'Esquema'],
-  ['preview', 'Vista previa'],
+  ['explorer', t("Explorador")],
+  ['search', t("Búsqueda")],
+  ['outline', t("Esquema")],
+  ['preview', t("Vista previa")],
 ];
 
 function SideIcon({ tab }: { tab: SidePanelTab }) {
@@ -161,7 +162,7 @@ export function SidePanel(props: Props) {
     <>
       <nav
         className={`side-rail ${props.open ? '' : 'closed'}`}
-        aria-label="Vistas laterales"
+        aria-label={t("Vistas laterales")}
       >
         {SIDE_TABS.map(([id, label]) => {
           const active = props.open && props.tab === id;
@@ -172,7 +173,7 @@ export function SidePanel(props: Props) {
               className={`side-rail-button ${active ? 'active' : ''}`}
               aria-label={label}
               aria-pressed={active}
-              title={active ? `Ocultar ${label.toLowerCase()}` : label}
+              title={active ? t("Ocultar {0}", [label.toLowerCase()]) : label}
               onClick={() => props.onToggleTab(id)}
             >
               <SideIcon tab={id} />
@@ -183,14 +184,14 @@ export function SidePanel(props: Props) {
 
       {props.open && (
       <>
-      <aside className="side-panel" style={{ width: props.width }} aria-label="Panel lateral">
+      <aside className="side-panel" style={{ width: props.width }} aria-label={t("Panel lateral")}>
         <div className="side-header">
           <span>{activeLabel}</span>
           <button
             type="button"
             className="side-close"
-            aria-label="Ocultar panel lateral"
-            title="Ocultar panel lateral"
+            aria-label={t("Ocultar panel lateral")}
+            title={t("Ocultar panel lateral")}
             onClick={props.onClose}
           >
             ×
@@ -198,22 +199,22 @@ export function SidePanel(props: Props) {
         </div>
 
         {props.tab === 'explorer' && (
-          <div className="side-body" role="tabpanel" aria-label="Explorador de carpeta">
+          <div className="side-body" role="tabpanel" aria-label={t("Explorador de carpeta")}>
             <div className="side-actions">
               <button type="button" onClick={props.onPickFolder}>
-                Abrir carpeta…
+                {t("Abrir carpeta…")}
               </button>
               <button type="button" onClick={props.onRefresh} disabled={!props.workspace || props.treeLoading}>
-                Actualizar
+                {t("Actualizar")}
               </button>
             </div>
             {!props.workspace && (
-              <p className="side-hint">Abre una carpeta para ver sus archivos y abrirlos con un clic.</p>
+              <p className="side-hint">{t("Abre una carpeta para ver sus archivos y abrirlos con un clic.")}</p>
             )}
             {props.workspace && <div className="side-path">{props.workspace}</div>}
-            {props.treeLoading && <p className="side-hint">Leyendo carpeta…</p>}
+            {props.treeLoading && <p className="side-hint">{t("Leyendo carpeta…")}</p>}
             {props.workspace && !props.treeLoading && props.tree.length === 0 && (
-              <p className="side-hint">La carpeta está vacía o no tiene archivos visibles.</p>
+              <p className="side-hint">{t("La carpeta está vacía o no tiene archivos visibles.")}</p>
             )}
             <div className="tree" role="tree">
               <TreeNodes
@@ -228,7 +229,7 @@ export function SidePanel(props: Props) {
         )}
 
         {props.tab === 'search' && (
-          <div className="side-body" role="tabpanel" aria-label="Búsqueda en la carpeta">
+          <div className="side-body" role="tabpanel" aria-label={t("Búsqueda en la carpeta")}>
             <form
               className="side-search"
               onSubmit={(event) => {
@@ -238,18 +239,18 @@ export function SidePanel(props: Props) {
             >
               <select
                 className="side-scope"
-                aria-label="Dónde buscar"
+                aria-label={t("Dónde buscar")}
                 value={props.searchScope}
                 onChange={(event) => props.onSearchScope(event.target.value as 'folder' | 'tabs')}
               >
-                <option value="folder">Carpeta</option>
-                <option value="tabs">Pestañas abiertas</option>
+                <option value="folder">{t("Carpeta")}</option>
+                <option value="tabs">{t("Pestañas abiertas")}</option>
               </select>
               <input
                 type="text"
                 value={props.searchQuery}
-                placeholder={props.searchScope === 'tabs' ? 'Buscar en las pestañas…' : 'Buscar en la carpeta…'}
-                aria-label="Texto a buscar"
+                placeholder={props.searchScope === 'tabs' ? t("Buscar en las pestañas…") : t("Buscar en la carpeta…")}
+                aria-label={t("Texto a buscar")}
                 onChange={(event) => props.onSearchQuery(event.target.value)}
               />
               <div className="side-options">
@@ -259,7 +260,7 @@ export function SidePanel(props: Props) {
                     checked={props.searchCase}
                     onChange={(event) => props.onSearchCase(event.target.checked)}
                   />
-                  Mayúsculas
+                  {t("Mayúsculas")}
                 </label>
                 <label className="side-check">
                   <input
@@ -275,15 +276,15 @@ export function SidePanel(props: Props) {
                     checked={props.searchWholeWord}
                     onChange={(event) => props.onSearchWholeWord(event.target.checked)}
                   />
-                  Palabra completa
+                  {t("Palabra completa")}
                 </label>
               </div>
               <input
                 type="text"
                 value={props.searchExtensions}
-                placeholder="Extensiones: rs, ts, md (vacío = todas)"
-                aria-label="Filtro de extensiones"
-                title="Extensiones separadas por comas; vacío busca en todos los archivos"
+                placeholder={t("Extensiones: rs, ts, md (vacío = todas)")}
+                aria-label={t("Filtro de extensiones")}
+                title={t("Extensiones separadas por comas; vacío busca en todos los archivos")}
                 onChange={(event) => props.onSearchExtensions(event.target.value)}
               />
               <button
@@ -294,34 +295,34 @@ export function SidePanel(props: Props) {
                   props.searching
                 }
               >
-                {props.searching ? 'Buscando…' : 'Buscar'}
+                {props.searching ? t("Buscando…") : t("Buscar")}
               </button>
             </form>
             {props.searchScope === 'folder' && !props.workspace && (
-              <p className="side-hint">Abre una carpeta en el Explorador para buscar en ella.</p>
+              <p className="side-hint">{t("Abre una carpeta en el Explorador para buscar en ella.")}</p>
             )}
             {props.searchHits === null && (
               <p className="side-hint">
                 {props.searchScope === 'tabs'
-                  ? 'Escribe un texto y pulsa Buscar para revisar las pestañas abiertas.'
-                  : 'Escribe un texto y pulsa Buscar.'}
+                  ? t("Escribe un texto y pulsa Buscar para revisar las pestañas abiertas.")
+                  : t("Escribe un texto y pulsa Buscar.")}
               </p>
             )}
             {props.searchHits !== null && props.searchHits.length === 0 && (
-              <p className="side-hint">Sin resultados.</p>
+              <p className="side-hint">{t("Sin resultados.")}</p>
             )}
             {props.searchHits !== null && props.searchHits.length > 0 && (
               <div className="search-results">
                 <div className="search-count">
-                  {props.searchHits.length} resultado(s) en {hitsByFile.length}{' '}
-                  {props.searchScope === 'tabs' ? 'pestaña(s)' : 'archivo(s)'}
+                  {props.searchHits.length} {t("resultado(s) en")} {hitsByFile.length}{' '}
+                  {props.searchScope === 'tabs' ? t("pestaña(s)") : 'archivo(s)'}
                 </div>
                 {hitsByFile.map((group) => (
                   <div key={group.key} className="search-file">
                     <div className="search-file-name" title={group.path || group.key}>
-                      {group.path ? baseNameOf(group.path) : 'Sin título'}
+                      {group.path ? baseNameOf(group.path) : t("Sin título")}
                       <span className="search-file-dir">
-                        {group.path ? parentFolder(group.path) : 'pestaña abierta'}
+                        {group.path ? parentFolder(group.path) : t("pestaña abierta")}
                       </span>
                     </div>
                     {group.hits.map((hit) => (
@@ -329,11 +330,11 @@ export function SidePanel(props: Props) {
                         key={`${hit.path}:${hit.tabId ?? ''}:${hit.line}:${hit.column}`}
                         type="button"
                         className="search-hit"
-                        title={`${hit.path || 'Sin título'}:${hit.line}:${hit.column}`}
+                        title={`${hit.path || t("Sin título")}:${hit.line}:${hit.column}`}
                         onClick={() => props.onOpenHit(hit)}
                       >
                         <span className="search-line">{hit.line}</span>
-                        <span className="search-preview">{hit.preview || '(línea vacía)'}</span>
+                        <span className="search-preview">{hit.preview || t("(línea vacía)")}</span>
                       </button>
                     ))}
                   </div>
@@ -344,15 +345,15 @@ export function SidePanel(props: Props) {
         )}
 
         {props.tab === 'preview' && (
-          <div className="side-body" role="tabpanel" aria-label="Vista previa de Markdown">
-            {!props.hasDocument && <p className="side-hint">No hay documento activo.</p>}
+          <div className="side-body" role="tabpanel" aria-label={t("Vista previa de Markdown")}>
+            {!props.hasDocument && <p className="side-hint">{t("No hay documento activo.")}</p>}
             {props.hasDocument && !props.previewAvailable && (
-              <p className="side-hint">La vista previa está disponible para documentos Markdown.</p>
+              <p className="side-hint">{t("La vista previa está disponible para documentos Markdown.")}</p>
             )}
             {props.hasDocument && props.previewAvailable && (
               <article
                 className="markdown-preview"
-                aria-label="Vista previa del documento"
+                aria-label={t("Vista previa del documento")}
                 dangerouslySetInnerHTML={{ __html: props.previewHtml }}
               />
             )}
@@ -360,10 +361,10 @@ export function SidePanel(props: Props) {
         )}
 
         {props.tab === 'outline' && (
-          <div className="side-body" role="tabpanel" aria-label="Esquema del documento">
-            {!props.hasDocument && <p className="side-hint">No hay documento activo.</p>}
+          <div className="side-body" role="tabpanel" aria-label={t("Esquema del documento")}>
+            {!props.hasDocument && <p className="side-hint">{t("No hay documento activo.")}</p>}
             {props.hasDocument && props.outline.length === 0 && (
-              <p className="side-hint">Este lenguaje no tiene un esquema de símbolos.</p>
+              <p className="side-hint">{t("Este lenguaje no tiene un esquema de símbolos.")}</p>
             )}
             <div className="outline-list">
               {props.outline.map((item, position) => (
@@ -372,7 +373,7 @@ export function SidePanel(props: Props) {
                   type="button"
                   className="outline-row"
                   style={{ paddingLeft: 8 + (item.level - 1) * 14 }}
-                  title={`Línea ${item.line}`}
+                  title={t("Línea {0}", [item.line])}
                   onClick={() => props.onGoToLine(item.line)}
                 >
                   <span className={`outline-kind ${item.kind}`}>{item.kind[0].toUpperCase()}</span>
@@ -388,8 +389,8 @@ export function SidePanel(props: Props) {
         className="side-resizer"
         role="separator"
         aria-orientation="vertical"
-        aria-label="Redimensionar panel lateral"
-        title="Arrastrar para cambiar el ancho"
+        aria-label={t("Redimensionar panel lateral")}
+        title={t("Arrastrar para cambiar el ancho")}
         onPointerDown={props.onResizeStart}
       />
       </>

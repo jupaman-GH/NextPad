@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useEffect, useState } from 'react';
 import { Dialog } from './Dialog';
 import { describeStep, type Macro, type MacroStep } from '../lib/macro';
@@ -88,43 +89,43 @@ export function MacrosDialog({
   const footer = (
     <>
       <button type="button" onClick={onImport}>
-        Importar JSON…
+        {t("Importar JSON…")}
       </button>
       <button type="button" onClick={onExport} disabled={macros.length === 0}>
-        Exportar JSON…
+        {t("Exportar JSON…")}
       </button>
       <span className="spacer" />
       <button type="button" className="primary" onClick={onClose}>
-        Cerrar
+        {t("Cerrar")}
       </button>
     </>
   );
 
   return (
-    <Dialog title="Macros" width={760} onClose={onClose} footer={footer}>
+    <Dialog title={t("Macros")} width={760} onClose={onClose} footer={footer}>
       <div className="macros-view">
         <div className="macros-toolbar">
           {recording ? (
             <button type="button" className="danger" onClick={onStopRecord}>
-              Detener grabación
+              {t("Detener grabación")}
             </button>
           ) : (
             <button type="button" className="primary" onClick={onRecord}>
-              ● Grabar nueva macro
+              {t("● Grabar nueva macro")}
             </button>
           )}
           <span className="macros-hint">
             {recording
-              ? 'Grabando: edita el documento y pulsa «Detener grabación».'
-              : 'Una macro guarda los cambios de texto que hagas mientras grabas.'}
+              ? t("Grabando: edita el documento y pulsa «Detener grabación».")
+              : t("Una macro guarda los cambios de texto que hagas mientras grabas.")}
           </span>
         </div>
         {macros.length === 0 && (
-          <p className="side-hint">No hay macros guardadas. Graba una o importa un archivo JSON.</p>
+          <p className="side-hint">{t("No hay macros guardadas. Graba una o importa un archivo JSON.")}</p>
         )}
         {macros.length > 0 && (
           <div className="macros-layout">
-            <div className="macros-list" role="listbox" aria-label="Macros guardadas">
+            <div className="macros-list" role="listbox" aria-label={t("Macros guardadas")}>
               {macros.map((macro) => (
                 <button
                   key={macro.id}
@@ -135,7 +136,7 @@ export function MacrosDialog({
                   onClick={() => setSelectedId(macro.id)}
                 >
                   <span className="macro-name">{macro.name}</span>
-                  <span className="macro-count">{macro.steps.length} paso(s)</span>
+                  <span className="macro-count">{macro.steps.length} {t("paso(s)")}</span>
                 </button>
               ))}
             </div>
@@ -143,7 +144,7 @@ export function MacrosDialog({
               <div className="macro-editor">
                 <div className="macro-header">
                   <label>
-                    Nombre
+                    {t("Nombre")}
                     <input
                       type="text"
                       value={selected.name}
@@ -162,22 +163,22 @@ export function MacrosDialog({
                     disabled={selected.steps.length === 0}
                     onClick={() => onPlay(selected)}
                   >
-                    ▶ Reproducir
+                    {t("▶ Reproducir")}
                   </button>
                   <button type="button" className="danger" onClick={() => deleteMacro(selected.id)}>
-                    Eliminar
+                    {t("Eliminar")}
                   </button>
                 </div>
-                <div className="macro-steps" role="table" aria-label="Pasos de la macro">
+                <div className="macro-steps" role="table" aria-label={t("Pasos de la macro")}>
                   {selected.steps.length === 0 && (
-                    <p className="side-hint">Esta macro no tiene pasos. Añade uno o graba otra.</p>
+                    <p className="side-hint">{t("Esta macro no tiene pasos. Añade uno o graba otra.")}</p>
                   )}
                   {selected.steps.map((step, index) => (
                     <div key={index} className="macro-step" role="row">
                       <span className="macro-step-index">{index + 1}</span>
                       <span className="macro-step-kind">{describeStep(step)}</span>
                       <label className="macro-step-field">
-                        Desde
+                        {t("Desde")}
                         <input
                           type="number"
                           min={0}
@@ -190,7 +191,7 @@ export function MacrosDialog({
                         />
                       </label>
                       <label className="macro-step-field">
-                        Hasta
+                        {t("Hasta")}
                         <input
                           type="number"
                           min={0}
@@ -203,7 +204,7 @@ export function MacrosDialog({
                         />
                       </label>
                       <label className="macro-step-field grow">
-                        Texto
+                        {t("Texto")}
                         <input
                           type="text"
                           value={step.insert}
@@ -215,8 +216,8 @@ export function MacrosDialog({
                       <div className="macro-step-actions">
                         <button
                           type="button"
-                          title="Subir paso"
-                          aria-label="Subir paso"
+                          title={t("Subir paso")}
+                          aria-label={t("Subir paso")}
                           disabled={index === 0}
                           onClick={() => moveStep(selected.id, index, -1)}
                         >
@@ -224,8 +225,8 @@ export function MacrosDialog({
                         </button>
                         <button
                           type="button"
-                          title="Bajar paso"
-                          aria-label="Bajar paso"
+                          title={t("Bajar paso")}
+                          aria-label={t("Bajar paso")}
                           disabled={index === selected.steps.length - 1}
                           onClick={() => moveStep(selected.id, index, 1)}
                         >
@@ -233,8 +234,8 @@ export function MacrosDialog({
                         </button>
                         <button
                           type="button"
-                          title="Quitar paso"
-                          aria-label="Quitar paso"
+                          title={t("Quitar paso")}
+                          aria-label={t("Quitar paso")}
                           onClick={() => removeStep(selected.id, index)}
                         >
                           ×
@@ -244,7 +245,7 @@ export function MacrosDialog({
                   ))}
                 </div>
                 <button type="button" onClick={() => addStep(selected.id)}>
-                  + Añadir paso
+                  {t("+ Añadir paso")}
                 </button>
               </div>
             )}

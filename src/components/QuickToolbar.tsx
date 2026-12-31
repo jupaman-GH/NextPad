@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 interface Props {
   canSave: boolean;
   canSaveAll: boolean;
@@ -25,12 +26,12 @@ export function QuickToolbar({
   onSettings,
 }: Props) {
   return (
-    <div className="toolbar" role="toolbar" aria-label="Accesos rápidos">
+    <div className="toolbar" role="toolbar" aria-label={t("Accesos rápidos")}>
       <button
         type="button"
         className="toolbar-button"
-        title="Nuevo documento (Ctrl+N)"
-        aria-label="Nuevo documento"
+        title={t("Nuevo documento (Ctrl+N)")}
+        aria-label={t("Nuevo documento")}
         onClick={onNew}
       >
         <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -42,8 +43,8 @@ export function QuickToolbar({
       <button
         type="button"
         className="toolbar-button"
-        title="Abrir archivo (Ctrl+O)"
-        aria-label="Abrir archivo"
+        title={t("Abrir archivo (Ctrl+O)")}
+        aria-label={t("Abrir archivo")}
         onClick={onOpen}
       >
         <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -54,8 +55,8 @@ export function QuickToolbar({
       <button
         type="button"
         className="toolbar-button"
-        title="Guardar (Ctrl+S)"
-        aria-label="Guardar"
+        title={t("Guardar (Ctrl+S)")}
+        aria-label={t("Guardar")}
         disabled={!canSave}
         onClick={onSave}
       >
@@ -67,8 +68,8 @@ export function QuickToolbar({
       <button
         type="button"
         className="toolbar-button"
-        title="Guardar todo (Ctrl+Alt+S)"
-        aria-label="Guardar todo"
+        title={t("Guardar todo (Ctrl+Alt+S)")}
+        aria-label={t("Guardar todo")}
         disabled={!canSaveAll}
         onClick={onSaveAll}
       >
@@ -82,8 +83,8 @@ export function QuickToolbar({
       <button
         type="button"
         className="toolbar-button"
-        title="Buscar (Ctrl+F)"
-        aria-label="Buscar"
+        title={t("Buscar (Ctrl+F)")}
+        aria-label={t("Buscar")}
         disabled={!canSave}
         onClick={onFind}
       >
@@ -95,8 +96,8 @@ export function QuickToolbar({
       <button
         type="button"
         className={`toolbar-button ${sidebarVisible ? 'active' : ''}`}
-        title={sidebarVisible ? 'Ocultar panel lateral' : 'Mostrar panel lateral'}
-        aria-label="Panel lateral"
+        title={sidebarVisible ? t("Ocultar panel lateral") : t("Mostrar panel lateral")}
+        aria-label={t("Panel lateral")}
         aria-pressed={sidebarVisible}
         onClick={onToggleSidebar}
       >
@@ -108,8 +109,8 @@ export function QuickToolbar({
       <button
         type="button"
         className="toolbar-button"
-        title="Ajustes"
-        aria-label="Ajustes"
+        title={t("Ajustes")}
+        aria-label={t("Ajustes")}
         onClick={onSettings}
       >
         <svg viewBox="0 0 16 16" aria-hidden="true">

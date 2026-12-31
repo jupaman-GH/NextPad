@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useMemo, useState } from 'react';
 import { EDITOR_OPACITY_MIN, WINDOW_OPACITY_MIN } from '../lib/material';
 import { allLanguagesList, getLanguage } from '../languages/registry';
@@ -77,7 +78,7 @@ export function ThemeEditor({
   const duplicate = () => {
     const copy = cloneTheme(resolved);
     copy.id = `tema-${Date.now().toString(36)}`;
-    copy.name = `${theme.name} (copia)`;
+    copy.name = t("{0} (copia)", [theme.name]);
     copy.builtin = false;
     copy.base = resolved.base === 'high-contrast' ? 'high-contrast' : resolved.base;
     onCreate(copy);
@@ -85,7 +86,7 @@ export function ThemeEditor({
   const createNew = () => {
     const fresh = cloneTheme(resolved);
     fresh.id = `tema-${Date.now().toString(36)}`;
-    fresh.name = 'Tema personalizado';
+    fresh.name = t("Tema personalizado");
     fresh.builtin = false;
     fresh.base = resolved.base === 'high-contrast' ? 'high-contrast' : resolved.base;
     fresh.languages = {};
@@ -104,15 +105,15 @@ export function ThemeEditor({
   }, [language]);
 
   return (
-    <aside className="theme-editor" aria-label="Editor de temas">
+    <aside className="theme-editor" aria-label={t("Editor de temas")}>
       <header className="theme-header">
-        <strong>Editor de temas</strong>
-        <button type="button" onClick={onClose} title="Cerrar editor de temas" aria-label="Cerrar editor de temas">
+        <strong>{t("Editor de temas")}</strong>
+        <button type="button" onClick={onClose} title={t("Cerrar editor de temas")} aria-label={t("Cerrar editor de temas")}>
           ×
         </button>
       </header>
 
-      <div className="theme-list" role="listbox" aria-label="Temas">
+      <div className="theme-list" role="listbox" aria-label={t("Temas")}>
         {themes.map((item) => (
           <button
             key={item.id}
@@ -123,43 +124,43 @@ export function ThemeEditor({
             onClick={() => onSelect(item.id)}
           >
             <span className="theme-swatch" style={{ background: resolveTheme(item, systemDark).editor.bg }} />
-            {item.name}
-            {item.builtin ? <em>integrado</em> : null}
+            {item.builtin ? t(item.name) : item.name}
+            {item.builtin ? <em>{t("integrado")}</em> : null}
           </button>
         ))}
       </div>
 
       <div className="theme-actions">
-        <button type="button" onClick={createNew}>Nuevo</button>
-        <button type="button" onClick={duplicate} title="Crea una copia editable del tema seleccionado">
-          Duplicar
+        <button type="button" onClick={createNew}>{t("Nuevo")}</button>
+        <button type="button" onClick={duplicate} title={t("Crea una copia editable del tema seleccionado")}>
+          {t("Duplicar")}
         </button>
-        <button type="button" onClick={onImport}>Importar</button>
-        <button type="button" onClick={() => onExport(theme)}>Exportar</button>
+        <button type="button" onClick={onImport}>{t("Importar")}</button>
+        <button type="button" onClick={() => onExport(theme)}>{t("Exportar")}</button>
         <button
           type="button"
           disabled={theme.builtin}
           onClick={() => onDelete(theme.id)}
-          title={theme.builtin ? 'Los temas integrados no se pueden eliminar' : 'Eliminar tema'}
+          title={theme.builtin ? t("Los temas integrados no se pueden eliminar") : t("Eliminar tema")}
         >
-          Eliminar
+          {t("Eliminar")}
         </button>
       </div>
 
       {readOnly && (
         <p className="theme-hint">
-          Tema integrado de solo lectura. Pulsa «Duplicar» para crear una copia editable.
+          {t("Tema integrado de solo lectura. Pulsa «Duplicar» para crear una copia editable.")}
         </p>
       )}
 
       <nav className="theme-tabs" role="tablist">
         {(
           [
-            ['ui', 'Interfaz'],
-            ['material', 'Material'],
-            ['editor', 'Editor'],
-            ['languages', 'Lenguajes'],
-            ['effects', 'Efectos'],
+            ['ui', t("Interfaz")],
+            ['material', t("Material")],
+            ['editor', t("Editor")],
+            ['languages', t("Lenguajes")],
+            ['effects', t("Efectos")],
           ] as [Section, string][]
         ).map(([id, label]) => (
           <button
@@ -180,7 +181,7 @@ export function ThemeEditor({
           <div className="color-grid">
             {(Object.keys(UI_TOKEN_LABELS) as (keyof UiColors)[]).map((key) => (
               <label key={key} className="color-row">
-                <span>{UI_TOKEN_LABELS[key]}</span>
+                <span>{t(UI_TOKEN_LABELS[key])}</span>
                 <input
                   type="color"
                   disabled={readOnly}
@@ -205,7 +206,7 @@ export function ThemeEditor({
         {section === 'material' && (
           <div className="theme-form">
             <label>
-              Material
+              {t("Material")}
               <select
                 disabled={readOnly}
                 value={theme.material.type}
@@ -216,15 +217,15 @@ export function ThemeEditor({
                   })
                 }
               >
-                <option value="solid">Sólido</option>
+                <option value="solid">{t("Sólido")}</option>
                 <option value="mica">Mica</option>
                 <option value="micaAlt">Mica Alt</option>
-                <option value="acrylic">Acrílico</option>
-                <option value="diffuse">Difuso</option>
+                <option value="acrylic">{t("Acrílico")}</option>
+                <option value="diffuse">{t("Difuso")}</option>
               </select>
             </label>
             <label>
-              Tinte
+              {t("Tinte")}
               <input
                 type="color"
                 disabled={readOnly}
@@ -235,7 +236,7 @@ export function ThemeEditor({
               />
             </label>
             <label>
-              Tinte del área central
+              {t("Tinte del área central")}
               <input
                 type="color"
                 disabled={readOnly}
@@ -249,7 +250,7 @@ export function ThemeEditor({
               />
             </label>
             <label>
-              Opacidad de la ventana ({Math.round(theme.material.opacity * 100)} %)
+              {t("Opacidad de la ventana (")}{Math.round(theme.material.opacity * 100)} %)
               <input
                 type="range"
                 min={WINDOW_OPACITY_MIN}
@@ -263,7 +264,7 @@ export function ThemeEditor({
               />
             </label>
             <label>
-              Opacidad del editor ({Math.round(theme.material.editorOpacity * 100)} %)
+              {t("Opacidad del editor (")}{Math.round(theme.material.editorOpacity * 100)} %)
               <input
                 type="range"
                 min={EDITOR_OPACITY_MIN}
@@ -280,10 +281,7 @@ export function ThemeEditor({
               />
             </label>
             <p className="theme-hint">
-              Mica, Mica Alt y Acrílico usan el material nativo de Windows 11. Sólido y Difuso se dibujan en la
-              interfaz. El tinte y la opacidad de la ventana controlan barras y bordes (0 % = solo material). El
-              tinte del área central y la opacidad del editor controlan el área de texto y los paneles: la opacidad
-              va de {Math.round(EDITOR_OPACITY_MIN * 100)} % a 100 % para que el texto se pueda leer.
+              {t("Mica, Mica Alt y Acrílico usan el material nativo de Windows 11. Sólido y Difuso se dibujan en la interfaz. El tinte y la opacidad de la ventana controlan barras y bordes (0 % = solo material). El tinte del área central y la opacidad del editor controlan el área de texto y los paneles: la opacidad va de")} {Math.round(EDITOR_OPACITY_MIN * 100)} {t("% a 100 % para que el texto se pueda leer.")}
             </p>
           </div>
         )}
@@ -292,7 +290,7 @@ export function ThemeEditor({
           <div className="color-grid">
             {(Object.keys(EDITOR_COLOR_LABELS) as (keyof EditorColors)[]).map((key) => (
               <label key={key} className="color-row">
-                <span>{EDITOR_COLOR_LABELS[key]}</span>
+                <span>{t(EDITOR_COLOR_LABELS[key])}</span>
                 <input
                   type="color"
                   disabled={readOnly}
@@ -317,7 +315,7 @@ export function ThemeEditor({
         {section === 'languages' && (
           <div className="theme-form">
             <label>
-              Lenguaje
+              {t("Lenguaje")}
               <select value={languageId} onChange={(event) => setLanguageId(event.target.value)}>
                 {languages.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -332,9 +330,9 @@ export function ThemeEditor({
                 const warning = contrastWarning(color, resolved.editor.bg);
                 const overridden = Boolean(theme.languages[languageId]?.[role]);
                 return (
-                  <label key={role} className="color-row" title={ROLE_LABELS[role]}>
+                  <label key={role} className="color-row" title={t(ROLE_LABELS[role])}>
                     <span>
-                      {ROLE_LABELS[role]}
+                      {t(ROLE_LABELS[role])}
                       {overridden ? ' *' : ''}
                     </span>
                     <input
@@ -359,11 +357,10 @@ export function ThemeEditor({
               })}
             </div>
             <button type="button" disabled={readOnly} onClick={resetLanguage}>
-              Restablecer este lenguaje
+              {t("Restablecer este lenguaje")}
             </button>
             <p className="theme-hint">
-              * = color propio en este tema. En temas claros se parte de la paleta original del lenguaje; si no,
-              del tema. Pasa el cursor por «!» para ver el aviso de contraste.
+              {t("* = color propio en este tema. En temas claros se parte de la paleta original del lenguaje; si no, del tema. Pasa el cursor por «!» para ver el aviso de contraste.")}
             </p>
           </div>
         )}
@@ -379,7 +376,7 @@ export function ThemeEditor({
                   onUpdate({ ...theme, effects: { ...theme.effects, animations: event.target.checked } })
                 }
               />
-              Animaciones
+              {t("Animaciones")}
             </label>
             <label className="check">
               <input
@@ -390,10 +387,10 @@ export function ThemeEditor({
                   onUpdate({ ...theme, effects: { ...theme.effects, effects3d: event.target.checked } })
                 }
               />
-              Efectos 3D
+              {t("Efectos 3D")}
             </label>
             <label>
-              Velocidad ({theme.effects.speed.toFixed(2)}×)
+              {t("Velocidad (")}{theme.effects.speed.toFixed(2)}×)
               <input
                 type="range"
                 min={0.5}

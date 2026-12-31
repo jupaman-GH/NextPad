@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import { diffLines } from './diff';
 
 export type GitFileStatus =
@@ -82,7 +83,7 @@ export function gitSummary(status: GitStatus | null): string | null {
   if (status.changes.length === 0) {
     return `⎇ ${branch}`;
   }
-  return `⎇ ${branch} · ${status.changes.length} cambio(s)`;
+  return t("⎇ {0} · {1} cambio(s)", [branch, status.changes.length]);
 }
 
 /** Etiqueta del cambio de un archivo concreto. */

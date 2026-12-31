@@ -1,3 +1,4 @@
+import { t, setLanguage } from './lib/i18n';
 import {
   Fragment,
   useCallback,
@@ -222,6 +223,7 @@ const DEFAULT_SETTINGS: Settings = {
   sidebarWidth: 280,
   showSidebar: true,
   sidePanelOpen: true,
+  language: 'es',
   workspace: '',
   minimap: false,
   breadcrumb: true,
@@ -315,7 +317,7 @@ function errorText(error: unknown): string {
   if (error instanceof Error) {
     return error.message;
   }
-  return 'Ocurrió un error inesperado.';
+  return t("Ocurrió un error inesperado.");
 }
 
 function formatterDeps(settings: Settings): FormatterDeps {
@@ -381,10 +383,10 @@ async function prepareOpenedText(
       if (!outcome.unchanged) {
         nextText = outcome.text;
         dirty = true;
-        note = `Formateado con ${outcome.tool}`;
+        note = t("Formateado con {0}", [outcome.tool]);
       }
     } else {
-      note = `Sin formatear al abrir: ${outcome.reason}`;
+      note = t("Sin formatear al abrir: {0}", [outcome.reason]);
     }
   }
   return { text: nextText, eol: nextEol, dirty, indent, note };
@@ -782,6 +784,9 @@ export default function App() {
   );
 
   const updateSettings = useCallback((patch: Partial<Settings>) => {
+    if (patch.language !== undefined) {
+      setLanguage(patch.language);
+    }
     setSettings((current) => ({ ...current, ...patch }));
   }, []);
 
@@ -801,10 +806,10 @@ export default function App() {
           setUpdateInfo(result);
           setUpdateDismissed(false);
           if (manual) {
-            setMessage(`Nueva versión disponible: ${result.version}`);
+            setMessage(t("Nueva versión disponible: {0}", [result.version]));
           }
         } else if (manual) {
-          setMessage('NextPad está actualizado.');
+          setMessage(t("NextPad está actualizado."));
         }
       } catch (error) {
         if (manual) {
@@ -861,7 +866,7 @@ export default function App() {
       }
       updateTab(tabId, (tab) => ({ ...tab, languageId }));
       manager.setLanguage(tabId, languageId);
-      setMessage(`Lenguaje: ${getLanguage(languageId).name}`);
+      setMessage(t("Lenguaje: {0}", [getLanguage(languageId).name]));
     },
     [manager, updateTab],
   );
@@ -903,6 +908,7 @@ export default function App() {
         }
         setInfo(loadedInfo);
         loadedSettings = loaded;
+        setLanguage(loaded.language);
         setSettings(loaded);
         manager.setOptions(editorOptionsFromSettings(loaded));
         if (loaded.workspace) {
@@ -1059,7 +1065,7 @@ export default function App() {
             }
           }
           if (missing.length > 0) {
-            setMessage(`No se pudieron restaurar ${missing.length} archivo(s) de la sesión.`);
+            setMessage(t("No se pudieron restaurar {0} archivo(s) de la sesión.", [missing.length]));
           }
           if (session.split) {
             setSplit(true);
@@ -1166,7 +1172,7 @@ export default function App() {
     const root = settingsRef.current.workspace;
     const query = searchQuery.trim();
     if (searchScope === 'folder' && !root) {
-      setMessage('Abre una carpeta en el Explorador para buscar en ella.');
+      setMessage(t("Abre una carpeta en el Explorador para buscar en ella."));
       return;
     }
     if (!query) {
@@ -1175,7 +1181,7 @@ export default function App() {
     const { options, extensions } = searchOptionsNow();
     const compiled = compileSearch(query, options);
     if (compiled.error) {
-      setMessage(`Expresión regular inválida: ${compiled.error}`);
+      setMessage(t("Expresión regular inválida: {0}", [compiled.error]));
       setSearchHits([]);
       return;
     }
@@ -1418,7 +1424,7 @@ export default function App() {
       }
       if (tab.readonly && !saveAs) {
         if (!options?.silent) {
-          setMessage('El archivo es de solo lectura. Usá «Guardar como» para guardar una copia.');
+          setMessage(t("El archivo es de solo lectura. Usá «Guardar como» para guardar una copia."));
         }
         return false;
       }
@@ -1427,7 +1433,7 @@ export default function App() {
         const language = getLanguage(tab.languageId);
         const picked = await pickSaveFile(
           suggestedSaveName(tab.path || null, tab.languageId),
-          language.id === 'text' ? 'Archivos de texto' : language.name,
+          language.id === 'text' ? t("Archivos de texto") : language.name,
           language.extensions.length > 0 ? language.extensions : ['txt'],
         );
         if (!picked) {
@@ -1451,10 +1457,10 @@ export default function App() {
           if (!outcome.unchanged) {
             manager.replaceRanges(tab.id, [{ from: 0, to: text.length, insert: outcome.text }]);
             text = outcome.text;
-            saveNote = ` (formateado con ${outcome.tool})`;
+            saveNote = t(" (formateado con {0})", [outcome.tool]);
           }
         } else if (!options?.silent) {
-          saveNote = ` (sin formatear: ${outcome.reason})`;
+          saveNote = t(" (sin formatear: {0})", [outcome.reason]);
         }
       }
       const saved = await writeTextFile({
@@ -1483,9 +1489,9 @@ export default function App() {
       await clearRecovery(tab.id);
       setRecent(await addRecent(saved.path));
       if (!options?.silent) {
-        setMessage(`Guardado: ${fileNameFromPath(saved.path)}${saveNote}`);
+        setMessage(t("Guardado: {0}{1}", [fileNameFromPath(saved.path), saveNote]));
       } else if (saveNote) {
-        setMessage(`Autoguardado: ${fileNameFromPath(saved.path)}${saveNote}`);
+        setMessage(t("Autoguardado: {0}{1}", [fileNameFromPath(saved.path), saveNote]));
       }
       return true;
     },
@@ -1512,7 +1518,7 @@ export default function App() {
   const handleSaveAll = useCallback(async () => {
     const dirtyTabs = tabsRef.current.filter((tab) => tab.dirty);
     if (dirtyTabs.length === 0) {
-      setMessage('No hay cambios sin guardar.');
+      setMessage(t("No hay cambios sin guardar."));
       return;
     }
     setBusy(true);
@@ -1578,9 +1584,9 @@ export default function App() {
       }
       if (tab.dirty) {
         setConfirmState({
-          title: 'Descartar cambios',
-          message: `Hay cambios sin guardar en ${fileNameFromPath(tab.path || null)}. ¿Descartarlos?`,
-          confirmLabel: 'Descartar',
+          title: t("Descartar cambios"),
+          message: t("Hay cambios sin guardar en {0}. ¿Descartarlos?", [fileNameFromPath(tab.path || null)]),
+          confirmLabel: t("Descartar"),
           onConfirm: () => forceCloseTab(id),
         });
         return;
@@ -1641,15 +1647,15 @@ export default function App() {
       }
       const ids = new Set(closeTargetIds(current, keepId));
       if (ids.size === 0) {
-        setMessage('Las pestañas fijadas no se cierran con «Cerrar las demás».');
+        setMessage(t("Las pestañas fijadas no se cierran con «Cerrar las demás»."));
         return;
       }
       const dirty = dirtyTabCount(current.filter((item) => ids.has(item.id)));
       if (dirty > 0) {
         setConfirmState({
-          title: 'Descartar cambios',
-          message: `Hay cambios sin guardar en ${dirty} archivo(s). ¿Descartarlos?`,
-          confirmLabel: 'Descartar',
+          title: t("Descartar cambios"),
+          message: t("Hay cambios sin guardar en {0} archivo(s). ¿Descartarlos?", [dirty]),
+          confirmLabel: t("Descartar"),
           onConfirm: () => forceCloseOthers(keepId),
         });
         return;
@@ -1667,15 +1673,15 @@ export default function App() {
     const current = tabsRef.current;
     const ids = new Set(closeTargetIds(current, null));
     if (ids.size === 0) {
-      setMessage('Las pestañas fijadas no se cierran con «Cerrar todas».');
+      setMessage(t("Las pestañas fijadas no se cierran con «Cerrar todas»."));
       return;
     }
     const dirty = dirtyTabCount(current.filter((item) => ids.has(item.id)));
     if (dirty > 0) {
       setConfirmState({
-        title: 'Descartar cambios',
-        message: `Hay cambios sin guardar en ${dirty} archivo(s). ¿Descartarlos?`,
-        confirmLabel: 'Descartar',
+        title: t("Descartar cambios"),
+        message: t("Hay cambios sin guardar en {0} archivo(s). ¿Descartarlos?", [dirty]),
+        confirmLabel: t("Descartar"),
         onConfirm: forceCloseAll,
       });
       return;
@@ -1730,7 +1736,7 @@ export default function App() {
           await openPath(path);
         } catch {
           setRecent(await removeRecent(path));
-          reportError('No se pudo abrir el archivo reciente. Se quitó de la lista.');
+          reportError(t("No se pudo abrir el archivo reciente. Se quitó de la lista."));
         }
       })();
     },
@@ -1794,7 +1800,7 @@ export default function App() {
       try {
         parsed = JSON.parse(file.text);
       } catch {
-        setMessage('El archivo no es un tema JSON válido.');
+        setMessage(t("El archivo no es un tema JSON válido."));
         return;
       }
       const candidates = Array.isArray(parsed) ? parsed : [parsed];
@@ -1811,7 +1817,7 @@ export default function App() {
         imported.push(theme);
       }
       if (imported.length === 0) {
-        setMessage('No se encontraron temas válidos en el archivo.');
+        setMessage(t("No se encontraron temas válidos en el archivo."));
         return;
       }
       setCustomThemes((current) => [
@@ -1822,7 +1828,7 @@ export default function App() {
         await saveTheme(theme.id, theme);
       }
       setSettings((current) => ({ ...current, themeId: imported[0].id }));
-      setMessage(`Tema importado: ${imported[0].name}`);
+      setMessage(t("Tema importado: {0}", [imported[0].name]));
     } catch (error) {
       reportError(error);
     }
@@ -1842,7 +1848,7 @@ export default function App() {
           eol: '\n',
           bom: false,
         });
-        setMessage(`Tema exportado: ${fileNameFromPath(path)}`);
+        setMessage(t("Tema exportado: {0}", [fileNameFromPath(path)]));
       } catch (error) {
         reportError(error);
       }
@@ -1858,7 +1864,7 @@ export default function App() {
       }
       const text = buildSettingsExport(settingsRef.current, customThemes);
       await writeTextFile({ path, text: `${text}\n`, encoding: 'utf-8', eol: '\n', bom: false });
-      setMessage(`Ajustes exportados: ${fileNameFromPath(path)}`);
+      setMessage(t("Ajustes exportados: {0}", [fileNameFromPath(path)]));
     } catch (error) {
       reportError(error);
     }
@@ -1889,10 +1895,11 @@ export default function App() {
           ...imported,
         ]);
       }
+      setLanguage(parsed.settings.language);
       setSettings(parsed.settings);
       settingsRef.current = parsed.settings;
       setMessage(
-        `Ajustes importados${imported.length > 0 ? ` y ${imported.length} tema(s)` : ''}.`,
+        t("Ajustes importados{0}.", [imported.length > 0 ? t(" y {0} tema(s)", [imported.length]) : '']),
       );
     } catch (error) {
       reportError(error);
@@ -1923,9 +1930,7 @@ export default function App() {
         }
       }
       setMessage(
-        `Notepad++ importado: ${Object.keys(result.settings).length} ajuste(s)${
-          result.theme ? ' y tema de colores' : ''
-        }. ${result.notes.join(' ')}`.trim(),
+        t("Notepad++ importado: {0} ajuste(s){1}. {2}", [Object.keys(result.settings).length, result.theme ? t(' y tema de colores') : '', result.notes.join(' ')]).trim(),
       );
     } catch (error) {
       reportError(error);
@@ -1935,7 +1940,7 @@ export default function App() {
   const pastePlain = useCallback(async () => {
     const tab = tabsRef.current.find((item) => item.id === activeIdRef.current);
     if (!tab || tab.readonly) {
-      setMessage('No hay un documento editable donde pegar.');
+      setMessage(t("No hay un documento editable donde pegar."));
       return;
     }
     try {
@@ -1944,14 +1949,14 @@ export default function App() {
         manager.insertAtSelection(tab.id, text);
       }
     } catch {
-      setMessage('No se pudo leer el portapapeles.');
+      setMessage(t("No se pudo leer el portapapeles."));
     }
   }, [manager]);
 
   const pasteFormatted = useCallback(async () => {
     const tab = tabsRef.current.find((item) => item.id === activeIdRef.current);
     if (!tab || tab.readonly) {
-      setMessage('No hay un documento editable donde pegar.');
+      setMessage(t("No hay un documento editable donde pegar."));
       return;
     }
     try {
@@ -1971,7 +1976,7 @@ export default function App() {
         manager.insertAtSelection(tab.id, plain);
       }
     } catch {
-      setMessage('No se pudo leer el portapapeles con formato.');
+      setMessage(t("No se pudo leer el portapapeles con formato."));
     }
   }, [manager]);
 
@@ -2000,7 +2005,7 @@ export default function App() {
       const tab = tabsRef.current.find((item) => item.id === activeIdRef.current);
       const line = parseLineNumber(gotoValue, tab?.lines ?? 1);
       if (line === null) {
-        setMessage('Escribe un número de línea válido.');
+        setMessage(t("Escribe un número de línea válido."));
         return;
       }
       manager.gotoLine(activeIdRef.current, line);
@@ -2194,7 +2199,7 @@ export default function App() {
     }
     manager.replaceRanges(activeTab.id, [edit]);
     setSearchVersion((value) => value + 1);
-    setMessage('1 reemplazo.');
+    setMessage(t("1 reemplazo."));
   }, [activeTab, find, findIndex, findMatchesList, findOptions, manager]);
 
   const replaceAll = useCallback(() => {
@@ -2211,16 +2216,16 @@ export default function App() {
       range,
     );
     if (error) {
-      setMessage(`Expresión regular inválida: ${error}`);
+      setMessage(t("Expresión regular inválida: {0}", [error]));
       return;
     }
     if (edits.length === 0) {
-      setMessage('Sin coincidencias para reemplazar.');
+      setMessage(t("Sin coincidencias para reemplazar."));
       return;
     }
     manager.replaceRanges(activeTab.id, edits);
     setSearchVersion((value) => value + 1);
-    setMessage(`${edits.length} reemplazo(s).`);
+    setMessage(t("{0} reemplazo(s).", [edits.length]));
   }, [activeTab, find, findOptions, manager]);
 
   const replaceInTabs = useCallback(() => {
@@ -2240,11 +2245,11 @@ export default function App() {
       changed += 1;
     }
     if (total === 0) {
-      setMessage('Sin coincidencias en las pestañas abiertas.');
+      setMessage(t("Sin coincidencias en las pestañas abiertas."));
       return;
     }
     setSearchVersion((value) => value + 1);
-    setMessage(`${total} reemplazo(s) en ${changed} pestaña(s).`);
+    setMessage(t("{0} reemplazo(s) en {1} pestaña(s).", [total, changed]));
   }, [find, findOptions, manager]);
 
   const replaceInFolder = useCallback(() => {
@@ -2253,7 +2258,7 @@ export default function App() {
       return;
     }
     if (!root) {
-      setMessage('Abre una carpeta en el Explorador para reemplazar en ella.');
+      setMessage(t("Abre una carpeta en el Explorador para reemplazar en ella."));
       return;
     }
     const options: SearchOptions = {
@@ -2265,15 +2270,15 @@ export default function App() {
     const query = find.query;
     const replacement = find.replacement;
     setConfirmState({
-      title: 'Reemplazar en la carpeta',
-      message: `Se reemplazará «${query}» por «${replacement}» en los archivos de texto de ${root}. Esta acción modifica los archivos en disco. ¿Continuar?`,
-      confirmLabel: 'Reemplazar',
+      title: t("Reemplazar en la carpeta"),
+      message: t("Se reemplazará «{0}» por «{1}» en los archivos de texto de {2}. Esta acción modifica los archivos en disco. ¿Continuar?", [query, replacement, root]),
+      confirmLabel: t("Reemplazar"),
       onConfirm: () => {
         void (async () => {
           try {
             const summary = await replaceFolder(root, query, replacement, options);
             if (summary.filesChanged === 0) {
-              setMessage('Sin coincidencias en la carpeta.');
+              setMessage(t("Sin coincidencias en la carpeta."));
               return;
             }
             const changedKeys = new Set(summary.files.map((path) => path.toLowerCase()));
@@ -2288,7 +2293,7 @@ export default function App() {
               await openPath(path);
             }
             setMessage(
-              `${summary.replacements} reemplazo(s) en ${summary.filesChanged} archivo(s).`,
+              t("{0} reemplazo(s) en {1} archivo(s).", [summary.replacements, summary.filesChanged]),
             );
           } catch (error) {
             reportError(error);
@@ -2305,8 +2310,8 @@ export default function App() {
     setBookmarks((map) => ({ ...map, [tabId]: lines }));
     setMessage(
       lines.includes(line)
-        ? `Marcador puesto en la línea ${line}.`
-        : `Marcador quitado de la línea ${line}.`,
+        ? t("Marcador puesto en la línea {0}.", [line])
+        : t("Marcador quitado de la línea {0}.", [line]),
     );
   }, [manager]);
 
@@ -2314,10 +2319,10 @@ export default function App() {
     (direction: 1 | -1) => {
       const line = manager.jumpBookmark(activeIdRef.current, direction);
       if (line === null) {
-        setMessage('Sin marcadores en este documento. Pulsa Ctrl+F2 para crear uno.');
+        setMessage(t("Sin marcadores en este documento. Pulsa Ctrl+F2 para crear uno."));
         return;
       }
-      setMessage(`Marcador en la línea ${line}.`);
+      setMessage(t("Marcador en la línea {0}.", [line]));
     },
     [manager],
   );
@@ -2329,8 +2334,8 @@ export default function App() {
     setColumnMode(next);
     setMessage(
       next
-        ? 'Modo columna activado: arrastra para seleccionar un rectángulo y escribe para editar todas las líneas.'
-        : 'Modo columna desactivado.',
+        ? t("Modo columna activado: arrastra para seleccionar un rectángulo y escribe para editar todas las líneas.")
+        : t("Modo columna desactivado."),
     );
   }, [manager]);
 
@@ -2409,14 +2414,14 @@ export default function App() {
         const filePath = tab.path || 'documento.txt';
         if (tab.languageId === 'text') {
           setMessage(
-            'El documento está en Texto plano. Elige un lenguaje en la barra de estado para aplicar su formato.',
+            t("El documento está en Texto plano. Elige un lenguaje en la barra de estado para aplicar su formato."),
           );
           return;
         }
         if (selection) {
           const range = manager.getSelectionRange(tab.id);
           if (!range || range.to <= range.from) {
-            setMessage('Selecciona el texto que quieres formatear.');
+            setMessage(t("Selecciona el texto que quieres formatear."));
             return;
           }
           const text = manager.getText(tab.id);
@@ -2433,13 +2438,13 @@ export default function App() {
             return;
           }
           if (outcome.unchanged) {
-            setMessage(`La selección ya está formateada (${outcome.tool}).`);
+            setMessage(t("La selección ya está formateada ({0}).", [outcome.tool]));
             return;
           }
           manager.replaceRanges(tab.id, [
             { from: range.from, to: range.to, insert: outcome.text },
           ]);
-          setMessage(`Selección formateada con ${outcome.tool}.`);
+          setMessage(t("Selección formateada con {0}.", [outcome.tool]));
         } else {
           const text = manager.getText(tab.id);
           const outcome = await formatText(
@@ -2454,11 +2459,11 @@ export default function App() {
             return;
           }
           if (outcome.unchanged) {
-            setMessage(`El documento ya está formateado (${outcome.tool}).`);
+            setMessage(t("El documento ya está formateado ({0}).", [outcome.tool]));
             return;
           }
           manager.replaceRanges(tab.id, [{ from: 0, to: text.length, insert: outcome.text }]);
-          setMessage(`Documento formateado con ${outcome.tool}.`);
+          setMessage(t("Documento formateado con {0}.", [outcome.tool]));
         }
       } catch (error) {
         reportError(error);
@@ -2483,7 +2488,7 @@ export default function App() {
     setRecordingMacro(true);
     setShowMacros(false);
     setMessage(
-      'Grabando macro… Edita el documento y usa «Detener grabación» en la paleta de comandos o en Macros.',
+      t("Grabando macro… Edita el documento y usa «Detener grabación» en la paleta de comandos o en Macros."),
     );
   }, [manager]);
 
@@ -2491,17 +2496,17 @@ export default function App() {
     const steps = manager.stopMacroRecording();
     setRecordingMacro(false);
     if (steps.length === 0) {
-      setMessage('La macro no registró cambios.');
+      setMessage(t("La macro no registró cambios."));
       return;
     }
     const created: Macro = {
       id: newId(),
-      name: macroName(`Macro ${macrosRef.current.length + 1}`, macrosRef.current),
+      name: macroName(t("Macro {0}", [macrosRef.current.length + 1]), macrosRef.current),
       steps,
     };
     updateMacros([...macrosRef.current, created]);
     setShowMacros(true);
-    setMessage(`Macro grabada: ${created.name} (${steps.length} paso(s)).`);
+    setMessage(t("Macro grabada: {0} ({1} paso(s)).", [created.name, steps.length]));
   }, [manager, updateMacros]);
 
   const toggleMacroRecording = useCallback(() => {
@@ -2518,8 +2523,8 @@ export default function App() {
       setShowMacros(false);
       setMessage(
         applied > 0
-          ? `Macro «${macro.name}»: ${applied} paso(s) aplicados.`
-          : 'La macro no tiene pasos para aplicar.',
+          ? t("Macro «{0}»: {1} paso(s) aplicados.", [macro.name, applied])
+          : t("La macro no tiene pasos para aplicar."),
       );
     },
     [manager],
@@ -2538,7 +2543,7 @@ export default function App() {
         eol: '\n',
         bom: false,
       });
-      setMessage(`Macros exportadas: ${fileNameFromPath(path)}`);
+      setMessage(t("Macros exportadas: {0}", [fileNameFromPath(path)]));
     } catch (error) {
       reportError(error);
     }
@@ -2555,12 +2560,12 @@ export default function App() {
       try {
         parsed = JSON.parse(file.text);
       } catch {
-        setMessage('El archivo no es una lista de macros JSON válida.');
+        setMessage(t("El archivo no es una lista de macros JSON válida."));
         return;
       }
       const imported = parseMacros(parsed);
       if (imported.length === 0) {
-        setMessage('No se encontraron macros válidas en el archivo.');
+        setMessage(t("No se encontraron macros válidas en el archivo."));
         return;
       }
       const existing = macrosRef.current;
@@ -2574,7 +2579,7 @@ export default function App() {
         return { ...macro, id };
       });
       updateMacros([...existing, ...merged]);
-      setMessage(`Macro(s) importada(s): ${imported.length}`);
+      setMessage(t("Macro(s) importada(s): {0}", [imported.length]));
     } catch (error) {
       reportError(error);
     }
@@ -2607,7 +2612,7 @@ export default function App() {
           }
         }
         if (saved > 0 && !cancelled) {
-          setMessage(`Autoguardado: ${saved} archivo(s).`);
+          setMessage(t("Autoguardado: {0} archivo(s).", [saved]));
         }
       })();
     }, delay);
@@ -2800,99 +2805,99 @@ export default function App() {
   );
 
   const commands: (CommandItem & { run: () => void })[] = [
-    { id: 'nuevo', label: 'Nuevo documento', group: 'Archivo', shortcut: 'Ctrl+N', run: () => handleNew() },
-    { id: 'abrir', label: 'Abrir archivo…', group: 'Archivo', shortcut: 'Ctrl+O', run: () => void handleOpen() },
-    { id: 'abrir-carpeta', label: 'Abrir carpeta…', group: 'Archivo', run: () => void pickWorkspace() },
-    { id: 'guardar', label: 'Guardar', group: 'Archivo', shortcut: 'Ctrl+S', run: () => void handleSave(false) },
-    { id: 'guardar-como', label: 'Guardar como…', group: 'Archivo', shortcut: 'Ctrl+Shift+S', run: () => void handleSave(true) },
-    { id: 'guardar-todo', label: 'Guardar todo', group: 'Archivo', shortcut: 'Ctrl+Alt+S', run: () => void handleSaveAll() },
-    { id: 'cerrar', label: 'Cerrar pestaña', group: 'Archivo', shortcut: 'Ctrl+W', run: () => closeTab(activeIdRef.current) },
-    { id: 'cerrar-otras', label: 'Cerrar las demás pestañas', group: 'Archivo', run: () => closeOtherTabs(activeIdRef.current) },
-    { id: 'cerrar-todas', label: 'Cerrar todas las pestañas', group: 'Archivo', run: () => closeAllTabs() },
+    { id: 'nuevo', label: t("Nuevo documento"), group: t("Archivo"), shortcut: 'Ctrl+N', run: () => handleNew() },
+    { id: 'abrir', label: t("Abrir archivo…"), group: t("Archivo"), shortcut: 'Ctrl+O', run: () => void handleOpen() },
+    { id: 'abrir-carpeta', label: t("Abrir carpeta…"), group: t("Archivo"), run: () => void pickWorkspace() },
+    { id: 'guardar', label: t("Guardar"), group: t("Archivo"), shortcut: 'Ctrl+S', run: () => void handleSave(false) },
+    { id: 'guardar-como', label: t("Guardar como…"), group: t("Archivo"), shortcut: 'Ctrl+Shift+S', run: () => void handleSave(true) },
+    { id: 'guardar-todo', label: t("Guardar todo"), group: t("Archivo"), shortcut: 'Ctrl+Alt+S', run: () => void handleSaveAll() },
+    { id: 'cerrar', label: t("Cerrar pestaña"), group: t("Archivo"), shortcut: 'Ctrl+W', run: () => closeTab(activeIdRef.current) },
+    { id: 'cerrar-otras', label: t("Cerrar las demás pestañas"), group: t("Archivo"), run: () => closeOtherTabs(activeIdRef.current) },
+    { id: 'cerrar-todas', label: t("Cerrar todas las pestañas"), group: t("Archivo"), run: () => closeAllTabs() },
     {
       id: 'fijar',
-      label: activeTab?.pinned ? 'Desfijar pestaña' : 'Fijar pestaña',
-      group: 'Pestañas',
+      label: activeTab?.pinned ? t("Desfijar pestaña") : t("Fijar pestaña"),
+      group: t("Pestañas"),
       run: () => togglePinTab(activeIdRef.current),
     },
-    { id: 'buscar', label: 'Buscar en el documento (Quick Find)', group: 'Edición', shortcut: 'Ctrl+F', run: () => openFind('quick') },
-    { id: 'reemplazar', label: 'Buscar y reemplazar…', group: 'Edición', shortcut: 'Ctrl+H', run: () => openFind('replace') },
-    { id: 'siguiente-coincidencia', label: 'Siguiente coincidencia', group: 'Edición', shortcut: 'F3', run: () => navigateFind(false) },
-    { id: 'anterior-coincidencia', label: 'Coincidencia anterior', group: 'Edición', shortcut: 'Shift+F3', run: () => navigateFind(true) },
-    { id: 'marcador', label: 'Alternar marcador en la línea', group: 'Edición', shortcut: 'Ctrl+F2', run: () => toggleBookmark() },
-    { id: 'marcador-siguiente', label: 'Ir al marcador siguiente', group: 'Navegación', shortcut: 'F2', run: () => jumpBookmark(1) },
-    { id: 'marcador-anterior', label: 'Ir al marcador anterior', group: 'Navegación', shortcut: 'Shift+F2', run: () => jumpBookmark(-1) },
-    { id: 'columnas', label: columnMode ? 'Desactivar modo columna' : 'Activar modo columna (editar columnas)', group: 'Edición', run: () => toggleColumnMode() },
-    { id: 'comparar-pestana', label: 'Comparar con otra pestaña…', group: 'Archivo', run: () => compareTabs() },
-    { id: 'comparar-archivo', label: 'Comparar archivo activo con un archivo…', group: 'Archivo', run: () => void compareWithFile() },
-    { id: 'comparar-dos', label: 'Comparar dos archivos…', group: 'Archivo', run: () => void compareTwoFiles() },
-    { id: 'formatear', label: 'Formatear documento', group: 'Edición', run: () => void formatActive(false) },
-    { id: 'formatear-seleccion', label: 'Formatear selección', group: 'Edición', run: () => void formatActive(true) },
+    { id: 'buscar', label: t("Buscar en el documento (Quick Find)"), group: t("Edición"), shortcut: 'Ctrl+F', run: () => openFind('quick') },
+    { id: 'reemplazar', label: t("Buscar y reemplazar…"), group: t("Edición"), shortcut: 'Ctrl+H', run: () => openFind('replace') },
+    { id: 'siguiente-coincidencia', label: t("Siguiente coincidencia"), group: t("Edición"), shortcut: 'F3', run: () => navigateFind(false) },
+    { id: 'anterior-coincidencia', label: t("Coincidencia anterior"), group: t("Edición"), shortcut: 'Shift+F3', run: () => navigateFind(true) },
+    { id: 'marcador', label: t("Alternar marcador en la línea"), group: t("Edición"), shortcut: 'Ctrl+F2', run: () => toggleBookmark() },
+    { id: 'marcador-siguiente', label: t("Ir al marcador siguiente"), group: t("Navegación"), shortcut: 'F2', run: () => jumpBookmark(1) },
+    { id: 'marcador-anterior', label: t("Ir al marcador anterior"), group: t("Navegación"), shortcut: 'Shift+F2', run: () => jumpBookmark(-1) },
+    { id: 'columnas', label: columnMode ? t("Desactivar modo columna") : t("Activar modo columna (editar columnas)"), group: t("Edición"), run: () => toggleColumnMode() },
+    { id: 'comparar-pestana', label: t("Comparar con otra pestaña…"), group: t("Archivo"), run: () => compareTabs() },
+    { id: 'comparar-archivo', label: t("Comparar archivo activo con un archivo…"), group: t("Archivo"), run: () => void compareWithFile() },
+    { id: 'comparar-dos', label: t("Comparar dos archivos…"), group: t("Archivo"), run: () => void compareTwoFiles() },
+    { id: 'formatear', label: t("Formatear documento"), group: t("Edición"), run: () => void formatActive(false) },
+    { id: 'formatear-seleccion', label: t("Formatear selección"), group: t("Edición"), run: () => void formatActive(true) },
     {
       id: 'macro-grabar',
-      label: recordingMacro ? 'Detener grabación de macro' : 'Grabar macro',
-      group: 'Edición',
+      label: recordingMacro ? t("Detener grabación de macro") : t("Grabar macro"),
+      group: t("Edición"),
       run: () => toggleMacroRecording(),
     },
-    { id: 'macros', label: 'Macros…', group: 'Edición', run: () => setShowMacros(true) },
-    { id: 'snippet', label: 'Insertar snippet…', group: 'Edición', run: () => setQuick({ mode: 'snippets' }) },
-    { id: 'pegar-plano', label: 'Pegar como texto plano', group: 'Edición', shortcut: 'Ctrl+Shift+V', run: () => void pastePlain() },
-    { id: 'pegar-formato', label: 'Pegar con formato (HTML a Markdown)', group: 'Edición', run: () => void pasteFormatted() },
-    { id: 'tema-rapido', label: 'Cambiar entre tema claro y oscuro', group: 'Ver', run: () => selectTheme(quickToggleTheme(resolvedTheme, systemDark)) },
-    { id: 'panel-preview', label: 'Panel: Vista previa Markdown', group: 'Ver', run: () => openSidePanel('preview') },
-    { id: 'git', label: 'Actualizar estado de Git', group: 'Archivo', run: () => setDocRevision((value) => value + 1) },
-    { id: 'exportar-ajustes', label: 'Exportar ajustes y temas…', group: 'Archivo', run: () => void exportSettingsFile() },
-    { id: 'importar-ajustes', label: 'Importar ajustes y temas…', group: 'Archivo', run: () => void importSettingsFile() },
-    { id: 'importar-notepadpp', label: 'Importar ajustes de Notepad++…', group: 'Archivo', run: () => void importNotepadppFile() },
+    { id: 'macros', label: 'Macros…', group: t("Edición"), run: () => setShowMacros(true) },
+    { id: 'snippet', label: t("Insertar snippet…"), group: t("Edición"), run: () => setQuick({ mode: 'snippets' }) },
+    { id: 'pegar-plano', label: t("Pegar como texto plano"), group: t("Edición"), shortcut: 'Ctrl+Shift+V', run: () => void pastePlain() },
+    { id: 'pegar-formato', label: t("Pegar con formato (HTML a Markdown)"), group: t("Edición"), run: () => void pasteFormatted() },
+    { id: 'tema-rapido', label: t("Cambiar entre tema claro y oscuro"), group: t("Ver"), run: () => selectTheme(quickToggleTheme(resolvedTheme, systemDark)) },
+    { id: 'panel-preview', label: t("Panel: Vista previa Markdown"), group: t("Ver"), run: () => openSidePanel('preview') },
+    { id: 'git', label: t("Actualizar estado de Git"), group: t("Archivo"), run: () => setDocRevision((value) => value + 1) },
+    { id: 'exportar-ajustes', label: t("Exportar ajustes y temas…"), group: t("Archivo"), run: () => void exportSettingsFile() },
+    { id: 'importar-ajustes', label: t("Importar ajustes y temas…"), group: t("Archivo"), run: () => void importSettingsFile() },
+    { id: 'importar-notepadpp', label: t("Importar ajustes de Notepad++…"), group: t("Archivo"), run: () => void importNotepadppFile() },
     {
       id: 'autoguardado',
-      label: settings.autosave ? 'Desactivar autoguardado' : 'Activar autoguardado',
-      group: 'Archivo',
+      label: settings.autosave ? t("Desactivar autoguardado") : t("Activar autoguardado"),
+      group: t("Archivo"),
       run: () => updateSettings({ autosave: !settingsRef.current.autosave }),
     },
-    { id: 'ir-linea', label: 'Ir a línea…', group: 'Edición', shortcut: 'Ctrl+G', run: () => openGotoLine() },
-    { id: 'apertura-rapida', label: 'Apertura rápida de archivos…', group: 'Navegación', shortcut: 'Ctrl+P', run: () => openQuickFiles() },
+    { id: 'ir-linea', label: t("Ir a línea…"), group: t("Edición"), shortcut: 'Ctrl+G', run: () => openGotoLine() },
+    { id: 'apertura-rapida', label: t("Apertura rápida de archivos…"), group: t("Navegación"), shortcut: 'Ctrl+P', run: () => openQuickFiles() },
     {
       id: 'panel',
-      label: settings.showSidebar ? 'Ocultar panel lateral' : 'Mostrar panel lateral',
-      group: 'Ver',
+      label: settings.showSidebar ? t("Ocultar panel lateral") : t("Mostrar panel lateral"),
+      group: t("Ver"),
       shortcut: 'Ctrl+B',
       run: () => updateSettings({ showSidebar: !settingsRef.current.showSidebar }),
     },
-    { id: 'explorador', label: 'Panel: Explorador', group: 'Ver', run: () => openSidePanel('explorer') },
-    { id: 'panel-busqueda', label: 'Panel: Búsqueda en carpeta', group: 'Ver', run: () => openSidePanel('search') },
-    { id: 'esquema', label: 'Panel: Esquema', group: 'Ver', run: () => openSidePanel('outline') },
+    { id: 'explorador', label: t("Panel: Explorador"), group: t("Ver"), run: () => openSidePanel('explorer') },
+    { id: 'panel-busqueda', label: t("Panel: Búsqueda en carpeta"), group: t("Ver"), run: () => openSidePanel('search') },
+    { id: 'esquema', label: t("Panel: Esquema"), group: t("Ver"), run: () => openSidePanel('outline') },
     {
       id: 'minimapa',
-      label: settings.minimap ? 'Ocultar minimapa' : 'Mostrar minimapa',
-      group: 'Ver',
+      label: settings.minimap ? t("Ocultar minimapa") : t("Mostrar minimapa"),
+      group: t("Ver"),
       run: () => updateSettings({ minimap: !settingsRef.current.minimap }),
     },
     {
       id: 'migas',
-      label: settings.breadcrumb ? 'Ocultar barra de migas' : 'Mostrar barra de migas',
-      group: 'Ver',
+      label: settings.breadcrumb ? t("Ocultar barra de migas") : t("Mostrar barra de migas"),
+      group: t("Ver"),
       run: () => updateSettings({ breadcrumb: !settingsRef.current.breadcrumb }),
     },
     {
       id: 'pares',
-      label: settings.autoClosePairs ? 'Desactivar cierre automático de pares' : 'Activar cierre automático de pares',
-      group: 'Edición',
+      label: settings.autoClosePairs ? t("Desactivar cierre automático de pares") : t("Activar cierre automático de pares"),
+      group: t("Edición"),
       run: () => updateSettings({ autoClosePairs: !settingsRef.current.autoClosePairs }),
     },
-    { id: 'dividir', label: split ? 'Quitar división del editor' : 'Dividir editor en dos paneles', group: 'Ver', run: () => setSplit((value) => !value) },
-    { id: 'temas', label: 'Editor de temas…', group: 'Ver', run: () => setShowThemes((value) => !value) },
-    { id: 'ajustes', label: 'Ajustes', group: 'Ver', run: () => setShowSettings((value) => !value) },
-    { id: 'zoom-mas', label: 'Aumentar tamaño de fuente', group: 'Ver', shortcut: 'Ctrl+=', run: () => setSettings((current) => ({ ...current, editorFontSize: zoomFontSize(current.editorFontSize, 1) })) },
-    { id: 'zoom-menos', label: 'Reducir tamaño de fuente', group: 'Ver', shortcut: 'Ctrl+-', run: () => setSettings((current) => ({ ...current, editorFontSize: zoomFontSize(current.editorFontSize, -1) })) },
+    { id: 'dividir', label: split ? t("Quitar división del editor") : t("Dividir editor en dos paneles"), group: t("Ver"), run: () => setSplit((value) => !value) },
+    { id: 'temas', label: t("Editor de temas…"), group: t("Ver"), run: () => setShowThemes((value) => !value) },
+    { id: 'ajustes', label: t("Ajustes"), group: t("Ver"), run: () => setShowSettings((value) => !value) },
+    { id: 'zoom-mas', label: t("Aumentar tamaño de fuente"), group: t("Ver"), shortcut: 'Ctrl+=', run: () => setSettings((current) => ({ ...current, editorFontSize: zoomFontSize(current.editorFontSize, 1) })) },
+    { id: 'zoom-menos', label: t("Reducir tamaño de fuente"), group: t("Ver"), shortcut: 'Ctrl+-', run: () => setSettings((current) => ({ ...current, editorFontSize: zoomFontSize(current.editorFontSize, -1) })) },
     {
       id: 'buscar-actualizaciones',
-      label: updateChecking ? 'Buscando actualizaciones…' : 'Buscar actualizaciones…',
-      group: 'Ayuda',
+      label: updateChecking ? t("Buscando actualizaciones…") : t("Buscar actualizaciones…"),
+      group: t("Ayuda"),
       run: () => void runUpdateCheck(true),
     },
-    { id: 'acerca', label: 'Acerca de NextPad…', group: 'Ayuda', run: () => setShowAbout(true) },
-    { id: 'salir', label: 'Salir', group: 'Archivo', run: () => void handleCloseWindow() },
+    { id: 'acerca', label: t("Acerca de NextPad…"), group: t("Ayuda"), run: () => setShowAbout(true) },
+    { id: 'salir', label: t("Salir"), group: t("Archivo"), run: () => void handleCloseWindow() },
   ];
 
   const runCommand = (item: QuickItem) => {
@@ -2934,7 +2939,7 @@ export default function App() {
   const menus: MenuDef[] = [
     {
       id: 'archivo',
-      label: 'Archivo',
+      label: t("Archivo"),
       items: [
         menuEntry('nuevo'),
         menuEntry('abrir'),
@@ -2961,7 +2966,7 @@ export default function App() {
     },
     {
       id: 'edicion',
-      label: 'Edición',
+      label: t("Edición"),
       items: [
         menuEntry('buscar'),
         menuEntry('reemplazar'),
@@ -2987,7 +2992,7 @@ export default function App() {
     },
     {
       id: 'ver',
-      label: 'Ver',
+      label: t("Ver"),
       items: [
         menuEntry('panel'),
         menuEntry('explorador'),
@@ -3005,24 +3010,24 @@ export default function App() {
         menuEntry('zoom-menos'),
         menuSep,
         menuEntry('apertura-rapida'),
-        { label: 'Paleta de comandos…', shortcut: 'Ctrl+Shift+P', run: openCommandPalette },
+        { label: t("Paleta de comandos…"), shortcut: 'Ctrl+Shift+P', run: openCommandPalette },
         menuEntry('ajustes'),
       ],
     },
     {
       id: 'recientes',
-      label: 'Recientes',
+      label: t("Recientes"),
       items:
         recent.length > 0
           ? recent.map((path) => ({
               label: `${fileNameFromPath(path)} — ${path}`,
               run: () => handleOpenRecent(path),
             }))
-          : [{ label: 'Sin archivos recientes', disabled: true }],
+          : [{ label: t("Sin archivos recientes"), disabled: true }],
     },
     {
       id: 'ayuda',
-      label: 'Ayuda',
+      label: t("Ayuda"),
       items: [menuEntry('buscar-actualizaciones'), menuEntry('acerca')],
     },
   ];
@@ -3047,7 +3052,7 @@ export default function App() {
             NextPad
           </span>
         </div>
-        <div className="doc-title" data-tauri-drag-region title={activeTab?.path || UNTITLED_TITLE}>
+        <div className="doc-title" data-tauri-drag-region title={activeTab?.path || t(UNTITLED_TITLE)}>
           {activeTab?.dirty ? '• ' : ''}
           {fileName}
         </div>
@@ -3055,8 +3060,8 @@ export default function App() {
           <button
             type="button"
             className="window-button"
-            aria-label="Minimizar"
-            title="Minimizar"
+            aria-label={t("Minimizar")}
+            title={t("Minimizar")}
             onClick={() => handleTitleBarAction('minimize')}
           >
             <svg viewBox="0 0 10 10" aria-hidden="true">
@@ -3066,8 +3071,8 @@ export default function App() {
           <button
             type="button"
             className="window-button"
-            aria-label={isMaximized ? 'Restaurar' : 'Maximizar'}
-            title={isMaximized ? 'Restaurar' : 'Maximizar'}
+            aria-label={isMaximized ? t("Restaurar") : t("Maximizar")}
+            title={isMaximized ? t("Restaurar") : t("Maximizar")}
             onClick={() => handleTitleBarAction('maximize')}
           >
             {isMaximized ? (
@@ -3083,8 +3088,8 @@ export default function App() {
           <button
             type="button"
             className="window-button close"
-            aria-label="Cerrar"
-            title="Cerrar"
+            aria-label={t("Cerrar")}
+            title={t("Cerrar")}
             onClick={() => handleTitleBarAction('close')}
           >
             <svg viewBox="0 0 10 10" aria-hidden="true">
@@ -3113,26 +3118,26 @@ export default function App() {
         <div className="update-banner" role="status" aria-live="polite">
           <span className="update-text">
             {updateInstalling
-              ? `Instalando NextPad ${updateInfo.version}…`
-              : `Nueva versión disponible: ${updateInfo.version} (tienes ${updateInfo.currentVersion}).`}
+              ? t("Instalando NextPad {0}…", [updateInfo.version])
+              : t("Nueva versión disponible: {0} (tienes {1}).", [updateInfo.version, updateInfo.currentVersion])}
           </span>
           {updateInstalling ? (
-            <div className="update-progress" aria-label="Progreso de la actualización">
+            <div className="update-progress" aria-label={t("Progreso de la actualización")}>
               <div className="update-progress-track">
                 <div
                   className="update-progress-bar"
                   style={{ width: `${updatePercent ?? 0}%` }}
                 />
               </div>
-              <span>{updatePercent === null ? 'Preparando…' : `${updatePercent} %`}</span>
+              <span>{updatePercent === null ? t("Preparando…") : `${updatePercent} %`}</span>
             </div>
           ) : (
             <div className="update-actions">
               <button type="button" className="primary" onClick={() => void startUpdate()}>
-                Actualizar ahora
+                {t("Actualizar ahora")}
               </button>
               <button type="button" onClick={() => setUpdateDismissed(true)}>
-                Más tarde
+                {t("Más tarde")}
               </button>
             </div>
           )}
@@ -3140,17 +3145,17 @@ export default function App() {
       )}
 
       {showSettings && (
-        <section className="settings-panel" aria-label="Ajustes">
+        <section className="settings-panel" aria-label={t("Ajustes")}>
           <header className="settings-header">
-            <strong className="settings-title">Ajustes</strong>
-            <div className="settings-tabs" role="tablist" aria-label="Secciones de ajustes">
+            <strong className="settings-title">{t("Ajustes")}</strong>
+            <div className="settings-tabs" role="tablist" aria-label={t("Secciones de ajustes")}>
               {(
                 [
-                  ['apariencia', 'Apariencia'],
-                  ['editor', 'Editor'],
-                  ['formato', 'Formateo'],
+                  ['apariencia', t("Apariencia")],
+                  ['editor', t("Editor")],
+                  ['formato', t("Formateo")],
                   ['snippets', 'Snippets'],
-                  ['datos', 'Datos y temas'],
+                  ['datos', t("Datos y temas")],
                 ] as const
               ).map(([id, label]) => (
                 <button
@@ -3168,8 +3173,8 @@ export default function App() {
             <button
               type="button"
               className="settings-close"
-              aria-label="Cerrar ajustes"
-              title="Cerrar ajustes"
+              aria-label={t("Cerrar ajustes")}
+              title={t("Cerrar ajustes")}
               onClick={() => setShowSettings(false)}
             >
               ×
@@ -3179,19 +3184,32 @@ export default function App() {
             {settingsSection === 'apariencia' && (
               <div className="settings-grid">
                 <fieldset className="settings-group">
-                  <legend>Tema y tipografía</legend>
+                  <legend>{t("Idioma")}</legend>
                   <label>
-                    Tema
+                    {t("Idioma de la interfaz")}
+                    <select
+                      value={settings.language}
+                      onChange={(event) => updateSettings({ language: event.target.value })}
+                    >
+                      <option value="es">Español</option>
+                      <option value="en">English</option>
+                    </select>
+                  </label>
+                </fieldset>
+                <fieldset className="settings-group">
+                  <legend>{t("Tema y tipografía")}</legend>
+                  <label>
+                    {t("Tema")}
                     <select value={activeTheme.id} onChange={(event) => selectTheme(event.target.value)}>
                       {themes.map((item) => (
                         <option key={item.id} value={item.id}>
-                          {item.name}
+                          {item.builtin ? t(item.name) : item.name}
                         </option>
                       ))}
                     </select>
                   </label>
                   <label>
-                    Fuente
+                    {t("Fuente")}
                     <input
                       type="text"
                       value={settings.editorFont}
@@ -3199,7 +3217,7 @@ export default function App() {
                     />
                   </label>
                   <label>
-                    Tamaño
+                    {t("Tamaño")}
                     <input
                       type="number"
                       min={8}
@@ -3214,14 +3232,14 @@ export default function App() {
                   </label>
                 </fieldset>
                 <fieldset className="settings-group">
-                  <legend>Editor</legend>
+                  <legend>{t("Editor")}</legend>
                   <label className="check">
                     <input
                       type="checkbox"
                       checked={settings.wordWrap}
                       onChange={(event) => updateSettings({ wordWrap: event.target.checked })}
                     />
-                    Ajustar líneas
+                    {t("Ajustar líneas")}
                   </label>
                   <label className="check">
                     <input
@@ -3229,7 +3247,7 @@ export default function App() {
                       checked={settings.showWhitespace}
                       onChange={(event) => updateSettings({ showWhitespace: event.target.checked })}
                     />
-                    Espacios visibles
+                    {t("Espacios visibles")}
                   </label>
                   <label className="check">
                     <input
@@ -3237,7 +3255,7 @@ export default function App() {
                       checked={settings.indentGuides}
                       onChange={(event) => updateSettings({ indentGuides: event.target.checked })}
                     />
-                    Guías de indentación
+                    {t("Guías de indentación")}
                   </label>
                   <label className="check">
                     <input
@@ -3245,18 +3263,18 @@ export default function App() {
                       checked={settings.showStatusBar}
                       onChange={(event) => updateSettings({ showStatusBar: event.target.checked })}
                     />
-                    Barra de estado
+                    {t("Barra de estado")}
                   </label>
                 </fieldset>
                 <fieldset className="settings-group">
-                  <legend>Paneles</legend>
+                  <legend>{t("Paneles")}</legend>
                   <label className="check">
                     <input
                       type="checkbox"
                       checked={settings.showSidebar}
                       onChange={(event) => updateSettings({ showSidebar: event.target.checked })}
                     />
-                    Panel lateral
+                    {t("Panel lateral")}
                   </label>
                   <label className="check">
                     <input
@@ -3264,7 +3282,7 @@ export default function App() {
                       checked={settings.minimap}
                       onChange={(event) => updateSettings({ minimap: event.target.checked })}
                     />
-                    Minimapa
+                    {t("Minimapa")}
                   </label>
                   <label className="check">
                     <input
@@ -3272,7 +3290,7 @@ export default function App() {
                       checked={settings.breadcrumb}
                       onChange={(event) => updateSettings({ breadcrumb: event.target.checked })}
                     />
-                    Barra de migas
+                    {t("Barra de migas")}
                   </label>
                 </fieldset>
               </div>
@@ -3280,9 +3298,9 @@ export default function App() {
             {settingsSection === 'editor' && (
               <div className="settings-grid">
                 <fieldset className="settings-group">
-                  <legend>Edición</legend>
+                  <legend>{t("Edición")}</legend>
                   <label>
-                    Tabulación
+                    {t("Tabulación")}
                     <input
                       type="number"
                       min={1}
@@ -3299,11 +3317,11 @@ export default function App() {
                       checked={settings.autoClosePairs}
                       onChange={(event) => updateSettings({ autoClosePairs: event.target.checked })}
                     />
-                    Cierre automático de pares
+                    {t("Cierre automático de pares")}
                   </label>
                   <label className="check">
                     <input type="checkbox" checked={columnMode} onChange={toggleColumnMode} />
-                    Modo columna (editar columnas)
+                    {t("Modo columna (editar columnas)")}
                   </label>
                   <label className="check">
                     <input
@@ -3311,7 +3329,7 @@ export default function App() {
                       checked={settings.editorConfig}
                       onChange={(event) => updateSettings({ editorConfig: event.target.checked })}
                     />
-                    EditorConfig y detectar indentación al abrir
+                    {t("EditorConfig y detectar indentación al abrir")}
                   </label>
                   <label className="check">
                     <input
@@ -3319,18 +3337,18 @@ export default function App() {
                       checked={settings.spellcheck}
                       onChange={(event) => updateSettings({ spellcheck: event.target.checked })}
                     />
-                    Corrector ortográfico (texto plano y Markdown)
+                    {t("Corrector ortográfico (texto plano y Markdown)")}
                   </label>
                 </fieldset>
                 <fieldset className="settings-group">
-                  <legend>Sesión y guardado</legend>
+                  <legend>{t("Sesión y guardado")}</legend>
                   <label className="check">
                     <input
                       type="checkbox"
                       checked={settings.restoreSession}
                       onChange={(event) => updateSettings({ restoreSession: event.target.checked })}
                     />
-                    Restaurar sesión al iniciar
+                    {t("Restaurar sesión al iniciar")}
                   </label>
                   <label className="check">
                     <input
@@ -3338,10 +3356,10 @@ export default function App() {
                       checked={settings.autosave}
                       onChange={(event) => updateSettings({ autosave: event.target.checked })}
                     />
-                    Autoguardado
+                    {t("Autoguardado")}
                   </label>
                   <label>
-                    Autoguardado (segundos)
+                    {t("Autoguardado (segundos)")}
                     <input
                       type="number"
                       min={1}
@@ -3361,14 +3379,14 @@ export default function App() {
             {settingsSection === 'formato' && (
               <div className="settings-grid single">
                 <fieldset className="settings-group settings-group-wide">
-                  <legend>Formateo automático</legend>
+                  <legend>{t("Formateo automático")}</legend>
                   <label className="check">
                     <input
                       type="checkbox"
                       checked={settings.formatOnSave}
                       onChange={(event) => updateSettings({ formatOnSave: event.target.checked })}
                     />
-                    Formatear al guardar
+                    {t("Formatear al guardar")}
                   </label>
                   <label className="check">
                     <input
@@ -3376,15 +3394,14 @@ export default function App() {
                       checked={settings.formatOnOpen}
                       onChange={(event) => updateSettings({ formatOnOpen: event.target.checked })}
                     />
-                    Formatear al abrir (en memoria)
+                    {t("Formatear al abrir (en memoria)")}
                   </label>
                   <p className="settings-help">
-                    El formateo usa la herramienta externa del lenguaje elegido para el documento. Elige el
-                    lenguaje en la barra de estado.
+                    {t("El formateo usa la herramienta externa del lenguaje elegido para el documento. Elige el lenguaje en la barra de estado.")}
                   </p>
                 </fieldset>
                 <fieldset className="settings-group settings-group-wide">
-                  <legend>Rutas de formateadores (vacío = buscar en PATH)</legend>
+                  <legend>{t("Rutas de formateadores (vacío = buscar en PATH)")}</legend>
                   <div className="settings-formatters">
                     {FORMATTERS.map((def) => (
                       <label key={def.id} className="formatter-path">
@@ -3392,7 +3409,7 @@ export default function App() {
                         <input
                           type="text"
                           value={settings.formatterPaths[def.id] ?? ''}
-                          placeholder={`Ruta de ${def.executables[0]}`}
+                          placeholder={t("Ruta de {0}", [def.executables[0]])}
                           onChange={(event) => {
                             const value = event.target.value;
                             const next = { ...settingsRef.current.formatterPaths };
@@ -3415,16 +3432,15 @@ export default function App() {
                 <fieldset className="settings-group settings-group-wide">
                   <legend>Snippets</legend>
                   <p className="settings-help">
-                    Se expanden con Tab. Variables: $&#123;cursor&#125;, $&#123;date&#125;, $&#123;time&#125; y
-                    $&#123;datetime&#125;.
+                    {t("Se expanden con Tab. Variables: ${cursor}, ${date}, ${time} y ${datetime}.")}
                   </p>
                   <div className="settings-snippets">
                     {settings.snippets.map((snippet, index) => (
                       <div key={index} className="snippet-row">
                         <input
                           type="text"
-                          aria-label={`Disparador del snippet ${index + 1}`}
-                          placeholder="Disparador"
+                          aria-label={t("Disparador del snippet {0}", [index + 1])}
+                          placeholder={t("Disparador")}
                           value={snippet.trigger}
                           onChange={(event) => {
                             const next = settings.snippets.map((item, position) =>
@@ -3435,8 +3451,8 @@ export default function App() {
                         />
                         <input
                           type="text"
-                          aria-label={`Nombre del snippet ${index + 1}`}
-                          placeholder="Nombre"
+                          aria-label={t("Nombre del snippet {0}", [index + 1])}
+                          placeholder={t("Nombre")}
                           value={snippet.name}
                           onChange={(event) => {
                             const next = settings.snippets.map((item, position) =>
@@ -3446,8 +3462,8 @@ export default function App() {
                           }}
                         />
                         <textarea
-                          aria-label={`Texto del snippet ${index + 1}`}
-                          placeholder="Texto que se inserta"
+                          aria-label={t("Texto del snippet {0}", [index + 1])}
+                          placeholder={t("Texto que se inserta")}
                           rows={2}
                           value={snippet.body}
                           onChange={(event) => {
@@ -3459,8 +3475,8 @@ export default function App() {
                         />
                         <button
                           type="button"
-                          aria-label={`Quitar snippet ${index + 1}`}
-                          title="Quitar snippet"
+                          aria-label={t("Quitar snippet {0}", [index + 1])}
+                          title={t("Quitar snippet")}
                           onClick={() =>
                             updateSettings({
                               snippets: settings.snippets.filter((_item, position) => position !== index),
@@ -3480,7 +3496,7 @@ export default function App() {
                         })
                       }
                     >
-                      Añadir snippet
+                      {t("Añadir snippet")}
                     </button>
                   </div>
                 </fieldset>
@@ -3489,24 +3505,24 @@ export default function App() {
             {settingsSection === 'datos' && (
               <div className="settings-grid">
                 <fieldset className="settings-group">
-                  <legend>Exportar e importar</legend>
+                  <legend>{t("Exportar e importar")}</legend>
                   <p className="settings-help">
-                    Exporta ajustes y temas a un archivo, o impórtalos desde NextPad o Notepad++.
+                    {t("Exporta ajustes y temas a un archivo, o impórtalos desde NextPad o Notepad++.")}
                   </p>
                   <div className="settings-portability">
                     <button type="button" onClick={() => void exportSettingsFile()}>
-                      Exportar ajustes…
+                      {t("Exportar ajustes…")}
                     </button>
                     <button type="button" onClick={() => void importSettingsFile()}>
-                      Importar ajustes…
+                      {t("Importar ajustes…")}
                     </button>
                     <button type="button" onClick={() => void importNotepadppFile()}>
-                      Importar Notepad++…
+                      {t("Importar Notepad++…")}
                     </button>
                   </div>
                 </fieldset>
                 <fieldset className="settings-group">
-                  <legend>Datos locales</legend>
+                  <legend>{t("Datos locales")}</legend>
                   <button
                     type="button"
                     disabled={recent.length === 0}
@@ -3516,12 +3532,12 @@ export default function App() {
                         .catch(reportError);
                     }}
                   >
-                    Borrar recientes
+                    {t("Borrar recientes")}
                   </button>
                   {info && (
                     <span className="settings-info">
-                      Datos: {info.configDir}
-                      {info.portable ? ' (modo portátil)' : ''}
+                      {t("Datos:")} {info.configDir}
+                      {info.portable ? t(" (modo portátil)") : ''}
                     </span>
                   )}
                 </fieldset>
@@ -3534,21 +3550,21 @@ export default function App() {
       {message && (
         <div className="message" role="status" aria-live="polite">
           <span>{message}</span>
-          <button type="button" aria-label="Cerrar aviso" onClick={() => setMessage(null)}>
+          <button type="button" aria-label={t("Cerrar aviso")} onClick={() => setMessage(null)}>
             ×
           </button>
         </div>
       )}
 
       <div className="tabs-bar">
-        <div className="tabs-scroll" role="tablist" aria-label="Documentos">
+        <div className="tabs-scroll" role="tablist" aria-label={t("Documentos")}>
         {orderedTabs.map((tab) => (
           <div
             key={tab.id}
             role="tab"
             aria-selected={tab.id === activeTab?.id}
             className={`tab ${tab.id === activeTab?.id ? 'active' : ''} ${tab.pinned ? 'pinned' : ''}`}
-            title={tab.path || UNTITLED_TITLE}
+            title={tab.path || t(UNTITLED_TITLE)}
             onClick={() => setActiveId(tab.id)}
             onContextMenu={(event) => handleTabContextMenu(event, tab.id)}
             onMouseDown={(event) => {
@@ -3559,7 +3575,7 @@ export default function App() {
             }}
           >
             {tab.pinned && (
-              <span className="tab-pin" title="Pestaña fijada" aria-label="Fijada">
+              <span className="tab-pin" title={t("Pestaña fijada")} aria-label={t("Fijada")}>
                 ⚑
               </span>
             )}
@@ -3571,8 +3587,8 @@ export default function App() {
               <button
                 type="button"
                 className="tab-close"
-                aria-label={`Cerrar ${fileNameFromPath(tab.path || null)}`}
-                title="Cerrar pestaña (Ctrl+W)"
+                aria-label={t("Cerrar {0}", [fileNameFromPath(tab.path || null)])}
+                title={t("Cerrar pestaña (Ctrl+W)")}
                 onClick={(event) => {
                   event.stopPropagation();
                   closeTab(tab.id);
@@ -3587,8 +3603,8 @@ export default function App() {
         <button
           type="button"
           className="tab-add"
-          title="Nueva pestaña (Ctrl+N)"
-          aria-label="Nueva pestaña"
+          title={t("Nueva pestaña (Ctrl+N)")}
+          aria-label={t("Nueva pestaña")}
           onClick={() => handleNew()}
         >
           +
@@ -3637,8 +3653,8 @@ export default function App() {
         )}
         <div className="editor-column">
           {settings.breadcrumb && activeTab && (
-            <nav className="breadcrumb" aria-label="Ruta del documento">
-              {activeSegments.length === 0 && <span className="crumb current">Sin título</span>}
+            <nav className="breadcrumb" aria-label={t("Ruta del documento")}>
+              {activeSegments.length === 0 && <span className="crumb current">{t("Sin título")}</span>}
               {activeSegments.map((segment, index) => (
                 <Fragment key={`${segment.path}-${index}`}>
                   {index > 0 && (
@@ -3649,7 +3665,7 @@ export default function App() {
                   <button
                     type="button"
                     className={`crumb ${segment.kind} ${index === activeSegments.length - 1 ? 'current' : ''}`}
-                    title={segment.kind === 'file' ? segment.path : `Abrir archivos de ${segment.path} (Ctrl+P)`}
+                    title={segment.kind === 'file' ? segment.path : t("Abrir archivos de {0} (Ctrl+P)", [segment.path])}
                     onClick={() =>
                       segment.kind === 'file' ? manager.focus(activeTab.id) : openQuickFiles('', segment.path)
                     }
@@ -3662,12 +3678,12 @@ export default function App() {
               {isCheckedLanguage && (
                 <span className={`crumb-validation ${activeDiagnostics.length > 0 ? 'error' : 'ok'}`}>
                   {activeDiagnostics.length > 0
-                    ? `${activeDiagnostics.length} problema(s)`
-                    : 'Validación correcta'}
+                    ? t("{0} problema(s)", [activeDiagnostics.length])
+                    : t("Validación correcta")}
                 </span>
               )}
               <span className="crumb-lang">
-                {activeTab.languageId === 'text' ? 'Texto plano' : activeLanguage.name}
+                {activeTab.languageId === 'text' ? t("Texto plano") : activeLanguage.name}
               </span>
             </nav>
           )}
@@ -3699,69 +3715,69 @@ export default function App() {
           )}
           <main className={`editor-surface ${split ? 'split' : ''}`} style={surfaceStyle}>
             {activeTab && (
-              <EditorPane manager={manager} tabId={activeTab.id} label="Texto del documento" />
+              <EditorPane manager={manager} tabId={activeTab.id} label={t("Texto del documento")} />
             )}
             {activeTab && split && (
-              <EditorPane manager={manager} tabId={activeTab.id} label="Segundo panel del mismo documento" />
+              <EditorPane manager={manager} tabId={activeTab.id} label={t("Segundo panel del mismo documento")} />
             )}
-            {dragging && <div className="drop-overlay">Soltar archivos para abrir</div>}
+            {dragging && <div className="drop-overlay">{t("Soltar archivos para abrir")}</div>}
           </main>
         </div>
       </div>
 
       {settings.showStatusBar && activeTab && (
         <footer className="statusbar">
-          <span>{activeTab.dirty ? 'Modificado' : 'Listo'}</span>
+          <span>{activeTab.dirty ? t("Modificado") : t("Listo")}</span>
           {recordingMacro && (
-            <span className="macro-recording" title="Grabando macro">
-              ● Grabando macro
+            <span className="macro-recording" title={t("Grabando macro")}>
+              {t("● Grabando macro")}
             </span>
           )}
-          {activeTab.readonly && <span className="readonly-badge">Solo lectura</span>}
+          {activeTab.readonly && <span className="readonly-badge">{t("Solo lectura")}</span>}
           {(bookmarks[activeTab.id] ?? []).length > 0 && (
-            <span className="bookmark-count" title="Marcadores en este documento">
+            <span className="bookmark-count" title={t("Marcadores en este documento")}>
               ⚑ {(bookmarks[activeTab.id] ?? []).length}
             </span>
           )}
           <span className="spacer" />
           <select
             className="status-select status-language"
-            aria-label="Lenguaje del documento"
-            title="Lenguaje del documento"
+            aria-label={t("Lenguaje del documento")}
+            title={t("Lenguaje del documento")}
             value={activeTab.languageId}
             onChange={(event) => changeLanguage(activeTab.id, event.target.value)}
           >
             {allLanguagesList().map((language) => (
               <option key={language.id} value={language.id}>
-                {language.id === 'text' ? 'Texto plano' : language.name}
+                {language.id === 'text' ? t("Texto plano") : language.name}
               </option>
             ))}
           </select>
           {isCheckedLanguage && (
             <span
               className={`status-diagnostics ${activeDiagnostics.length > 0 ? 'error' : 'ok'}`}
-              title={activeDiagnostics[0]?.message ?? 'Sin errores de sintaxis'}
+              title={activeDiagnostics[0]?.message ?? t("Sin errores de sintaxis")}
             >
-              {activeDiagnostics.length > 0 ? `⚠ ${activeDiagnostics.length} error(es)` : '✓ Válido'}
+              {activeDiagnostics.length > 0 ? t("⚠ {0} error(es)", [activeDiagnostics.length]) : t("✓ Válido")}
             </span>
           )}
           <button
             type="button"
             className="status-button theme-toggle"
-            aria-label="Cambiar entre tema claro y oscuro"
-            title="Cambiar entre tema claro y oscuro"
+            aria-label={t("Cambiar entre tema claro y oscuro")}
+            title={t("Cambiar entre tema claro y oscuro")}
             onClick={() => selectTheme(quickToggleTheme(resolvedTheme, systemDark))}
           >
             {resolvedTheme.base === 'dark' ? '☀' : '🌙'}
           </button>
           <span>
-            Longitud: {activeTab.length} · Líneas: {activeTab.lines}
+            {t("Longitud:")} {activeTab.length} {t("· Líneas:")} {activeTab.lines}
           </span>
           <span>
-            Selección: {activeTab.selected}
+            {t("Selección:")} {activeTab.selected}
           </span>
           {gitInfo && (
-            <span className="status-git" title="Estado del repositorio Git">
+            <span className="status-git" title={t("Estado del repositorio Git")}>
               {gitSummary(gitInfo)}
             </span>
           )}
@@ -3773,17 +3789,17 @@ export default function App() {
               className="status-indent"
               title={
                 activeTab.indent.source === 'editorconfig'
-                  ? 'Indentación definida por EditorConfig'
-                  : 'Indentación detectada en el archivo'
+                  ? t("Indentación definida por EditorConfig")
+                  : t("Indentación detectada en el archivo")
               }
             >
-              {activeTab.indent.style === 'tab' ? 'Tabs' : 'Espacios'}: {activeTab.indent.size}
+              {activeTab.indent.style === 'tab' ? 'Tabs' : t("Espacios")}: {activeTab.indent.size}
             </span>
           )}
           <select
             className="status-select"
-            aria-label="Fin de línea"
-            title="Fin de línea"
+            aria-label={t("Fin de línea")}
+            title={t("Fin de línea")}
             value={activeTab.eol}
             onChange={(event) => handleEolChange(event.target.value as Eol)}
           >
@@ -3792,13 +3808,13 @@ export default function App() {
             <option value={'\r'}>CR</option>
           </select>
           {activeTab.mixedEol && (
-            <span title="El archivo original mezclaba fines de línea">(mixto)</span>
+            <span title={t("El archivo original mezclaba fines de línea")}>{t("(mixto)")}</span>
           )}
           <span>{encodingLabel(activeTab.encoding, activeTab.bom)}</span>
           <button
             type="button"
             className="status-button"
-            title="Insertar / Sobrescribir (Insert)"
+            title={t("Insertar / Sobrescribir (Insert)")}
             onClick={() => manager.toggleOverwrite(activeTab.id)}
           >
             {activeTab.overwrite ? 'SOBR' : 'INS'}
@@ -3836,7 +3852,7 @@ export default function App() {
               togglePinTab(tabMenu.tabId);
             }}
           >
-            {tabsRef.current.find((tab) => tab.id === tabMenu.tabId)?.pinned ? 'Desfijar pestaña' : 'Fijar pestaña'}
+            {tabsRef.current.find((tab) => tab.id === tabMenu.tabId)?.pinned ? t("Desfijar pestaña") : t("Fijar pestaña")}
           </button>
           <button
             type="button"
@@ -3846,7 +3862,7 @@ export default function App() {
               closeTab(tabMenu.tabId);
             }}
           >
-            Cerrar
+            {t("Cerrar")}
           </button>
           <button
             type="button"
@@ -3856,7 +3872,7 @@ export default function App() {
               closeOtherTabs(tabMenu.tabId);
             }}
           >
-            Cerrar las demás
+            {t("Cerrar las demás")}
           </button>
           <button
             type="button"
@@ -3866,16 +3882,16 @@ export default function App() {
               closeAllTabs();
             }}
           >
-            Cerrar todas
+            {t("Cerrar todas")}
           </button>
         </div>
       )}
 
       {gotoOpen && (
-        <Dialog title="Ir a línea" width={320} onClose={() => setGotoOpen(false)}>
+        <Dialog title={t("Ir a línea")} width={320} onClose={() => setGotoOpen(false)}>
           <form className="dialog-form" onSubmit={submitGotoLine}>
             <label>
-              Ir a línea (1 – {activeTab?.lines ?? 1})
+              {t("Ir a línea (1 –")} {activeTab?.lines ?? 1})
               <input
                 autoFocus
                 type="text"
@@ -3886,10 +3902,10 @@ export default function App() {
             </label>
             <div className="dialog-actions">
               <button type="button" onClick={() => setGotoOpen(false)}>
-                Cancelar
+                {t("Cancelar")}
               </button>
               <button type="submit" className="primary">
-                Ir
+                {t("Ir")}
               </button>
             </div>
           </form>
@@ -3904,7 +3920,7 @@ export default function App() {
           footer={
             <>
               <button type="button" onClick={() => setConfirmState(null)}>
-                Cancelar
+                {t("Cancelar")}
               </button>
               <button
                 type="button"
@@ -3926,12 +3942,12 @@ export default function App() {
 
       {showAbout && (
         <Dialog
-          title="Acerca de NextPad"
+          title={t("Acerca de NextPad")}
           width={400}
           onClose={() => setShowAbout(false)}
           footer={
             <button type="button" className="primary" onClick={() => setShowAbout(false)}>
-              Cerrar
+              {t("Cerrar")}
             </button>
           }
         >
@@ -3942,17 +3958,16 @@ export default function App() {
               </span>
               <div>
                 <strong>NextPad {info?.version ?? '0.8.0'}</strong>
-                <span>Actualización automática y barra de accesos rápidos</span>
+                <span>{t("Actualización automática y barra de accesos rápidos")}</span>
               </div>
             </div>
             <p>
-              Bloc de notas y editor de código para Windows, hecho con Tauri 2, React, Rust y CodeMirror 6.
-              Licencia GPL-3.0-or-later. Incluye datos de lenguajes derivados de NotepadNext.
+              {t("Bloc de notas y editor de código para Windows, hecho con Tauri 2, React, Rust y CodeMirror 6. Licencia GPL-3.0-or-later. Incluye datos de lenguajes derivados de NotepadNext.")}
             </p>
             {info && (
               <p className="about-info">
-                Datos: {info.configDir}
-                {info.portable ? ' (modo portátil)' : ''}
+                {t("Datos:")} {info.configDir}
+                {info.portable ? t(" (modo portátil)") : ''}
               </p>
             )}
           </div>
@@ -3962,14 +3977,14 @@ export default function App() {
       {quick?.mode === 'files' && (
         <QuickOpen
           key={`files-${quick.initial ?? ''}`}
-          title="Apertura rápida"
-          placeholder="Escribe el nombre de un archivo (Ctrl+P)…"
+          title={t("Apertura rápida")}
+          placeholder={t("Escribe el nombre de un archivo (Ctrl+P)…")}
           initialQuery={quick.initial ?? ''}
           load={loadQuickFiles}
           emptyText={
             settings.workspace
-              ? 'Sin archivos que coincidan.'
-              : 'Sin carpeta abierta: solo se muestran los archivos recientes. Abre una carpeta para indexar todos sus archivos.'
+              ? t("Sin archivos que coincidan.")
+              : t("Sin carpeta abierta: solo se muestran los archivos recientes. Abre una carpeta para indexar todos sus archivos.")
           }
           onPick={(item) => {
             setQuick(null);
@@ -3982,16 +3997,16 @@ export default function App() {
       {tabPick && (
         <QuickOpen
           key="compare-tabs"
-          title="Comparar con otra pestaña"
-          placeholder="Elige la pestaña con la que comparar…"
+          title={t("Comparar con otra pestaña")}
+          placeholder={t("Elige la pestaña con la que comparar…")}
           items={tabsRef.current
             .filter((tab) => tab.id !== activeIdRef.current)
             .map((tab) => ({
               id: tab.id,
               label: fileNameFromPath(tab.path || null),
-              detail: tab.path || 'Sin título',
+              detail: tab.path || t("Sin título"),
             }))}
-          emptyText="No hay otras pestañas abiertas."
+          emptyText={t("No hay otras pestañas abiertas.")}
           onPick={(item) => {
             setTabPick(false);
             openTabDiff(item.id);
@@ -4027,14 +4042,14 @@ export default function App() {
       {quick?.mode === 'snippets' && (
         <QuickOpen
           key="snippets"
-          title="Insertar snippet"
-          placeholder="Escribe el disparador o nombre del snippet…"
+          title={t("Insertar snippet")}
+          placeholder={t("Escribe el disparador o nombre del snippet…")}
           items={sanitizeSnippets(settings.snippets).map((snippet) => ({
             id: snippet.trigger,
             label: snippet.trigger,
             detail: snippet.name,
           }))}
-          emptyText="No hay snippets válidos. Añádelos en Ajustes."
+          emptyText={t("No hay snippets válidos. Añádelos en Ajustes.")}
           onPick={(item) => {
             setQuick(null);
             insertSnippet(item.id);
@@ -4046,15 +4061,15 @@ export default function App() {
       {quick?.mode === 'commands' && (
         <QuickOpen
           key="commands"
-          title="Paleta de comandos"
-          placeholder="Escribe un comando (Ctrl+Shift+P)…"
+          title={t("Paleta de comandos")}
+          placeholder={t("Escribe un comando (Ctrl+Shift+P)…")}
           items={filterCommands(commands, '').map((command) => ({
             id: command.id,
             label: command.label,
             group: command.group,
             shortcut: command.shortcut,
           }))}
-          emptyText="Sin comandos que coincidan."
+          emptyText={t("Sin comandos que coincidan.")}
           onPick={runCommand}
           onClose={() => setQuick(null)}
         />

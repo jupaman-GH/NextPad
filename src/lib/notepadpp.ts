@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import type { Settings } from './ipc';
 import type { Role } from '../languages/types';
 
@@ -152,9 +153,9 @@ export function importNotepadpp(configXml: string, stylersXml?: string | null): 
       settings.tabSize = Math.max(1, Math.min(16, Math.round(size)));
     }
     if (/^yes$/i.test(tab.replaceBySpace ?? '')) {
-      notes.push('Tabulación con espacios.');
+      notes.push(t("Tabulación con espacios."));
     } else if (/^no$/i.test(tab.replaceBySpace ?? '')) {
-      notes.push('Tabulación con tabuladores.');
+      notes.push(t("Tabulación con tabuladores."));
     }
   }
 
@@ -183,7 +184,7 @@ export function importNotepadpp(configXml: string, stylersXml?: string | null): 
   }
 
   if (Object.keys(settings).length === 0 && !theme) {
-    notes.push('No se encontraron ajustes compatibles en los archivos XML.');
+    notes.push(t("No se encontraron ajustes compatibles en los archivos XML."));
   }
   return { settings, theme, notes };
 }

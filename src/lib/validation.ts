@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import { parser as yamlParser } from '@lezer/yaml';
 import type { Tree } from '@lezer/common';
 
@@ -45,15 +46,15 @@ function problemAt(text: string, from: number, to: number, message: string): Pro
 
 function translateJsonError(message: string): string {
   if (/Unexpected end of JSON input|Unterminated/i.test(message)) {
-    return 'JSON incompleto: falta cerrar una estructura o una cadena.';
+    return t("JSON incompleto: falta cerrar una estructura o una cadena.");
   }
   if (/Unexpected token/i.test(message)) {
-    return `JSON inválido: ${message}`;
+    return t("JSON inválido: {0}", [message]);
   }
   if (/Expected property name|double-quoted/i.test(message)) {
-    return 'JSON inválido: se esperaba un nombre de propiedad entre comillas dobles.';
+    return t("JSON inválido: se esperaba un nombre de propiedad entre comillas dobles.");
   }
-  return `JSON inválido: ${message}`;
+  return t("JSON inválido: {0}", [message]);
 }
 
 /** Posición del error de JSON.parse (los motores usan "position N" o "line X column Y"). */
@@ -103,7 +104,7 @@ function validateJsonLines(text: string): Problem[] {
         const message = error instanceof Error ? error.message : String(error);
         const local = jsonErrorOffset(raw, message);
         problems.push(
-          problemAt(text, offset + local, offset + local + 1, `Línea ${index + 1}: ${translateJsonError(message)}`),
+          problemAt(text, offset + local, offset + local + 1, t("Línea {0}: {1}", [index + 1, translateJsonError(message)])),
         );
         if (problems.length >= MAX_PROBLEMS) {
           break;
@@ -127,7 +128,7 @@ function validateXml(text: string): Problem[] {
     if (text.startsWith('<!--', open)) {
       const end = text.indexOf('-->', open + 4);
       if (end < 0) {
-        problems.push(problemAt(text, open, open + 4, 'Comentario XML sin cerrar.'));
+        problems.push(problemAt(text, open, open + 4, t("Comentario XML sin cerrar.")));
         break;
       }
       index = end + 3;
@@ -136,7 +137,7 @@ function validateXml(text: string): Problem[] {
     if (text.startsWith('<![CDATA[', open)) {
       const end = text.indexOf(']]>', open + 9);
       if (end < 0) {
-        problems.push(problemAt(text, open, open + 9, 'Sección CDATA sin cerrar.'));
+        problems.push(problemAt(text, open, open + 9, t("Sección CDATA sin cerrar.")));
         break;
       }
       index = end + 3;
@@ -145,7 +146,7 @@ function validateXml(text: string): Problem[] {
     if (text.startsWith('<?', open)) {
       const end = text.indexOf('?>', open + 2);
       if (end < 0) {
-        problems.push(problemAt(text, open, open + 2, 'Instrucción de procesamiento sin cerrar.'));
+        problems.push(problemAt(text, open, open + 2, t("Instrucción de procesamiento sin cerrar.")));
         break;
       }
       index = end + 2;
@@ -154,7 +155,7 @@ function validateXml(text: string): Problem[] {
     if (text.startsWith('<!', open)) {
       const end = text.indexOf('>', open + 2);
       if (end < 0) {
-        problems.push(problemAt(text, open, open + 2, 'Declaración XML sin cerrar.'));
+        problems.push(problemAt(text, open, open + 2, t("Declaración XML sin cerrar.")));
         break;
       }
       index = end + 1;
@@ -162,7 +163,7 @@ function validateXml(text: string): Problem[] {
     }
     const close = text.indexOf('>', open + 1);
     if (close < 0) {
-      problems.push(problemAt(text, open, open + 1, 'Etiqueta sin cerrar: falta «>».'));
+      problems.push(problemAt(text, open, open + 1, t("Etiqueta sin cerrar: falta «>».")));
       break;
     }
     const raw = text.slice(open + 1, close).trim();
@@ -170,17 +171,17 @@ function validateXml(text: string): Problem[] {
       const name = raw.slice(1).trim();
       const top = stack.pop();
       if (!top) {
-        problems.push(problemAt(text, open, close + 1, `Cierre inesperado </${name}>: no hay etiqueta abierta.`));
+        problems.push(problemAt(text, open, close + 1, t("Cierre inesperado </{0}>: no hay etiqueta abierta.", [name])));
       } else if (top.name !== name) {
         problems.push(
-          problemAt(text, open, close + 1, `La etiqueta </${name}> no coincide con <${top.name}> (línea ${positionAt(text, top.offset).line}).`),
+          problemAt(text, open, close + 1, t("La etiqueta </{0}> no coincide con <{1}> (línea {2}).", [name, top.name, positionAt(text, top.offset).line])),
         );
       }
     } else {
       const selfClosing = raw.endsWith('/');
       const name = raw.replace(/\/$/, '').trim().split(/\s+/, 1)[0] ?? '';
       if (!/^[A-Za-z_:][\w:.\-]*$/.test(name)) {
-        problems.push(problemAt(text, open, close + 1, 'Nombre de etiqueta XML inválido.'));
+        problems.push(problemAt(text, open, close + 1, t("Nombre de etiqueta XML inválido.")));
       } else if (!selfClosing) {
         stack.push({ name, offset: open });
       }
@@ -191,7 +192,7 @@ function validateXml(text: string): Problem[] {
     if (problems.length >= MAX_PROBLEMS) {
       break;
     }
-    problems.push(problemAt(text, unclosed.offset, unclosed.offset + 1, `Falta cerrar la etiqueta <${unclosed.name}>.`));
+    problems.push(problemAt(text, unclosed.offset, unclosed.offset + 1, t("Falta cerrar la etiqueta <{0}>.", [unclosed.name])));
   }
   return problems.sort((a, b) => a.from - b.from).slice(0, MAX_PROBLEMS);
 }
@@ -207,7 +208,7 @@ function validateWithLezer(parser: { parse(input: string): Tree }, text: string)
   tree.iterate({
     enter(node) {
       if (node.type.isError) {
-        problems.push(problemAt(text, node.from, node.to, 'Error de sintaxis.'));
+        problems.push(problemAt(text, node.from, node.to, t("Error de sintaxis.")));
         return false;
       }
       return true;
