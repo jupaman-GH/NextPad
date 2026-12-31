@@ -142,6 +142,10 @@ pub struct Settings {
     pub format_on_save: bool,
     /// Formatear el documento al abrir.
     pub format_on_open: bool,
+    /// Reconocer lenguajes automáticamente en texto plano (al abrir, pegar y guardar).
+    pub auto_detect_language: bool,
+    /// Tamaño máximo en KB para el reconocimiento automático de lenguajes.
+    pub auto_detect_max_kb: u32,
     /// Guardar automáticamente los documentos con cambios.
     pub autosave: bool,
     /// Intervalo de autoguardado en milisegundos.
@@ -180,6 +184,8 @@ impl Default for Settings {
             auto_close_pairs: true,
             format_on_save: false,
             format_on_open: false,
+            auto_detect_language: true,
+            auto_detect_max_kb: 256,
             autosave: false,
             autosave_delay_ms: 30_000,
             editor_config: true,
@@ -212,6 +218,7 @@ impl Settings {
             self.workspace.clear();
         }
         self.autosave_delay_ms = self.autosave_delay_ms.clamp(1_000, 3_600_000);
+        self.auto_detect_max_kb = self.auto_detect_max_kb.clamp(16, 16_384);
         self.formatter_paths = self
             .formatter_paths
             .into_iter()
@@ -710,6 +717,8 @@ mod tests {
         assert_eq!(sanitized.editor_config, true);
         assert_eq!(sanitized.spellcheck, false);
         assert_eq!(sanitized.format_on_save, false);
+        assert_eq!(sanitized.auto_detect_language, true);
+        assert_eq!(sanitized.auto_detect_max_kb, 256);
         assert!(sanitized.snippets.is_empty());
 
         // Los snippets se sanean: disparador válido, sin duplicados y con nombre.

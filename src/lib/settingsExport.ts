@@ -73,6 +73,8 @@ export function mergeImportedSettings(fallback: Settings, raw: unknown): Setting
     autoClosePairs: bool('autoClosePairs', fallback.autoClosePairs),
     formatOnSave: bool('formatOnSave', fallback.formatOnSave),
     formatOnOpen: bool('formatOnOpen', fallback.formatOnOpen),
+    autoDetectLanguage: bool('autoDetectLanguage', fallback.autoDetectLanguage),
+    autoDetectMaxKb: num('autoDetectMaxKb', fallback.autoDetectMaxKb),
     autosave: bool('autosave', fallback.autosave),
     autosaveDelayMs: num('autosaveDelayMs', fallback.autosaveDelayMs),
     editorConfig: bool('editorConfig', fallback.editorConfig),

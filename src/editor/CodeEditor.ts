@@ -56,6 +56,14 @@ import { bookmarkExtension, bookmarkField, setBookmarksEffect, toggleBookmarkEff
 import { clampStep, type MacroStep } from '../lib/macro';
 import { findSnippetAt, type Snippet } from '../lib/snippets';
 import { gitDiffExtension, setGitChangesEffect, type GitLineChange } from './gitDiff';
+import {
+  createSectionHighlighter,
+  refreshSectionsEffect,
+  sectionsField,
+  setSectionsEffect,
+  type PaletteResolver,
+} from './languageSections';
+import type { DetectedSection } from '../lib/detection';
 
 /** Idiomas donde se activa el corrector ortográfico nativo del WebView. */
 export function spellcheckEnabled(languageId: string, enabled: boolean): boolean {
@@ -105,6 +113,13 @@ export interface EditorCallbacks {
   onDocChanged: (tabId: string, stats: { length: number; lines: number }, overwrite: boolean) => void;
   onCursor: (tabId: string, cursor: Cursor, selected: number, overwrite: boolean) => void;
   onDiagnostics?: (tabId: string, problems: Problem[]) => void;
+  /** Clic derecho en el editor; el App muestra su propio menú contextual. */
+  onContextMenu?: (tabId: string, x: number, y: number) => void;
+  /**
+   * Pegado de texto. Si devuelve `true`, el App ya insertó el texto y CodeMirror
+   * no hace el pegado por su cuenta.
+   */
+  onPaste?: (tabId: string, text: string, from: number, to: number) => boolean;
 }
 
 export interface PaneHandle {
@@ -273,10 +288,143 @@ export class EditorManager {
   private indentOverrides = new Map<string, { tabSize: number; useTabs: boolean }>();
   private recordingMacro = false;
   private recordedSteps: MacroStep[] = [];
+  private paletteResolver: PaletteResolver = () => ({});
+  private sectionHighlighter = createSectionHighlighter((id) => this.paletteResolver(id));
 
   constructor(options: EditorOptions, callbacks: EditorCallbacks) {
     this.options = options;
     this.callbacks = callbacks;
+  }
+
+  /** Fija la función que da la paleta de colores de cada lenguaje (según el tema activo). */
+  setPaletteResolver(resolver: PaletteResolver): void {
+    this.paletteResolver = resolver;
+    this.refreshSectionHighlight();
+  }
+
+  private editorEventHandlers(): Extension {
+    return EditorView.domEventHandlers({
+      contextmenu: (event, view) => {
+        if (!this.callbacks.onContextMenu) {
+          return false;
+        }
+        const tabId = this.tabOfView.get(view);
+        if (!tabId) {
+          return false;
+        }
+        const mouse = event as MouseEvent;
+        this.callbacks.onContextMenu(tabId, mouse.clientX, mouse.clientY);
+        event.preventDefault();
+        return true;
+      },
+      paste: (event, view) => {
+        const tabId = this.tabOfView.get(view);
+        if (!tabId || !this.callbacks.onPaste) {
+          return false;
+        }
+        const text = (event as ClipboardEvent).clipboardData?.getData('text/plain') ?? '';
+        if (!text) {
+          return false;
+        }
+        const range = view.state.selection.main;
+        const handled = this.callbacks.onPaste(tabId, text, range.from, range.to);
+        if (handled) {
+          event.preventDefault();
+        }
+        return handled;
+      },
+    });
+  }
+
+  /** Reemplaza las secciones de lenguaje con color propio (texto mixto). */
+  setSections(tabId: string, sections: DetectedSection[]): void {
+    const state = this.states.get(tabId);
+    if (!state) {
+      return;
+    }
+    const updated = state.update({ effects: setSectionsEffect.of(sections) }).state;
+    this.states.set(tabId, updated);
+    this.syncViews(tabId, updated);
+  }
+
+  getSections(tabId: string): DetectedSection[] {
+    const state = this.viewForTab(tabId)?.state ?? this.states.get(tabId);
+    return [...(state?.field(sectionsField, false) ?? [])];
+  }
+
+  /** Asigna un lenguaje a un rango (por ejemplo, la selección o el texto pegado). */
+  addSection(tabId: string, from: number, to: number, languageId: string): void {
+    const state = this.states.get(tabId);
+    if (!state || to <= from) {
+      return;
+    }
+    const length = state.doc.length;
+    const start = Math.max(0, Math.min(from, length));
+    const end = Math.max(start, Math.min(to, length));
+    const rest = this.getSections(tabId)
+      .filter((section) => section.to <= start || section.from >= end)
+      .map((section) => ({ ...section }));
+    rest.push({ from: start, to: end, languageId });
+    rest.sort((a, b) => a.from - b.from);
+    this.setSections(tabId, rest);
+  }
+
+  /** Quita el color propio de lenguaje de un rango. */
+  clearSectionsRange(tabId: string, from: number, to: number): void {
+    const next: DetectedSection[] = [];
+    for (const section of this.getSections(tabId)) {
+      if (section.to <= from || section.from >= to) {
+        next.push({ ...section });
+        continue;
+      }
+      if (section.from < from) {
+        next.push({ from: section.from, to: from, languageId: section.languageId });
+      }
+      if (section.to > to) {
+        next.push({ from: to, to: section.to, languageId: section.languageId });
+      }
+    }
+    this.setSections(tabId, next);
+  }
+
+  /** Recalcula los colores de las secciones (por ejemplo, tras cambiar de tema). */
+  refreshSectionHighlight(): void {
+    for (const [tabId, state] of [...this.states]) {
+      if ((state.field(sectionsField, false) ?? []).length === 0) {
+        continue;
+      }
+      const updated = state.update({ effects: refreshSectionsEffect.of(null) }).state;
+      this.states.set(tabId, updated);
+      let dispatched = false;
+      for (const view of this.views) {
+        if (this.tabOfView.get(view) === tabId) {
+          view.dispatch({ effects: refreshSectionsEffect.of(null) });
+          this.states.set(tabId, view.state);
+          dispatched = true;
+        }
+      }
+      if (!dispatched) {
+        this.states.set(tabId, updated);
+      }
+    }
+  }
+
+  private syncViews(tabId: string, state: EditorState): void {
+    for (const view of this.views) {
+      if (this.tabOfView.get(view) === tabId) {
+        view.setState(state);
+      }
+    }
+  }
+
+  /** Texto seleccionado en la vista activa del documento. */
+  getSelectedText(tabId: string): string {
+    const state = this.viewForTab(tabId)?.state ?? this.states.get(tabId);
+    if (!state) {
+      return '';
+    }
+    const range = state.selection.main;
+    return range.empty ? '' : state.sliceDoc(range.from, range.to);
   }
 
   /** Extensiones equivalentes a basicSetup, con el cierre de pares configurable. */
@@ -351,6 +499,9 @@ export class EditorManager {
       searchHighlightExtension,
       bookmarkExtension,
       overwriteExtension,
+      sectionsField,
+      this.sectionHighlighter,
+      this.editorEventHandlers(),
       EditorView.updateListener.of((update) => this.handleUpdate(update)),
     ];
   }

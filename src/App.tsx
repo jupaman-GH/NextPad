@@ -59,6 +59,14 @@ import { macroName, parseMacros, type Macro } from './lib/macro';
 import { renderMarkdown } from './lib/markdown';
 import { sanitizeSnippets, snippetAtCursor, type Snippet } from './lib/snippets';
 import { htmlToMarkdown } from './lib/paste';
+import {
+  detectLanguageOfText,
+  detectSections,
+  distinctLanguages,
+  groupSectionsByLanguage,
+  withinDetectionLimit,
+  type DetectedSection,
+} from './lib/detection';
 import { quickToggleTheme } from './lib/themeQuick';
 import { computeLineChanges, gitSummary, type GitStatus } from './lib/git';
 import { buildSettingsExport, parseSettingsExport } from './lib/settingsExport';
@@ -128,6 +136,7 @@ import { QuickToolbar } from './components/QuickToolbar';
 import {
   BUILTIN_THEMES,
   applyThemeToDocument,
+  languagePalette,
   paletteStyle,
   resolveTheme,
   validateTheme,
@@ -175,6 +184,44 @@ interface ConfirmState {
   message: string;
   confirmLabel: string;
   onConfirm: () => void;
+}
+
+interface LangPickState {
+  title: string;
+  message: string;
+  initial: string;
+  onApply: (languageId: string) => void | Promise<void>;
+}
+
+interface EditorMenuState {
+  x: number;
+  y: number;
+  tabId: string;
+}
+
+interface PastePromptState {
+  tabId: string;
+  from: number;
+  to: number;
+  languageId: string;
+}
+
+interface ChoiceState {
+  title: string;
+  message: string;
+  options: Array<{ id: string; label: string }>;
+}
+
+function baseName(path: string): string {
+  const parts = path.split(/[\\/]/);
+  const name = parts[parts.length - 1] ?? '';
+  const dot = name.lastIndexOf('.');
+  return dot > 0 ? name.slice(0, dot) : name || 'documento';
+}
+
+function dirName(path: string): string {
+  const index = Math.max(path.lastIndexOf('\\'), path.lastIndexOf('/'));
+  return index < 0 ? '' : path.slice(0, index);
 }
 
 interface FindState {
@@ -230,6 +277,8 @@ const DEFAULT_SETTINGS: Settings = {
   autoClosePairs: true,
   formatOnSave: false,
   formatOnOpen: false,
+  autoDetectLanguage: true,
+  autoDetectMaxKb: 256,
   autosave: false,
   autosaveDelayMs: 30000,
   editorConfig: true,
@@ -334,6 +383,7 @@ interface PreparedOpen {
   dirty: boolean;
   indent: TabIndent | null;
   note: string | null;
+  sections: DetectedSection[];
 }
 
 /** Aplica EditorConfig y el formateo al abrir según los ajustes. */
@@ -348,6 +398,7 @@ async function prepareOpenedText(
   let dirty = false;
   let indent: TabIndent | null = null;
   let note: string | null = null;
+  let sections: DetectedSection[] = [];
   if (settings.editorConfig) {
     let props: EditorConfigProps = {};
     if (path) {
@@ -389,7 +440,48 @@ async function prepareOpenedText(
       note = t("Sin formatear al abrir: {0}", [outcome.reason]);
     }
   }
-  return { text: nextText, eol: nextEol, dirty, indent, note };
+  if (settings.autoDetectLanguage && languageId === 'text' && nextText.trim()) {
+    if (!withinDetectionLimit(nextText, settings.autoDetectMaxKb)) {
+      note = t("Archivo demasiado grande para reconocer lenguajes (límite: {0} KB).", [settings.autoDetectMaxKb]);
+    } else {
+      const detected = detectSections(nextText);
+      if (detected.length > 0) {
+        const names = distinctLanguages(detected).map((id) => getLanguage(id).name);
+        note = t("Lenguajes reconocidos: {0}", [names.join(', ')]);
+        if (settings.formatOnOpen) {
+          let rebuilt = '';
+          let cursor = 0;
+          let formatted = false;
+          for (const section of detected) {
+            const slice = nextText.slice(section.from, section.to);
+            rebuilt += nextText.slice(cursor, section.from);
+            const language = getLanguage(section.languageId);
+            const outcome = await formatText(
+              section.languageId,
+              language.name,
+              path || `documento.${language.extensions[0] ?? 'txt'}`,
+              slice,
+              formatterDeps(settings),
+            );
+            if (outcome.ok && !outcome.unchanged) {
+              rebuilt += outcome.text;
+              formatted = true;
+            } else {
+              rebuilt += slice;
+            }
+            cursor = section.to;
+          }
+          rebuilt += nextText.slice(cursor);
+          if (formatted) {
+            nextText = rebuilt;
+            dirty = true;
+          }
+        }
+        sections = detectSections(nextText);
+      }
+    }
+  }
+  return { text: nextText, eol: nextEol, dirty, indent, note, sections };
 }
 
 function applyPreparedTab(tab: Tab, prepared: PreparedOpen): void {
@@ -420,6 +512,12 @@ export default function App() {
   const [tabMenu, setTabMenu] = useState<TabMenuState | null>(null);
   const [dragging, setDragging] = useState(false);
   const [confirmState, setConfirmState] = useState<ConfirmState | null>(null);
+  const [langPick, setLangPick] = useState<LangPickState | null>(null);
+  const [langPickValue, setLangPickValue] = useState('javascript');
+  const [editorMenu, setEditorMenu] = useState<EditorMenuState | null>(null);
+  const [pastePrompt, setPastePrompt] = useState<PastePromptState | null>(null);
+  const [pasteChoose, setPasteChoose] = useState('text');
+  const [choice, setChoice] = useState<ChoiceState | null>(null);
   const [showAbout, setShowAbout] = useState(false);
   const [settingsSection, setSettingsSection] = useState('apariencia');
   const [sidebarTab, setSidebarTab] = useState<SidePanelTab>('explorer');
@@ -490,6 +588,8 @@ export default function App() {
       onCursor: (tabId, cursor, selected, overwrite) =>
         callbacksRef.current.onCursor(tabId, cursor, selected, overwrite),
       onDiagnostics: (tabId, problems) => callbacksRef.current.onDiagnostics?.(tabId, problems),
+      onContextMenu: (tabId, x, y) => callbacksRef.current.onContextMenu?.(tabId, x, y),
+      onPaste: (tabId, text, from, to) => callbacksRef.current.onPaste?.(tabId, text, from, to) ?? false,
     });
   }
   const manager = managerRef.current;
@@ -507,6 +607,31 @@ export default function App() {
       }
       return { ...current, [tabId]: problems };
     });
+  };
+
+  callbacksRef.current.onContextMenu = (tabId, x, y) => {
+    setEditorMenu({ x, y, tabId });
+  };
+
+  callbacksRef.current.onPaste = (tabId, text, from) => {
+    const tab = tabsRef.current.find((item) => item.id === tabId);
+    if (!tab || tab.readonly) {
+      return false;
+    }
+    const settingsNow = settingsRef.current;
+    manager.insertAtSelection(tabId, text);
+    const inserted = text.replace(/\r\n?/g, '\n');
+    if (
+      settingsNow.autoDetectLanguage &&
+      withinDetectionLimit(inserted, settingsNow.autoDetectMaxKb)
+    ) {
+      const languageId = detectLanguageOfText(inserted);
+      if (languageId !== 'text') {
+        setPasteChoose(languageId);
+        setPastePrompt({ tabId, from, to: from + inserted.length, languageId });
+      }
+    }
+    return true;
   };
 
   callbacksRef.current.onDocChanged = (tabId, stats, overwrite) => {
@@ -581,6 +706,10 @@ export default function App() {
     () => paletteStyle(activeLanguage, resolvedTheme),
     [activeLanguage, resolvedTheme],
   );
+
+  useEffect(() => {
+    manager.setPaletteResolver((languageId) => languagePalette(getLanguage(languageId), resolvedTheme));
+  }, [manager, resolvedTheme]);
 
   const reportError = useCallback((error: unknown) => {
     setMessage(errorText(error));
@@ -733,6 +862,9 @@ export default function App() {
       );
       applyPreparedTab(tab, prepared);
       manager.ensureState(tab.id, prepared.text, tab.readonly, null, tab.languageId);
+      if (prepared.sections.length > 0) {
+        manager.setSections(tab.id, prepared.sections);
+      }
       if (prepared.indent) {
         manager.setIndentOverride(tab.id, {
           tabSize: prepared.indent.size,
@@ -788,6 +920,25 @@ export default function App() {
       setLanguage(patch.language);
     }
     setSettings((current) => ({ ...current, ...patch }));
+  }, []);
+
+  const choiceResolve = useRef<((id: string | null) => void) | null>(null);
+  const askChoice = useCallback((config: ChoiceState) => {
+    return new Promise<string | null>((resolve) => {
+      choiceResolve.current = resolve;
+      setChoice(config);
+    });
+  }, []);
+  const answerChoice = useCallback((id: string | null) => {
+    const resolve = choiceResolve.current;
+    choiceResolve.current = null;
+    setChoice(null);
+    resolve?.(id);
+  }, []);
+
+  const openLangPick = useCallback((config: LangPickState) => {
+    setLangPickValue(config.initial);
+    setLangPick(config);
   }, []);
 
   const setSideOpen = useCallback(
@@ -866,6 +1017,7 @@ export default function App() {
       }
       updateTab(tabId, (tab) => ({ ...tab, languageId }));
       manager.setLanguage(tabId, languageId);
+      manager.setSections(tabId, []);
       setMessage(t("Lenguaje: {0}", [getLanguage(languageId).name]));
     },
     [manager, updateTab],
@@ -989,6 +1141,9 @@ export default function App() {
               );
               applyPreparedTab(tab, prepared);
               manager.ensureState(tab.id, prepared.text, tab.readonly, null, tab.languageId);
+              if (prepared.sections.length > 0) {
+                manager.setSections(tab.id, prepared.sections);
+              }
               if (prepared.indent) {
                 manager.setIndentOverride(tab.id, {
                   tabSize: prepared.indent.size,
@@ -1035,6 +1190,9 @@ export default function App() {
               tab.cursor = saved.cursor && saved.cursor.line > 0 ? saved.cursor : { line: 1, column: 1 };
               tab.pinned = Boolean(saved.pinned);
               manager.ensureState(tab.id, prepared.text, tab.readonly, tab.cursor, tab.languageId);
+              if (prepared.sections.length > 0) {
+                manager.setSections(tab.id, prepared.sections);
+              }
               if (prepared.indent) {
                 manager.setIndentOverride(tab.id, {
                   tabSize: prepared.indent.size,
@@ -1370,11 +1528,10 @@ export default function App() {
       });
   }, [activeTheme.material.type, resolvedTheme.base, isMaximized]);
 
-  // Cerrar el menú contextual de pestañas con un clic fuera.
+  // Cerrar los menús contextuales con un clic fuera.
   useEffect(() => {
-    if (!tabMenu) {
+    if (!tabMenu)
       return;
-    }
     const close = () => setTabMenu(null);
     window.addEventListener('mousedown', close);
     window.addEventListener('blur', close);
@@ -1383,6 +1540,19 @@ export default function App() {
       window.removeEventListener('blur', close);
     };
   }, [tabMenu]);
+
+  useEffect(() => {
+    if (!editorMenu) {
+      return;
+    }
+    const close = () => setEditorMenu(null);
+    window.addEventListener('mousedown', close);
+    window.addEventListener('blur', close);
+    return () => {
+      window.removeEventListener('mousedown', close);
+      window.removeEventListener('blur', close);
+    };
+  }, [editorMenu]);
 
   // -------------------------------------------------------------------------
   // Acciones
@@ -1428,11 +1598,70 @@ export default function App() {
         }
         return false;
       }
+      let text = manager.getText(tab.id);
+      const settingsNow = settingsRef.current;
+      let forcePick = saveAs || !tab.path;
+      let pickLanguageId = tab.languageId;
+      let pickSuggested = suggestedSaveName(tab.path || null, tab.languageId);
+      if (
+        !saveAs &&
+        tab.path &&
+        tab.languageId === 'text' &&
+        settingsNow.autoDetectLanguage &&
+        withinDetectionLimit(text, settingsNow.autoDetectMaxKb)
+      ) {
+        const detected = detectSections(text);
+        const languages = distinctLanguages(detected);
+        if (languages.length >= 2) {
+          const names = languages.map((id) => getLanguage(id).name);
+          const answer = await askChoice({
+            title: t("Archivo con varios lenguajes"),
+            message: t("Se detectaron {0} lenguajes en el documento: {1}. ¿Cómo quieres guardarlo?", [
+              languages.length,
+              names.join(', '),
+            ]),
+            options: [
+              { id: 'split', label: t("Guardar un archivo por lenguaje ({0})", [languages.length]) },
+              { id: 'single', label: t("Guardar todo en un archivo (elegir formato)") },
+            ],
+          });
+          if (!answer) {
+            return false;
+          }
+          if (answer === 'split') {
+            const groups = groupSectionsByLanguage(text, detected);
+            const base = baseName(tab.path);
+            const dir = dirName(tab.path);
+            const separator = dir && !dir.endsWith('\\') && !dir.endsWith('/') ? '/' : '';
+            const written: string[] = [];
+            for (const group of groups) {
+              const language = getLanguage(group.languageId);
+              const ext = language.extensions[0] ?? 'txt';
+              const path = `${dir}${separator}${base}.${ext}`;
+              await writeTextFile({
+                path,
+                text: group.text,
+                encoding: tab.encoding,
+                eol: tab.eol,
+                bom: tab.bom,
+              });
+              written.push(`${base}.${ext}`);
+            }
+            updateTab(tab.id, (item) => ({ ...item, dirty: false }));
+            await clearRecovery(tab.id);
+            setMessage(t("Guardado en {0} archivos: {1}", [written.length, written.join(', ')]));
+            return true;
+          }
+          forcePick = true;
+          pickLanguageId = languages[0];
+          pickSuggested = `${baseName(tab.path)}.${getLanguage(languages[0]).extensions[0] ?? 'txt'}`;
+        }
+      }
       let target = tab.path;
-      if (saveAs || !target) {
-        const language = getLanguage(tab.languageId);
+      if (forcePick || !target) {
+        const language = getLanguage(pickLanguageId);
         const picked = await pickSaveFile(
-          suggestedSaveName(tab.path || null, tab.languageId),
+          pickSuggested,
           language.id === 'text' ? t("Archivos de texto") : language.name,
           language.extensions.length > 0 ? language.extensions : ['txt'],
         );
@@ -1441,10 +1670,8 @@ export default function App() {
         }
         target = picked;
       }
-      let text = manager.getText(tab.id);
       let saveNote = '';
-      const settingsNow = settingsRef.current;
-      const targetLanguage = saveAs || !tab.path ? detectLanguageId(target, text) : tab.languageId;
+      const targetLanguage = forcePick || !tab.path ? detectLanguageId(target, text) : tab.languageId;
       if (settingsNow.formatOnSave && formattersForLanguage(targetLanguage).length > 0) {
         const outcome = await formatText(
           targetLanguage,
@@ -1495,7 +1722,7 @@ export default function App() {
       }
       return true;
     },
-    [manager, updateTab],
+    [manager, updateTab, askChoice],
   );
 
   saveOneRef.current = saveOne;
@@ -2401,69 +2628,46 @@ export default function App() {
   // Fase 7: formateo, EditorConfig, macros y autoguardado
   // -------------------------------------------------------------------------
 
-  const formatActive = useCallback(
-    async (selection: boolean) => {
-      const tab = tabsRef.current.find((item) => item.id === activeIdRef.current);
-      if (!tab) {
+  /** Aplica un lenguaje a un rango: colores de sintaxis y, si `format` es true, formateo. */
+  const applyLanguageToRange = useCallback(
+    async (
+      tabId: string,
+      languageId: string,
+      from: number,
+      to: number,
+      format: boolean,
+    ): Promise<void> => {
+      const tab = tabsRef.current.find((item) => item.id === tabId);
+      if (!tab || !hasLanguage(languageId) || languageId === 'text') {
+        return;
+      }
+      const language = getLanguage(languageId);
+      manager.addSection(tabId, from, to, languageId);
+      if (!format) {
+        setMessage(t("Lenguaje aplicado a la selección: {0}", [language.name]));
         return;
       }
       setBusy(true);
       try {
-        const settingsNow = settingsRef.current;
-        const languageName = getLanguage(tab.languageId).name;
-        const filePath = tab.path || 'documento.txt';
-        if (tab.languageId === 'text') {
-          setMessage(
-            t("El documento está en Texto plano. Elige un lenguaje en la barra de estado para aplicar su formato."),
-          );
+        const text = manager.getText(tabId);
+        const slice = text.slice(from, to);
+        const outcome = await formatText(
+          languageId,
+          language.name,
+          tab.path || `documento.${language.extensions[0] ?? 'txt'}`,
+          slice,
+          formatterDeps(settingsRef.current),
+          { selection: true },
+        );
+        if (!outcome.ok) {
+          setMessage(t("Color aplicado ({0}), sin formatear: {1}", [language.name, outcome.reason]));
           return;
         }
-        if (selection) {
-          const range = manager.getSelectionRange(tab.id);
-          if (!range || range.to <= range.from) {
-            setMessage(t("Selecciona el texto que quieres formatear."));
-            return;
-          }
-          const text = manager.getText(tab.id);
-          const outcome = await formatText(
-            tab.languageId,
-            languageName,
-            filePath,
-            text.slice(range.from, range.to),
-            formatterDeps(settingsNow),
-            { selection: true },
-          );
-          if (!outcome.ok) {
-            setMessage(outcome.reason);
-            return;
-          }
-          if (outcome.unchanged) {
-            setMessage(t("La selección ya está formateada ({0}).", [outcome.tool]));
-            return;
-          }
-          manager.replaceRanges(tab.id, [
-            { from: range.from, to: range.to, insert: outcome.text },
-          ]);
+        if (!outcome.unchanged) {
+          manager.replaceRanges(tabId, [{ from, to, insert: outcome.text }]);
           setMessage(t("Selección formateada con {0}.", [outcome.tool]));
         } else {
-          const text = manager.getText(tab.id);
-          const outcome = await formatText(
-            tab.languageId,
-            languageName,
-            filePath,
-            text,
-            formatterDeps(settingsNow),
-          );
-          if (!outcome.ok) {
-            setMessage(outcome.reason);
-            return;
-          }
-          if (outcome.unchanged) {
-            setMessage(t("El documento ya está formateado ({0}).", [outcome.tool]));
-            return;
-          }
-          manager.replaceRanges(tab.id, [{ from: 0, to: text.length, insert: outcome.text }]);
-          setMessage(t("Documento formateado con {0}.", [outcome.tool]));
+          setMessage(t("La selección ya está formateada ({0}).", [outcome.tool]));
         }
       } catch (error) {
         reportError(error);
@@ -2472,6 +2676,164 @@ export default function App() {
       }
     },
     [manager, reportError],
+  );
+
+  /** Convierte el documento en un lenguaje: cambia el lenguaje y formatea todo. */
+  const formatDocumentWithLanguage = useCallback(
+    async (tabId: string, languageId: string): Promise<void> => {
+      const tab = tabsRef.current.find((item) => item.id === tabId);
+      if (!tab || !hasLanguage(languageId) || languageId === 'text') {
+        return;
+      }
+      const language = getLanguage(languageId);
+      updateTab(tabId, (item) => ({ ...item, languageId }));
+      manager.setLanguage(tabId, languageId);
+      manager.setSections(tabId, []);
+      setBusy(true);
+      try {
+        const text = manager.getText(tabId);
+        const outcome = await formatText(
+          languageId,
+          language.name,
+          tab.path || `documento.${language.extensions[0] ?? 'txt'}`,
+          text,
+          formatterDeps(settingsRef.current),
+        );
+        if (!outcome.ok) {
+          setMessage(t("Lenguaje {0} aplicado, sin formatear: {1}", [language.name, outcome.reason]));
+          return;
+        }
+        if (!outcome.unchanged) {
+          manager.replaceRanges(tabId, [{ from: 0, to: text.length, insert: outcome.text }]);
+          setMessage(t("Documento formateado con {0}.", [outcome.tool]));
+        } else {
+          setMessage(t("El documento ya está formateado ({0}).", [outcome.tool]));
+        }
+      } catch (error) {
+        reportError(error);
+      } finally {
+        setBusy(false);
+      }
+    },
+    [manager, reportError, updateTab],
+  );
+
+  const recognizeSelection = useCallback(
+    async (tabId: string, from: number, to: number): Promise<void> => {
+      const slice = manager.getText(tabId).slice(from, to);
+      const languageId = detectLanguageOfText(slice);
+      if (languageId === 'text') {
+        setMessage(t("No se reconoció un lenguaje en el texto seleccionado."));
+        return;
+      }
+      await applyLanguageToRange(tabId, languageId, from, to, true);
+    },
+    [applyLanguageToRange, manager],
+  );
+
+  const recognizeDocumentSections = useCallback(async (): Promise<void> => {
+    const tab = tabsRef.current.find((item) => item.id === activeIdRef.current);
+    if (!tab) {
+      return;
+    }
+    const text = manager.getText(tab.id);
+    const settingsNow = settingsRef.current;
+    if (!withinDetectionLimit(text, settingsNow.autoDetectMaxKb)) {
+      setMessage(t("El documento supera el límite de {0} KB para reconocer lenguajes.", [settingsNow.autoDetectMaxKb]));
+      return;
+    }
+    const detected = detectSections(text);
+    if (detected.length === 0) {
+      setMessage(t("No se reconocieron lenguajes en el documento."));
+      return;
+    }
+    manager.setSections(tab.id, detected);
+    const names = distinctLanguages(detected).map((id) => getLanguage(id).name);
+    setMessage(t("Lenguajes reconocidos: {0}", [names.join(', ')]));
+  }, [manager]);
+
+  const openSelectionLanguagePicker = useCallback(() => {
+    const tab = tabsRef.current.find((item) => item.id === activeIdRef.current);
+    if (!tab) {
+      return;
+    }
+    const range = manager.getSelectionRange(tab.id);
+    if (!range || range.to <= range.from) {
+      setMessage(t("Selecciona el texto que quieres formatear."));
+      return;
+    }
+    const selected = manager.getText(tab.id).slice(range.from, range.to);
+    const detected = detectLanguageOfText(selected);
+    openLangPick({
+      title: t("Elegir lenguaje para la selección"),
+      message: t("Elige el lenguaje con el que quieres colorear el texto seleccionado."),
+      initial: detected !== 'text' ? detected : tab.languageId !== 'text' ? tab.languageId : 'javascript',
+      onApply: (languageId) => applyLanguageToRange(tab.id, languageId, range.from, range.to, false),
+    });
+  }, [applyLanguageToRange, manager, openLangPick]);
+
+  const formatActive = useCallback(
+    async (selection: boolean) => {
+      const tab = tabsRef.current.find((item) => item.id === activeIdRef.current);
+      if (!tab) {
+        return;
+      }
+      if (selection) {
+        const range = manager.getSelectionRange(tab.id);
+        if (!range || range.to <= range.from) {
+          setMessage(t("Selecciona el texto que quieres formatear."));
+          return;
+        }
+        const selected = manager.getText(tab.id).slice(range.from, range.to);
+        const detected = detectLanguageOfText(selected);
+        openLangPick({
+          title: t("Formatear selección"),
+          message: t("Elige el lenguaje con el que quieres formatear y colorear la selección."),
+          initial: detected !== 'text' ? detected : tab.languageId !== 'text' ? tab.languageId : 'javascript',
+          onApply: (languageId) => applyLanguageToRange(tab.id, languageId, range.from, range.to, true),
+        });
+        return;
+      }
+      if (tab.languageId === 'text') {
+        const detected = detectLanguageOfText(manager.getText(tab.id));
+        openLangPick({
+          title: t("Formatear documento"),
+          message: t("El documento está en Texto plano. Elige el lenguaje para formatearlo y colorearlo."),
+          initial: detected !== 'text' ? detected : 'javascript',
+          onApply: (languageId) => formatDocumentWithLanguage(tab.id, languageId),
+        });
+        return;
+      }
+      setBusy(true);
+      try {
+        const settingsNow = settingsRef.current;
+        const languageName = getLanguage(tab.languageId).name;
+        const filePath = tab.path || 'documento.txt';
+        const text = manager.getText(tab.id);
+        const outcome = await formatText(
+          tab.languageId,
+          languageName,
+          filePath,
+          text,
+          formatterDeps(settingsNow),
+        );
+        if (!outcome.ok) {
+          setMessage(outcome.reason);
+          return;
+        }
+        if (outcome.unchanged) {
+          setMessage(t("El documento ya está formateado ({0}).", [outcome.tool]));
+          return;
+        }
+        manager.replaceRanges(tab.id, [{ from: 0, to: text.length, insert: outcome.text }]);
+        setMessage(t("Documento formateado con {0}.", [outcome.tool]));
+      } catch (error) {
+        reportError(error);
+      } finally {
+        setBusy(false);
+      }
+    },
+    [applyLanguageToRange, formatDocumentWithLanguage, manager, openLangPick, reportError, openSelectionLanguagePicker],
   );
 
   const updateMacros = useCallback(
@@ -2832,7 +3194,9 @@ export default function App() {
     { id: 'comparar-archivo', label: t("Comparar archivo activo con un archivo…"), group: t("Archivo"), run: () => void compareWithFile() },
     { id: 'comparar-dos', label: t("Comparar dos archivos…"), group: t("Archivo"), run: () => void compareTwoFiles() },
     { id: 'formatear', label: t("Formatear documento"), group: t("Edición"), run: () => void formatActive(false) },
-    { id: 'formatear-seleccion', label: t("Formatear selección"), group: t("Edición"), run: () => void formatActive(true) },
+    { id: 'formatear-seleccion', label: t("Formatear selección…"), group: t("Edición"), run: () => void formatActive(true) },
+    { id: 'elegir-lenguaje', label: t("Elegir lenguaje para la selección…"), group: t("Edición"), run: () => openSelectionLanguagePicker() },
+    { id: 'reconocer-formato', label: t("Reconocer lenguajes del documento"), group: t("Edición"), run: () => void recognizeDocumentSections() },
     {
       id: 'macro-grabar',
       label: recordingMacro ? t("Detener grabación de macro") : t("Grabar macro"),
@@ -2980,6 +3344,8 @@ export default function App() {
         menuEntry('columnas'),
         menuEntry('formatear'),
         menuEntry('formatear-seleccion'),
+        menuEntry('elegir-lenguaje'),
+        menuEntry('reconocer-formato'),
         menuSep,
         menuEntry('macro-grabar'),
         menuEntry('macros'),
@@ -3398,6 +3764,37 @@ export default function App() {
                   </label>
                   <p className="settings-help">
                     {t("El formateo usa la herramienta externa del lenguaje elegido para el documento. Elige el lenguaje en la barra de estado.")}
+                  </p>
+                </fieldset>
+                <fieldset className="settings-group settings-group-wide">
+                  <legend>{t("Reconocimiento automático de lenguajes")}</legend>
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={settings.autoDetectLanguage}
+                      onChange={(event) => updateSettings({ autoDetectLanguage: event.target.checked })}
+                    />
+                    {t("Reconocer lenguajes automáticamente al abrir y al pegar")}
+                  </label>
+                  <label>
+                    {t("Límite de tamaño para reconocer lenguajes (KB)")}
+                    <input
+                      type="number"
+                      min={16}
+                      max={16384}
+                      value={settings.autoDetectMaxKb}
+                      onChange={(event) =>
+                        updateSettings({
+                          autoDetectMaxKb: Math.max(
+                            16,
+                            Math.min(16384, Number(event.target.value) || DEFAULT_SETTINGS.autoDetectMaxKb),
+                          ),
+                        })
+                      }
+                    />
+                  </label>
+                  <p className="settings-help">
+                    {t("En archivos de texto la app reconoce cada sección y le aplica los colores de su lenguaje. Al pegar texto reconocido te ofrece aplicar formato y colores. Si el archivo tiene varios lenguajes, al guardarlo puedes separarlo en un archivo por lenguaje.")}
                   </p>
                 </fieldset>
                 <fieldset className="settings-group settings-group-wide">
@@ -3909,6 +4306,229 @@ export default function App() {
               </button>
             </div>
           </form>
+        </Dialog>
+      )}
+
+      {editorMenu && (() => {
+        const menuTabId = editorMenu.tabId;
+        const range = manager.getSelectionRange(menuTabId);
+        const close = () => setEditorMenu(null);
+        const copySelection = async (cut: boolean) => {
+          if (!range || range.to <= range.from) {
+            return;
+          }
+          try {
+            await navigator.clipboard.writeText(manager.getSelectedText(menuTabId));
+            if (cut) {
+              manager.insertAtSelection(menuTabId, '');
+            }
+          } catch {
+            setMessage(t("No se pudo acceder al portapapeles."));
+          }
+        };
+        const pasteFromClipboard = async () => {
+          try {
+            const clip = await navigator.clipboard.readText();
+            if (clip) {
+              manager.insertAtSelection(menuTabId, clip);
+            }
+          } catch {
+            setMessage(t("No se pudo leer el portapapeles."));
+          }
+        };
+        return (
+          <div
+            className="context-menu"
+            role="menu"
+            style={{ left: editorMenu.x, top: editorMenu.y }}
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <button type="button" role="menuitem" disabled={!range} onClick={() => { close(); void copySelection(false); }}>
+              {t("Copiar")}
+            </button>
+            <button type="button" role="menuitem" disabled={!range} onClick={() => { close(); void copySelection(true); }}>
+              {t("Cortar")}
+            </button>
+            <button type="button" role="menuitem" onClick={() => { close(); void pasteFromClipboard(); }}>
+              {t("Pegar")}
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              disabled={!range}
+              onClick={() => {
+                close();
+                void formatActive(true);
+              }}
+            >
+              {t("Formatear selección…")}
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              disabled={!range}
+              onClick={() => {
+                close();
+                if (range) {
+                  void recognizeSelection(menuTabId, range.from, range.to);
+                }
+              }}
+            >
+              {t("Reconocer formato de la selección")}
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              disabled={!range}
+              onClick={() => {
+                close();
+                openSelectionLanguagePicker();
+              }}
+            >
+              {t("Elegir lenguaje para la selección…")}
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              disabled={!range}
+              onClick={() => {
+                close();
+                if (range) {
+                  manager.clearSectionsRange(menuTabId, range.from, range.to);
+                  setMessage(t("Formato de color quitado de la selección."));
+                }
+              }}
+            >
+              {t("Quitar formato de la selección")}
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                close();
+                void recognizeDocumentSections();
+              }}
+            >
+              {t("Reconocer lenguajes del documento")}
+            </button>
+          </div>
+        );
+      })()}
+
+      {langPick && (
+        <Dialog
+          title={langPick.title}
+          width={420}
+          onClose={() => setLangPick(null)}
+          footer={
+            <>
+              <button type="button" onClick={() => setLangPick(null)}>
+                {t("Cancelar")}
+              </button>
+              <button
+                type="button"
+                className="primary"
+                onClick={() => {
+                  const action = langPick.onApply;
+                  const value = langPickValue;
+                  setLangPick(null);
+                  void action(value);
+                }}
+              >
+                {t("Aplicar")}
+              </button>
+            </>
+          }
+        >
+          <div className="dialog-form">
+            <p className="dialog-message">{langPick.message}</p>
+            <label>
+              {t("Lenguaje")}
+              <select value={langPickValue} onChange={(event) => setLangPickValue(event.target.value)}>
+                {allLanguagesList()
+                  .filter((language) => language.id !== 'text')
+                  .map((language) => (
+                    <option key={language.id} value={language.id}>
+                      {language.name}
+                    </option>
+                  ))}
+              </select>
+            </label>
+          </div>
+        </Dialog>
+      )}
+
+      {pastePrompt && (
+        <Dialog
+          title={t("Lenguaje reconocido")}
+          width={420}
+          onClose={() => setPastePrompt(null)}
+          footer={
+            <>
+              <button type="button" onClick={() => setPastePrompt(null)}>
+                {t("Dejar como texto")}
+              </button>
+              <button
+                type="button"
+                className="primary"
+                onClick={() => {
+                  const prompt = pastePrompt;
+                  const languageId = pasteChoose;
+                  setPastePrompt(null);
+                  void applyLanguageToRange(prompt.tabId, languageId, prompt.from, prompt.to, true);
+                }}
+              >
+                {t("Aplicar formato y colores")}
+              </button>
+            </>
+          }
+        >
+          <div className="dialog-form">
+            <p className="dialog-message">
+              {t("Se reconoció {0} en el texto pegado. ¿Aplicar formato y colores?", [
+                getLanguage(pastePrompt.languageId).name,
+              ])}
+            </p>
+            <label>
+              {t("Lenguaje")}
+              <select value={pasteChoose} onChange={(event) => setPasteChoose(event.target.value)}>
+                {allLanguagesList()
+                  .filter((language) => language.id !== 'text')
+                  .map((language) => (
+                    <option key={language.id} value={language.id}>
+                      {language.name}
+                    </option>
+                  ))}
+              </select>
+            </label>
+          </div>
+        </Dialog>
+      )}
+
+      {choice && (
+        <Dialog
+          title={choice.title}
+          width={440}
+          onClose={() => answerChoice(null)}
+          footer={
+            <>
+              <button type="button" onClick={() => answerChoice(null)}>
+                {t("Cancelar")}
+              </button>
+              {choice.options.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  className="primary"
+                  onClick={() => answerChoice(option.id)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </>
+          }
+        >
+          <p className="dialog-message">{choice.message}</p>
         </Dialog>
       )}
 

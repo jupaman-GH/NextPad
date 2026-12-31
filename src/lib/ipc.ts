@@ -49,6 +49,10 @@ export interface Settings {
   autoClosePairs: boolean;
   formatOnSave: boolean;
   formatOnOpen: boolean;
+  /** Reconocer lenguajes al abrir, al pegar y al guardar texto plano. */
+  autoDetectLanguage: boolean;
+  /** Tamaño máximo (KB) del texto para el reconocimiento automático de lenguajes. */
+  autoDetectMaxKb: number;
   autosave: boolean;
   autosaveDelayMs: number;
   editorConfig: boolean;

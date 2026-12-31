@@ -33,6 +33,8 @@ const baseSettings: Settings = {
   autoClosePairs: true,
   formatOnSave: false,
   formatOnOpen: false,
+  autoDetectLanguage: true,
+  autoDetectMaxKb: 256,
   autosave: false,
   autosaveDelayMs: 30000,
   editorConfig: true,
