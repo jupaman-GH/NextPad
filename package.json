@@ -1,7 +1,7 @@
 {
   "name": "nextpad",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "NextPad: bloc de notas y editor de código con Tauri 2, React y Rust",
   "license": "GPL-3.0-or-later",
   "type": "module",

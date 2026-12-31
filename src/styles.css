@@ -775,7 +775,7 @@ body {
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px 12px;
-  background: var(--theme-panel-rgba, var(--surface));
+  background: var(--theme-editor-rgba, var(--theme-panel-rgba, var(--surface)));
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   border-left: 1px solid var(--border);
@@ -823,7 +823,7 @@ body {
   padding: 0 8px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--window-bg);
+  background: var(--theme-control-rgba, var(--window-bg));
   color: var(--text-primary);
   font: inherit;
   cursor: pointer;
@@ -831,7 +831,7 @@ body {
 
 .theme-item.active {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  background: color-mix(in srgb, var(--accent) 16%, var(--theme-control-rgba, var(--surface)));
 }
 
 .theme-item em {
@@ -859,7 +859,7 @@ body {
   padding: 0 10px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--window-bg);
+  background: var(--theme-control-rgba, var(--window-bg));
   color: var(--text-primary);
   font: inherit;
   cursor: pointer;
@@ -903,7 +903,7 @@ body {
 
 .theme-tabs button.active {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  background: color-mix(in srgb, var(--accent) 16%, var(--theme-control-rgba, var(--surface)));
   color: var(--text-primary);
 }
 
@@ -958,7 +958,7 @@ body {
   padding: 0 6px;
   border: 1px solid var(--border);
   border-radius: 5px;
-  background: var(--window-bg);
+  background: var(--theme-control-rgba, var(--window-bg));
   color: var(--text-primary);
   font: inherit;
   font-size: 11px;
@@ -1140,7 +1140,36 @@ body,
 :root[data-material='micaAlt'] .theme-editor,
 :root[data-material='acrylic'] .theme-editor,
 :root[data-material='diffuse'] .theme-editor {
+  background: var(--theme-editor-rgba, var(--theme-panel-rgba, var(--surface)));
   border-left-color: var(--material-border-rgba);
+}
+
+:root[data-material='mica'] .theme-editor .theme-item,
+:root[data-material='micaAlt'] .theme-editor .theme-item,
+:root[data-material='acrylic'] .theme-editor .theme-item,
+:root[data-material='diffuse'] .theme-editor .theme-item,
+:root[data-material='mica'] .theme-editor .theme-actions button,
+:root[data-material='micaAlt'] .theme-editor .theme-actions button,
+:root[data-material='acrylic'] .theme-editor .theme-actions button,
+:root[data-material='diffuse'] .theme-editor .theme-actions button,
+:root[data-material='mica'] .theme-editor .theme-body button,
+:root[data-material='micaAlt'] .theme-editor .theme-body button,
+:root[data-material='acrylic'] .theme-editor .theme-body button,
+:root[data-material='diffuse'] .theme-editor .theme-body button,
+:root[data-material='mica'] .theme-editor .color-hex,
+:root[data-material='micaAlt'] .theme-editor .color-hex,
+:root[data-material='acrylic'] .theme-editor .color-hex,
+:root[data-material='diffuse'] .theme-editor .color-hex,
+:root[data-material='mica'] .theme-editor .theme-form input[type='text'],
+:root[data-material='micaAlt'] .theme-editor .theme-form input[type='text'],
+:root[data-material='acrylic'] .theme-editor .theme-form input[type='text'],
+:root[data-material='diffuse'] .theme-editor .theme-form input[type='text'],
+:root[data-material='mica'] .theme-editor .theme-form select,
+:root[data-material='micaAlt'] .theme-editor .theme-form select,
+:root[data-material='acrylic'] .theme-editor .theme-form select,
+:root[data-material='diffuse'] .theme-editor .theme-form select {
+  background: var(--theme-control-rgba, var(--window-bg));
+  border-color: var(--material-border-rgba);
 }
 
 :root[data-material='mica'] .settings-header,

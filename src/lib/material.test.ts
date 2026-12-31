@@ -34,6 +34,8 @@ describe('materiales de ventana', () => {
   it('el panel del editor de temas es acrílico con al menos 50 % de cuerpo y sigue la opacidad', () => {
     expect(frostedPanelStyle('#112233', 0, 0.3)['--theme-panel-rgba']).toBe('rgba(17, 34, 51, 0.650)');
     expect(frostedPanelStyle('#112233', 0, 0.3)['--settings-card-rgba']).toBe('rgba(17, 34, 51, 0.850)');
+    expect(frostedPanelStyle('#112233', 0, 0.3)['--theme-editor-rgba']).toBe('rgba(17, 34, 51, 0.850)');
+    expect(frostedPanelStyle('#112233', 0, 0.3)['--theme-control-rgba']).toBe('rgba(17, 34, 51, 1.000)');
     expect(frostedPanelStyle('#112233', 1, 1)['--theme-panel-rgba']).toBe('rgba(17, 34, 51, 1.000)');
     expect(frostedPanelStyle('#112233', 1, 1)['--settings-card-rgba']).toBe('rgba(17, 34, 51, 1.000)');
     expect(frostedPanelStyle('#112233', 0.2, 0.85)['--theme-panel-rgba']).toBe('rgba(17, 34, 51, 0.925)');

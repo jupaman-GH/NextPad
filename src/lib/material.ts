@@ -104,8 +104,11 @@ export function frostedPanelStyle(
   const base = Math.max(clampWindowOpacity(windowOpacity), clampEditorOpacity(editorOpacity));
   const alpha = FROSTED_PANEL_MIN_OPACITY + (1 - FROSTED_PANEL_MIN_OPACITY) * base;
   const cardAlpha = Math.min(1, alpha + 0.2);
+  const controlAlpha = Math.min(1, alpha + 0.35);
   return {
     '--theme-panel-rgba': hexToRgba(tint, alpha),
     '--settings-card-rgba': hexToRgba(tint, cardAlpha),
+    '--theme-editor-rgba': hexToRgba(tint, cardAlpha),
+    '--theme-control-rgba': hexToRgba(tint, controlAlpha),
   };
 }
