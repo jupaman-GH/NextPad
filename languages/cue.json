@@ -1,0 +1,85 @@
+{
+  "id": "cue",
+  "name": "CUE Sheet",
+  "origin": "notepadnext",
+  "source": "cue.lua",
+  "lexer": "conf",
+  "extensions": [
+    "cue"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "REM"
+  },
+  "keywords": {
+    "0": "arranger catalog cdtextfile composer file flags index isrc message performer postgap pregap rem songwriter title track",
+    "1": "aiff audio binary cdg comment data date dcp discid fps genre mode1 mode1_raw mode2 mode2_raw motorola mp3 pre replaygain_album_gain replaygain_track_gain scms wave"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "NUMBER": {
+      "id": 2,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "IDENTIFIER": {
+      "id": 3,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "EXTENSION": {
+      "id": 4,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "PARAMETER": {
+      "id": 5,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "parameter"
+    },
+    "STRING": {
+      "id": 6,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "OPERATOR": {
+      "id": 7,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "IP": {
+      "id": 8,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "DIRECTIVE": {
+      "id": 9,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    }
+  }
+}

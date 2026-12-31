@@ -1,0 +1,28 @@
+{
+  "id": "typescript",
+  "name": "TypeScript",
+  "origin": "nextpad",
+  "lexer": "javascript",
+  "extensions": ["ts", "tsx", "mts", "cts"],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 2,
+  "useTabs": false,
+  "comments": { "line": "//", "blockStart": "/*", "blockEnd": "*/" },
+  "keywords": {},
+  "styles": {
+    "DEFAULT": { "id": 0, "role": "default", "fg": "#000000" },
+    "KEYWORD": { "id": 1, "role": "keyword", "fg": "#0000FF", "bold": true },
+    "TYPE": { "id": 2, "role": "type", "fg": "#267F99" },
+    "BUILTIN": { "id": 3, "role": "builtin", "fg": "#795E26" },
+    "STRING": { "id": 4, "role": "string", "fg": "#A31515" },
+    "NUMBER": { "id": 5, "role": "number", "fg": "#098658" },
+    "COMMENT": { "id": 6, "role": "comment", "fg": "#008000" },
+    "COMMENT DOC": { "id": 7, "role": "commentDoc", "fg": "#008080" },
+    "OPERATOR": { "id": 8, "role": "operator", "fg": "#000080" },
+    "PUNCTUATION": { "id": 9, "role": "punctuation", "fg": "#000000" },
+    "DECORATOR": { "id": 10, "role": "decorator", "fg": "#0000FF" },
+    "REGEX": { "id": 11, "role": "regex", "fg": "#AF00DB" },
+    "VARIABLE": { "id": 12, "role": "variable", "fg": "#001080" }
+  }
+}

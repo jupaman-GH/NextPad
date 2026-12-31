@@ -1,0 +1,191 @@
+{
+  "id": "erlang",
+  "name": "Erlang",
+  "origin": "notepadnext",
+  "source": "erlang.lua",
+  "lexer": "erlang",
+  "extensions": [
+    "erl",
+    "hrl"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "%"
+  },
+  "keywords": {
+    "0": "after and andalso band begin bnot bor bsl bsr bxor case catch cond div end fun if let not of or orelse query receive rem try when xor",
+    "1": "erlang: abs adler32 adler32_combine erlang:append_element apply atom_to_binary atom_to_list binary_to_atom binary_to_existing_atom binary_to_list bitstring_to_list binary_to_term bit_size erlang:bump_reductions byte_size erlang:cancel_timer check_process_code concat_binary crc32 crc32_combine date decode_packet delete_module erlang:demonitor disconnect_node erlang:display element erase erlang:error exit float float_to_list erlang:fun_info erlang:fun_to_list erlang:function_exported garbage_collect get erlang:get_cookie get_keys erlang:get_stacktrace group_leader halt erlang:hash hd erlang:hibernate integer_to_list erlang:integer_to_list iolist_to_binary iolist_size is_alive is_atom is_binary is_bitstring is_boolean erlang:is_builtin is_float is_function is_integer is_list is_number is_pid is_port is_process_alive is_record is_reference is_tuple length link list_to_atom list_to_binary list_to_bitstring list_to_existing_atom list_to_float list_to_integer erlang:list_to_integer list_to_pid list_to_tuple load_module erlang:load_nif erlang:loaded erlang:localtime erlang:localtime_to_universaltime make_ref erlang:make_tuple erlang:max erlang:md5 erlang:md5_final erlang:md5_init erlang:md5_update erlang:memory erlang:min module_loaded erlang:monitor monitor_node node nodes now open_port erlang:phash erlang:phash2 pid_to_list port_close port_command erlang:port_command port_connect port_control erlang:port_call erlang:port_info erlang:port_to_list erlang:ports pre_loaded erlang:process_display process_flag process_info processes purge_module put erlang:raise erlang:read_timer erlang:ref_to_list register registered erlang:resume_process round self erlang:send erlang:send_after erlang:send_nosuspend erlang:set_cookie setelement size spawn spawn_link spawn_monitor spawn_opt split_binary erlang:start_timer statistics erlang:suspend_process erlang:system_flag erlang:system_info erlang:system_monitor erlang:system_profile term_to_binary throw time tl erlang:trace erlang:trace_delivered erlang:trace_info erlang:trace_pattern trunc tuple_size tuple_to_list erlang:universaltime erlang:universaltime_to_localtime unlink unregister whereis erlang:yield",
+    "2": "-define -else -endif -ifdef -ifndef -include -include_lib -undef",
+    "3": "-behavior -behaviour -compile -created -created_by -export -file -import -module -modified -modified_by -record -revision -spec -type -vsn",
+    "4": "@author @clear @copyright @deprecated @doc @docfile @end @equiv @headerfile @hidden @private @reference @see @since @spec @throws @title @todo @TODO @type @version",
+    "5": "@date @docRoot @link @module @package @section @time @type @version"
+  },
+  "styles": {
+    "DEFAULT STYLE": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "DEFAULT COMMENT": {
+      "id": 1,
+      "fg": "#D00000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "FUNCTION COMMENT": {
+      "id": 14,
+      "fg": "#3F5FBF",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "MODULE COMMENT": {
+      "id": 15,
+      "fg": "#3F5FBF",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "DOCUMENTATION HELPER IN COMMENT": {
+      "id": 16,
+      "fg": "#3F5FBF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "commentDoc"
+    },
+    "DOCUMENTATION MACRO IN COMMENT": {
+      "id": 17,
+      "fg": "#3F5FBF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "italic": true,
+      "role": "commentDoc"
+    },
+    "VARIABLE": {
+      "id": 2,
+      "fg": "#7F0000",
+      "bg": "#FFFFFF",
+      "role": "variable"
+    },
+    "NUMBER": {
+      "id": 3,
+      "fg": "#007F00",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "STRING": {
+      "id": 5,
+      "fg": "#FF901E",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "CHARACTER": {
+      "id": 9,
+      "fg": "#007F00",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "MACRO": {
+      "id": 10,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "builtin"
+    },
+    "MACRO QUOTED": {
+      "id": 19,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "RECORD": {
+      "id": 11,
+      "fg": "#7F7F00",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "RECORD QUOTED": {
+      "id": 20,
+      "fg": "#7F7F00",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "string"
+    },
+    "ATOM": {
+      "id": 7,
+      "fg": "#7F7F00",
+      "bg": "#FFFFFF",
+      "role": "constant"
+    },
+    "ATOM QUOTED": {
+      "id": 18,
+      "fg": "#7F7F00",
+      "bg": "#FFFFFF",
+      "role": "constant"
+    },
+    "NODE NAME": {
+      "id": 13,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "attribute"
+    },
+    "NODE NAME QUOTED": {
+      "id": 21,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "attribute"
+    },
+    "RESERVED WORDS": {
+      "id": 4,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "BUILT-IN FUNCTIONS": {
+      "id": 22,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "builtin"
+    },
+    "FUNCTION NAME": {
+      "id": 8,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "role": "function"
+    },
+    "MODULE NAME": {
+      "id": 23,
+      "fg": "#00CCCC",
+      "bg": "#FFFFFF",
+      "role": "namespace"
+    },
+    "MODULE ATTRIBUTES": {
+      "id": 24,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "attribute"
+    },
+    "PREPROCESSOR": {
+      "id": 12,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "preprocessor"
+    },
+    "OPERATORS": {
+      "id": 6,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "operator"
+    },
+    "UNKNOWN: ERROR": {
+      "id": 31,
+      "fg": "#000000",
+      "bg": "#FF0000",
+      "role": "error"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "caml",
+  "name": "Caml",
+  "origin": "notepadnext",
+  "source": "caml.lua",
+  "lexer": "caml",
+  "extensions": [
+    "ml",
+    "mli",
+    "sml",
+    "thy"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "",
+    "blockStart": "(*",
+    "blockEnd": "*)"
+  },
+  "keywords": {
+    "0": "and as assert asr begin class constraint do done downto else end exception external false for fun function functor if in include inherit initializer land lazy let lor lsl lsr lxor match method mod module mutable new object of open or private rec sig struct then to true try type val virtual when while with",
+    "1": "option Some None ignore ref lnot succ pred",
+    "2": "array bool char float int list string unit"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "IDENTIFIER": {
+      "id": 1,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "TAGNAME": {
+      "id": 2,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "tag"
+    },
+    "INSTRUCTION WORD": {
+      "id": 3,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "BUILIN FUNC & TYPE": {
+      "id": 4,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "builtin"
+    },
+    "TYPE": {
+      "id": 5,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "type"
+    },
+    "LINENUM": {
+      "id": 6,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "preprocessor"
+    },
+    "OPERATOR": {
+      "id": 7,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "NUMBER": {
+      "id": 8,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "CHARACTER": {
+      "id": 9,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "STRING": {
+      "id": 11,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "COMMENT": {
+      "id": 12,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT LINE": {
+      "id": 13,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT DOC": {
+      "id": 14,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "COMMENT LINE DOC": {
+      "id": 15,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    }
+  }
+}

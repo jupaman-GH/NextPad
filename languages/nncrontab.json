@@ -1,0 +1,95 @@
+{
+  "id": "nncrontab",
+  "name": "extended crontab",
+  "origin": "notepadnext",
+  "source": "nncrontab.lua",
+  "lexer": "nncrontab",
+  "extensions": [
+    "tab",
+    "spf"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "#"
+  },
+  "keywords": {
+    "0": "AGAIN ALLOT AND Action BEGIN CASE COMPARE CONSTANT CREATE DO Days ELSE ENDCASE ENDOF EVAL-SUBST EVALUATE FALSE Hours I IF LEAVE LOOP Minutes Months NOT OF OFF ON OR PAD REPEAT Rule SET THEN TRUE Time UNTIL VALUE VARIABLE WHILE WeekDays Years",
+    "1": "</JScript> </SCRIPT> </VBScript> <JScript> <VBScript> ACCESS-DATE BEEP CALL_DIAL CALL_HANGUP CHAR CLIPBOARD CONSOLE CREATION-DATE CUR-DATE DATE- DATE-INTERVAL DELAY DIAL DIR-CREATE DIR-DELETE DIR-EMPTY DIR-SIZE Day@ Domain ERR-MSG EXIST FILE-ACCESS-DATE FILE-APPEND FILE-COPY FILE-CREATE FILE-CREATION-DATE FILE-CROP FILE-DATE FILE-DELETE FILE-EMPTY FILE-EXIST FILE-MOVE FILE-RENAME FILE-SIZE FILE-WRITE FILE-WRITE-DATE FOR-CHILD-WINDOWS FOR-FILES FOR-WINDOWS FREE-SPACE GET-CUR-TIME GET-REG GET-VER GetTickCount HANGUP HIDE-ICON HINT HINT-OFF HINT-POS HINT-SIZE HINTW HOST-EXIST Hour@ IDLE INTERVAL IS-ARCHIVE IS-DIR IS-HIDDEN IS-READONLY IS-SYSTEM KILL LAUNCH LOG LOGGEDON LOGOFF LogonBatch LogonInteractive LogonNetwork MOUSE-LBCLK MOUSE-LBDCLK MOUSE-LBDN MOUSE-LBUP MOUSE-MOVE MOUSE-MOVER MOUSE-MOVEW MOUSE-RBCLK MOUSE-RBDCLK MOUSE-RBDN MOUSE-RBUP MSG Min@ Mon@ MonitorResponseTime NHOST-EXIST No ONLINE PAUSE PLAY-SOUND PLAY-SOUNDW POP3-CHECK POWEROFF PROC-EXIST PROC-TIME PURGE-OLD PURGE-OLDA PURGE-OLDW Password QSTART-APP QSTART-APPW QUERY QUIT RASDomain RASError RASPassword RASPhone RASSecPassword RASUser RE-ALL RE-MATCH REBOOT REG-DELETE-KEY REG-DELETE-VALUE REG-DWORD REG-SZ REMINDER RUN SEND-KEYS SEND-KEYS-DELAY SHOW-ICON SHUTDOWN START-APP START-APPW START-QUIT START-TIME Sec@ SecPassword THINT THINTW TimeSec@ TMSG TQUERY User WDay@ WIN-ACTIVATE WIN-ACTIVE WIN-CLICK WIN-CLOSE WIN-EXIST WIN-HIDE WIN-HWND WIN-MAXIMIZE WIN-MINIMIZE WIN-MOVE WIN-MOVER WIN-RESTORE WIN-SEND-KEYS WIN-SHOW WIN-TERMINATE WIN-TOPMOST WIN-VER WIN-WAIT WINAPI WRITE-DATE WatchClipboard WatchConnect WatchDir WatchDisconnect WatchDriveInsert WatchDriveRemove WatchFile WatchProc WatchProcStop WatchWinActivate WatchWinCreate WatchWinDestroy WatchWindow WinNT Year@ Yes",
+    "2": "ALL AboveNormalPriority AsService BelowNormalPriority FILESONLY HighPriority IdlePriority LoadProfile NoActive NoDel NoLog NoRunAs NormalPriority OnceADay OnceAHour OnceAMonth OnceAWeek RECURSIVE RealtimePriority RunOnce SWHide ShowMaximized ShowMinimized ShowNoActivate ShowNormal StartIn StartPos StartSize TODEPTH WATCH-CHANGE-ATTRIBUTES WATCH-CHANGE-DIR-NAME WATCH-CHANGE-FILE-NAME WATCH-CHANGE-LAST-WRITE WATCH-CHANGE-SECURITY WATCH-CHANGE-SIZE WaitFor WatchSubtree WithoutProfile"
+  },
+  "styles": {
+    "WHITESPACE": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#007F00",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "TASK START/END": {
+      "id": 2,
+      "fg": "#FFFF00",
+      "bg": "#606060",
+      "role": "annotation"
+    },
+    "SECTION KEYWORDS": {
+      "id": 3,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "KEYWORDS": {
+      "id": 4,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "MODIFICATORS": {
+      "id": 5,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "keyword"
+    },
+    "ASTERISK": {
+      "id": 6,
+      "fg": "#000000",
+      "bg": "#FFE0FF",
+      "bold": true,
+      "role": "operator"
+    },
+    "NUMBER": {
+      "id": 7,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "DOUBLE QUOTED STRING": {
+      "id": 8,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "ENVIRONMENT VARIABLE": {
+      "id": 9,
+      "fg": "#000000",
+      "bg": "#FFFFE0",
+      "role": "variable"
+    },
+    "IDENTIFIER": {
+      "id": 10,
+      "fg": "#000000",
+      "bg": "#FF0000",
+      "role": "default"
+    }
+  }
+}

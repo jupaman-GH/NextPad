@@ -1,0 +1,68 @@
+{
+  "id": "abaqus",
+  "name": "Abaqus",
+  "origin": "notepadnext",
+  "source": "abaqus.lua",
+  "lexer": "abaqus",
+  "extensions": [
+    "inp"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": ""
+  },
+  "keywords": {},
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "NUMBER": {
+      "id": 3,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "STRING": {
+      "id": 4,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "OPERATOR": {
+      "id": 5,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "role": "operator"
+    },
+    "PROCESSORS": {
+      "id": 7,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "STARCOMMAND": {
+      "id": 10,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "ARGUMENT": {
+      "id": 11,
+      "fg": "#8800FF",
+      "bg": "#FFFFFF",
+      "role": "parameter"
+    }
+  }
+}

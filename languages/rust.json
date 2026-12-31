@@ -1,0 +1,187 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "origin": "notepadnext",
+  "source": "rust.lua",
+  "lexer": "rust",
+  "extensions": [
+    "rs"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "//",
+    "blockStart": "/*",
+    "blockEnd": "*/"
+  },
+  "keywords": {
+    "0": "abstract as async become box break const continue crate do dyn else enum extern false final fn for if impl in let loop macro match mod move mut override priv pub ref return self static struct super trait true try type typeof unsafe unsized use virtual where while yield",
+    "1": "bool char f32 f64 i128 i16 i32 i64 i8 isize str u128 u16 u32 u64 u8 usize",
+    "2": "Self",
+    "3": "None",
+    "4": "None",
+    "5": "None",
+    "6": "None"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 32,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "WHITESPACE": {
+      "id": 0,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "BLOCK COMMENT": {
+      "id": 1,
+      "fg": "#007F00",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "LINE COMMENT": {
+      "id": 2,
+      "fg": "#007F00",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "BLOCK DOC COMMENT": {
+      "id": 3,
+      "fg": "#3F703F",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "LINE DOC COMMENT": {
+      "id": 4,
+      "fg": "#3F703F",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "NUMBER": {
+      "id": 5,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "KEYWORDS 1": {
+      "id": 6,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "KEYWORDS 2": {
+      "id": 7,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "KEYWORDS 3": {
+      "id": 8,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "KEYWORDS 4": {
+      "id": 9,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "KEYWORDS 5": {
+      "id": 10,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "KEYWORDS 6": {
+      "id": 11,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "KEYWORDS 7": {
+      "id": 12,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "REGULAR STRING": {
+      "id": 13,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "RAW STRING": {
+      "id": 14,
+      "fg": "#B090B0",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "CHARACTER": {
+      "id": 15,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "OPERATOR": {
+      "id": 16,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "IDENTIFIER": {
+      "id": 17,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "LIFETIME": {
+      "id": 18,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "annotation"
+    },
+    "MACRO": {
+      "id": 19,
+      "fg": "#7F7F00",
+      "bg": "#FFFFFF",
+      "role": "builtin"
+    },
+    "LEXICAL ERROR": {
+      "id": 20,
+      "fg": "#000000",
+      "bg": "#E0C0E0",
+      "role": "error"
+    },
+    "BYTE STRING": {
+      "id": 21,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "RAW BYTE STRING": {
+      "id": 22,
+      "fg": "#B090B0",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "BYTE CHARACTER": {
+      "id": 23,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "character"
+    }
+  }
+}

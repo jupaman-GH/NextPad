@@ -1,0 +1,147 @@
+{
+  "id": "python",
+  "name": "Python",
+  "origin": "notepadnext",
+  "source": "python.lua",
+  "lexer": "python",
+  "extensions": [
+    "py",
+    "pyw"
+  ],
+  "filenames": [],
+  "firstLine": [
+    "^#!.*python"
+  ],
+  "tabSize": 4,
+  "useTabs": false,
+  "comments": {
+    "line": "#",
+    "blockStart": "\"\"\"",
+    "blockEnd": "\"\"\""
+  },
+  "keywords": {
+    "0": "and as assert async await break case class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return try while with yield self",
+    "1": "ArithmeticError AssertionError AttributeError BaseException BlockingIOError BrokenPipeError BufferError BytesWarning ChildProcessError ConnectionAbortedError ConnectionError ConnectionRefusedError ConnectionResetError DeprecationWarning EOFError Ellipsis EnvironmentError Exception False FileExistsError FileNotFoundError FloatingPointError FutureWarning GeneratorExit IOError ImportError ImportWarning IndentationError IndexError InterruptedError IsADirectoryError KeyError KeyboardInterrupt LookupError MemoryError ModuleNotFoundError NameError None NotADirectoryError NotImplemented NotImplementedError OSError OverflowError PendingDeprecationWarning PermissionError ProcessLookupError RecursionError ReferenceError ResourceWarning RuntimeError RuntimeWarning StopAsyncIteration StopIteration SyntaxError SyntaxWarning SystemError SystemExit TabError TimeoutError True TypeError UnboundLocalError UnicodeDecodeError UnicodeEncodeError UnicodeError UnicodeTranslateError UnicodeWarning UserWarning ValueError Warning WindowsError ZeroDivisionError abs all any ascii bin bool breakpoint bytearray bytes callable chr classmethod compile complex copyright credits delattr dict dir divmod enumerate eval exec exit filter float format frozenset getattr globals hasattr hash help hex id input int isinstance issubclass iter len license list locals map max memoryview min next object oct open ord pow print property quit range repr reversed round set setattr slice sorted staticmethod str sum super tuple type vars zip"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENTLINE": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "NUMBER": {
+      "id": 2,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "STRING": {
+      "id": 3,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "CHARACTER": {
+      "id": 4,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "KEYWORDS": {
+      "id": 5,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "BUILTINS": {
+      "id": 14,
+      "fg": "#880088",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "builtin"
+    },
+    "TRIPLE": {
+      "id": 6,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "TRIPLEDOUBLE": {
+      "id": 7,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "CLASSNAME": {
+      "id": 8,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "type"
+    },
+    "DEFNAME": {
+      "id": 9,
+      "fg": "#FF00FF",
+      "bg": "#FFFFFF",
+      "role": "builtin"
+    },
+    "OPERATOR": {
+      "id": 10,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "IDENTIFIER": {
+      "id": 11,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENTBLOCK": {
+      "id": 12,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "DECORATOR": {
+      "id": 15,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "decorator"
+    },
+    "F STRING": {
+      "id": 16,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "F CHARACTER": {
+      "id": 17,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "F TRIPLE": {
+      "id": 18,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "F TRIPLEDOUBLE": {
+      "id": 19,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "string"
+    }
+  }
+}

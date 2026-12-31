@@ -1,0 +1,20 @@
+{
+  "id": "gitignore",
+  "name": ".gitignore",
+  "origin": "nextpad",
+  "lexer": "gitignore",
+  "extensions": ["gitignore"],
+  "filenames": [".gitignore", ".dockerignore", ".npmignore", ".eslintignore"],
+  "firstLine": [],
+  "tabSize": 2,
+  "useTabs": false,
+  "comments": { "line": "#" },
+  "keywords": { "0": "!" },
+  "styles": {
+    "DEFAULT": { "id": 0, "role": "default", "fg": "#000000" },
+    "COMMENT": { "id": 1, "role": "comment", "fg": "#008000" },
+    "KEYWORD": { "id": 2, "role": "keyword", "fg": "#0000FF", "bold": true },
+    "OPERATOR": { "id": 3, "role": "operator", "fg": "#000080" },
+    "ERROR": { "id": 4, "role": "error", "fg": "#FF0000" }
+  }
+}

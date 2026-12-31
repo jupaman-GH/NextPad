@@ -1,0 +1,107 @@
+{
+  "id": "registry",
+  "name": "registry",
+  "origin": "notepadnext",
+  "source": "registry.lua",
+  "lexer": "registry",
+  "extensions": [
+    "reg"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": ";"
+  },
+  "keywords": {},
+  "styles": {
+    "DEFAULT STYLE": {
+      "id": 32,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#007F00",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "VALUE NAME": {
+      "id": 2,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "role": "property"
+    },
+    "STRING": {
+      "id": 3,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "HEX DIGIT": {
+      "id": 4,
+      "fg": "#7F0B0C",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "VALUE TYPE": {
+      "id": 5,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "type"
+    },
+    "ADDED KEY": {
+      "id": 6,
+      "fg": "#530155",
+      "bg": "#FFFFFF",
+      "role": "diffAdded"
+    },
+    "REMOVED KEY": {
+      "id": 7,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "role": "diffRemoved"
+    },
+    "ESCAPED CHARACTERS IN STRINGS": {
+      "id": 8,
+      "fg": "#7D8187",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "stringEscape"
+    },
+    "GUID IN KEY PATH": {
+      "id": 9,
+      "fg": "#7B5F15",
+      "bg": "#FFFFFF",
+      "role": "constant"
+    },
+    "GUID IN STRING": {
+      "id": 10,
+      "fg": "#7B5F15",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "PARAMETER": {
+      "id": 11,
+      "fg": "#0B6561",
+      "bg": "#FFFFFF",
+      "role": "parameter"
+    },
+    "OPERATORS": {
+      "id": 12,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "json",
+  "name": "JSON",
+  "origin": "notepadnext",
+  "source": "json.lua",
+  "lexer": "json",
+  "extensions": [
+    "json"
+  ],
+  "filenames": [],
+  "firstLine": [
+    "^{[\r\n]"
+  ],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": ""
+  },
+  "keywords": {
+    "0": "false null true",
+    "1": "@id @context @type @value @language @container @list @set @reverse @index @base @vocab @graph"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "NUMBER": {
+      "id": 1,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "STRING": {
+      "id": 2,
+      "fg": "#800000",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "STRINGEOL": {
+      "id": 3,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "PROPERTYNAME": {
+      "id": 4,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "attribute"
+    },
+    "ESCAPESEQUENCE": {
+      "id": 5,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "stringEscape"
+    },
+    "LINECOMMENT": {
+      "id": 6,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "BLOCKCOMMENT": {
+      "id": 7,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "OPERATOR": {
+      "id": 8,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "operator"
+    },
+    "URI": {
+      "id": 9,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "role": "link"
+    },
+    "COMPACTIRI": {
+      "id": 10,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "link"
+    },
+    "KEYWORD": {
+      "id": 11,
+      "fg": "#18AF8A",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "LDKEYWORD": {
+      "id": 12,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "ERROR": {
+      "id": 13,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "error"
+    }
+  }
+}

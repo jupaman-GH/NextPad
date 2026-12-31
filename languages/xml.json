@@ -1,0 +1,142 @@
+{
+  "id": "xml",
+  "name": "XML",
+  "origin": "notepadnext",
+  "source": "xml.lua",
+  "lexer": "xml",
+  "extensions": [
+    "xml",
+    "xaml",
+    "xsl",
+    "xslt",
+    "xsd",
+    "xul",
+    "kml",
+    "svg",
+    "mxml",
+    "xsml",
+    "wsdl",
+    "xlf",
+    "xliff",
+    "xbl",
+    "sxbl",
+    "sitemap",
+    "gml",
+    "gpx",
+    "plist",
+    "vcproj",
+    "vcxproj",
+    "csproj",
+    "csxproj",
+    "vbproj",
+    "dbproj"
+  ],
+  "filenames": [],
+  "firstLine": [
+    "^<%?xml"
+  ],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "",
+    "blockStart": "<!--",
+    "blockEnd": "-->"
+  },
+  "keywords": {},
+  "styles": {
+    "XMLSTART": {
+      "id": 12,
+      "fg": "#FF0000",
+      "bg": "#FFFF00",
+      "role": "tag"
+    },
+    "XMLEND": {
+      "id": 13,
+      "fg": "#FF0000",
+      "bg": "#FFFF00",
+      "role": "tag"
+    },
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 9,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "NUMBER": {
+      "id": 5,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "DOUBLESTRING": {
+      "id": 6,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "string"
+    },
+    "SINGLESTRING": {
+      "id": 7,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "string"
+    },
+    "TAG": {
+      "id": 1,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "role": "tag"
+    },
+    "TAGEND": {
+      "id": 11,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "role": "tag"
+    },
+    "TAGUNKNOWN": {
+      "id": 2,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "role": "tag"
+    },
+    "ATTRIBUTE": {
+      "id": 3,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "role": "attribute"
+    },
+    "ATTRIBUTEUNKNOWN": {
+      "id": 4,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "role": "attribute"
+    },
+    "SGMLDEFAULT": {
+      "id": 21,
+      "fg": "#000000",
+      "bg": "#A6CAF0",
+      "role": "tag"
+    },
+    "CDATA": {
+      "id": 17,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "ENTITY": {
+      "id": 10,
+      "fg": "#000000",
+      "bg": "#FEFDE0",
+      "italic": true,
+      "role": "stringEscape"
+    }
+  }
+}

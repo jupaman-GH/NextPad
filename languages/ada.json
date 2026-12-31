@@ -1,0 +1,87 @@
+{
+  "id": "ada",
+  "name": "ADA",
+  "origin": "notepadnext",
+  "source": "ada.lua",
+  "lexer": "ada",
+  "extensions": [
+    "ada",
+    "ads",
+    "adb"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "--"
+  },
+  "keywords": {
+    "0": "abort abs abstract accept access aliased all and array at begin body case constant declare delay delta digits do else elsif end entry exception exit for function generic goto if in interface is limited loop mod new not null of or others out overriding package pragma private procedure protected raise range record rem renames requeue return reverse select separate some subtype synchronized tagged task terminate then type until use when while with xor"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "INSTRUCTION WORD": {
+      "id": 1,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "IDENTIFIER": {
+      "id": 2,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "NUMBER": {
+      "id": 3,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "DELIMITER": {
+      "id": 4,
+      "fg": "#FF8080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "punctuation"
+    },
+    "CHARACTER": {
+      "id": 5,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "STRING": {
+      "id": 7,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "LABEL": {
+      "id": 9,
+      "fg": "#804000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "annotation"
+    },
+    "COMMENT LINE": {
+      "id": 10,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "ILLEGAL": {
+      "id": 11,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "role": "error"
+    }
+  }
+}

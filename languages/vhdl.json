@@ -1,0 +1,125 @@
+{
+  "id": "vhdl",
+  "name": "VHDL",
+  "origin": "notepadnext",
+  "source": "vhdl.lua",
+  "lexer": "vhdl",
+  "extensions": [
+    "vhd",
+    "vhdl"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "--",
+    "blockStart": "--",
+    "blockEnd": "--"
+  },
+  "keywords": {
+    "0": "access after alias all architecture array assert attribute begin block body buffer bus case case? converse component configuration constant designated_subtype disconnect downto else elsif end entity exit file for force function generate generic group guarded if impure in index inertial inout is label library linkage literal loop map new next null of on open others out package port postponed procedure process pure range record register reject report return select severity shared signal subtype then to transport type unaffected units until use variable wait when while with assume assume_guarantee context cover default fairness force parameter privat property protect protected record reflect release restrict restrict_guarantee sequence strong value view vmode vprop vunit",
+    "1": "abs and mod nand nor not or rem rol ror sla sll sra srl xnor xor",
+    "2": "left right low high ascending image value pos val succ pred leftof rightof base range reverse_range length delayed stable quiet transaction event active last_event last_active last_value driving driving_value simple_name path_name instance_name minimum maximum",
+    "3": "now readline read writeline write endfile resolved to_bit to_bitvector to_stdulogic to_stdlogicvector to_stdulogicvector to_x01 to_x01z to_UX01 rising_edge falling_edge is_x shift_left shift_right rotate_left rotate_right resize to_integer to_unsigned to_signed to_string to_bstring to_binarystring to_ostring to_octalstring to_hstring to_hexstring std_match to_01",
+    "4": "std ieee work standard textio std_logic_1164 std_logic_arith std_logic_misc std_logic_signed std_logic_textio std_logic_unsigned numeric_bit numeric_std math_complex math_real vital_primitives vital_timing",
+    "5": "boolean boolean_vector bit character severity_level integer integer_vector real real_vector time time_vector delay_length natural positive string bit_vector file_open_kind file_open_status line text side width std_ulogic std_ulogic_vector std_logic std_logic_vector X01 X01Z UX01 UX01Z unsigned signed"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT LIne": {
+      "id": 2,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT LINE BANG": {
+      "id": 15,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "NUMBER": {
+      "id": 3,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "STRING": {
+      "id": 4,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "OPERATOR": {
+      "id": 5,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "IDENTIFIER": {
+      "id": 6,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "INSTRUCTION": {
+      "id": 8,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "STD OPERATOR": {
+      "id": 9,
+      "fg": "#0080C0",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "ATTRIBUTE": {
+      "id": 10,
+      "fg": "#8080FF",
+      "bg": "#FFFFCC",
+      "bold": true,
+      "role": "attribute"
+    },
+    "STD FUNCTION": {
+      "id": 11,
+      "fg": "#0080FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "builtin"
+    },
+    "STD PACKAGE": {
+      "id": 12,
+      "fg": "#800000",
+      "bg": "#FFFFFF",
+      "role": "namespace"
+    },
+    "STD TYPE": {
+      "id": 13,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "type"
+    },
+    "USER DEFINE": {
+      "id": 14,
+      "fg": "#B5E71F",
+      "bg": "#FFFFFF",
+      "role": "builtin"
+    }
+  }
+}

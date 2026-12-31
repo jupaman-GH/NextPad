@@ -1,0 +1,115 @@
+{
+  "id": "pascal",
+  "name": "Pascal",
+  "origin": "notepadnext",
+  "source": "pascal.lua",
+  "lexer": "pascal",
+  "extensions": [
+    "pas",
+    "pp",
+    "p",
+    "inc",
+    "lpr"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "//",
+    "blockStart": "{",
+    "blockEnd": "}"
+  },
+  "keywords": {
+    "0": "and array asm begin case cdecl class const constructor default destructor div do downto else end end. except exit exports external far file finalization finally for function goto if implementation in index inherited initialization inline interface label library message mod near nil not object of on or out overload override packed pascal private procedure program property protected public published raise read record register repeat resourcestring safecall set shl shr stdcall stored string then threadvar to try type unit until uses var virtual while with write xor"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "IDENTIFIER": {
+      "id": 1,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 2,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT LINE": {
+      "id": 3,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT DOC": {
+      "id": 4,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "PREPROCESSOR": {
+      "id": 5,
+      "fg": "#804000",
+      "bg": "#FFFFFF",
+      "role": "preprocessor"
+    },
+    "PREPROCESSOR2": {
+      "id": 6,
+      "fg": "#804000",
+      "bg": "#FFFFFF",
+      "role": "preprocessor"
+    },
+    "NUMBER": {
+      "id": 7,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "HEX NUMBER": {
+      "id": 8,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "INSTRUCTION WORD": {
+      "id": 9,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "STRING": {
+      "id": 10,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "CHARACTER": {
+      "id": 12,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "OPERATOR": {
+      "id": 13,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "ASM": {
+      "id": 14,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "log",
+  "name": "Log",
+  "origin": "nextpad",
+  "lexer": "log",
+  "extensions": ["log"],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": false,
+  "comments": { "line": "#" },
+  "keywords": { "0": "error err warn warning info debug trace fatal critical panic" },
+  "styles": {
+    "DEFAULT": { "id": 0, "role": "default", "fg": "#000000" },
+    "ERROR": { "id": 1, "role": "error", "fg": "#FF0000", "bold": true },
+    "KEYWORD": { "id": 2, "role": "keyword", "fg": "#0000FF", "bold": true },
+    "NUMBER": { "id": 3, "role": "number", "fg": "#FF8000" },
+    "STRING": { "id": 4, "role": "string", "fg": "#808080" },
+    "COMMENT": { "id": 5, "role": "comment", "fg": "#008000" }
+  }
+}

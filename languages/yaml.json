@@ -1,0 +1,80 @@
+{
+  "id": "yaml",
+  "name": "YAML",
+  "origin": "notepadnext",
+  "source": "yaml.lua",
+  "lexer": "yaml",
+  "extensions": [
+    "yml",
+    "yaml"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "#"
+  },
+  "keywords": {
+    "0": "true false yes no"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "IDENTIFIER": {
+      "id": 2,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "INSTRUCTION WORD": {
+      "id": 3,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "NUMBER": {
+      "id": 4,
+      "fg": "#FF8040",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "REFERENCE": {
+      "id": 5,
+      "fg": "#804000",
+      "bg": "#FFFFFF",
+      "role": "attribute"
+    },
+    "DOCUMENT": {
+      "id": 6,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "TEXT": {
+      "id": 7,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "default"
+    },
+    "ERROR": {
+      "id": 8,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "role": "error"
+    }
+  }
+}

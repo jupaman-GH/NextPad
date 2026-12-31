@@ -1,0 +1,71 @@
+{
+  "id": "makefile",
+  "name": "Makefile",
+  "origin": "notepadnext",
+  "source": "makefile.lua",
+  "lexer": "makefile",
+  "extensions": [
+    "mak",
+    "mk"
+  ],
+  "filenames": [
+    "Makefile",
+    "GNUmakefile",
+    "makefile",
+    "BSDmakefile"
+  ],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "#"
+  },
+  "keywords": {},
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "PREPROCESSOR": {
+      "id": 2,
+      "fg": "#000080",
+      "bg": "#C0C0C0",
+      "bold": true,
+      "role": "keyword"
+    },
+    "IDENTIFIER": {
+      "id": 3,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "OPERATOR": {
+      "id": 4,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "TARGET": {
+      "id": 5,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "role": "function"
+    },
+    "IDEOL": {
+      "id": 9,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "string"
+    }
+  }
+}

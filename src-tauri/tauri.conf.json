@@ -1,0 +1,179 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NextPad",
+  "version": "0.8.0",
+  "identifier": "dev.nextpad.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "NextPad",
+        "width": 1080,
+        "height": 720,
+        "minWidth": 560,
+        "minHeight": 380,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": true,
+        "resizable": true,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src ipc: http://ipc.localhost",
+      "dangerousDisableAssetCspModification": [
+        "style-src"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "NextPad",
+    "category": "Utility",
+    "shortDescription": "Bloc de notas y editor de código",
+    "longDescription": "NextPad es un bloc de notas y editor de código de escritorio para Windows, hecho con Tauri 2, React y Rust.",
+    "fileAssociations": [
+      {
+        "name": "NextPad.TextFile",
+        "description": "Documento de texto",
+        "ext": [
+          "txt",
+          "text",
+          "log"
+        ],
+        "role": "Editor"
+      },
+      {
+        "name": "NextPad.MarkdownFile",
+        "description": "Documento Markdown",
+        "ext": [
+          "md",
+          "markdown"
+        ],
+        "role": "Editor"
+      },
+      {
+        "name": "NextPad.ConfigFile",
+        "description": "Archivo de configuracion",
+        "ext": [
+          "json",
+          "jsonc",
+          "json5",
+          "jsonl",
+          "yaml",
+          "yml",
+          "xml",
+          "toml",
+          "ini",
+          "cfg",
+          "properties"
+        ],
+        "role": "Editor"
+      },
+      {
+        "name": "NextPad.DataFile",
+        "description": "Archivo de datos",
+        "ext": [
+          "csv",
+          "tsv"
+        ],
+        "role": "Editor"
+      },
+      {
+        "name": "NextPad.WebFile",
+        "description": "Archivo web",
+        "ext": [
+          "html",
+          "htm",
+          "xhtml",
+          "css",
+          "scss",
+          "less",
+          "js",
+          "mjs",
+          "cjs",
+          "jsx",
+          "ts",
+          "tsx",
+          "vue",
+          "php"
+        ],
+        "role": "Editor"
+      },
+      {
+        "name": "NextPad.CodeFile",
+        "description": "Archivo de codigo fuente",
+        "ext": [
+          "c",
+          "h",
+          "cpp",
+          "cxx",
+          "cc",
+          "hpp",
+          "hh",
+          "cs",
+          "java",
+          "py",
+          "pyw",
+          "rs",
+          "go",
+          "rb",
+          "lua",
+          "sql",
+          "sh",
+          "bash",
+          "bat",
+          "cmd",
+          "ps1",
+          "psm1",
+          "swift",
+          "tex",
+          "diff",
+          "patch"
+        ],
+        "role": "Editor"
+      }
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png",
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "nsis/installer-hooks.nsh",
+        "languages": [
+          "Spanish",
+          "English"
+        ],
+        "installerIcon": "icons/icon.ico",
+        "compression": "lzma"
+      }
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEFFQjhGMUY5QUM0NzM0MzQKUldRME5FZXMrZkc0cnVXa0hIZU5GM2FhUmxwZG5qQ3RjZk51L2NRSjdrT3ZjWXMzbVVUVGxpUE4K",
+      "endpoints": [
+        "https://github.com/jupaman-GH/NextPad/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

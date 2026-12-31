@@ -1,0 +1,152 @@
+{
+  "id": "coffeescript",
+  "name": "CoffeeScript",
+  "origin": "notepadnext",
+  "source": "coffeescript.lua",
+  "lexer": "coffeescript",
+  "extensions": [
+    "coffee",
+    "litcoffee"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "#"
+  },
+  "keywords": {
+    "0": "new instanceof do return break continue throw for while until loop if else unless switch when then in of by typeof delete where try catch finally prototype jQuery case default function var void with const let enum export import native __hasProp __extends __slice __bind __indexOf",
+    "1": "Object Number Boolean Array String RegExp Function Date Math eval setInterval clearInterval setTimeout clearTimeout isFinite isNaN parseFloat parseInt escape unescape console encodeURI encodeURIComponent decodeURI decodeURIComponent window document navigator location history screen alert prompt process GLOBAL require exports",
+    "3": "false true yes no on off undefined null NaN Infinity"
+  },
+  "styles": {
+    "PREPROCESSOR": {
+      "id": 9,
+      "fg": "#804000",
+      "bg": "#FFFFFF",
+      "role": "preprocessor"
+    },
+    "DEFAULT": {
+      "id": 11,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "INSTRUCTION WORD": {
+      "id": 5,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "TYPE WORD": {
+      "id": 16,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "type"
+    },
+    "NUMBER": {
+      "id": 4,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "STRING": {
+      "id": 6,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "CHARACTER": {
+      "id": 7,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "OPERATOR": {
+      "id": 10,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "VERBATIM": {
+      "id": 13,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "verbatim"
+    },
+    "REGEX": {
+      "id": 14,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "regex"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT LINE": {
+      "id": 2,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT DOC": {
+      "id": 3,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "COMMENT LINE DOC": {
+      "id": 15,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "COMMENT DOC KEYWORD": {
+      "id": 17,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "commentDoc"
+    },
+    "COMMENT DOC KEYWORD ERROR": {
+      "id": 18,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "PREDEFINED CONSTANT": {
+      "id": 19,
+      "fg": "#800000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "constant"
+    },
+    "COMMENT BLOCK": {
+      "id": 22,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "VERBOSE REGEX": {
+      "id": 23,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "italic": true,
+      "role": "regex"
+    },
+    "VERBOSE REGEX COMMENT": {
+      "id": 24,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    }
+  }
+}

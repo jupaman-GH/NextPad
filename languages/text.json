@@ -1,0 +1,26 @@
+{
+  "id": "text",
+  "name": "Text",
+  "origin": "notepadnext",
+  "source": "text.lua",
+  "lexer": "null",
+  "extensions": [
+    "txt"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": ""
+  },
+  "keywords": {},
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    }
+  }
+}

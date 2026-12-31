@@ -1,0 +1,59 @@
+{
+  "id": "props",
+  "name": "Properties file",
+  "origin": "notepadnext",
+  "source": "props.lua",
+  "lexer": "props",
+  "extensions": [
+    "properties"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "#"
+  },
+  "keywords": {},
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "SECTION": {
+      "id": 2,
+      "fg": "#8000FF",
+      "bg": "#F2F4FF",
+      "bold": true,
+      "role": "heading"
+    },
+    "ASSIGNMENT": {
+      "id": 3,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "DEFVAL": {
+      "id": 4,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "role": "value"
+    },
+    "KEY": {
+      "id": 5,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "property"
+    }
+  }
+}

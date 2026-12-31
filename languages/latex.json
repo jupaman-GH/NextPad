@@ -1,0 +1,104 @@
+{
+  "id": "latex",
+  "name": "LaTeX",
+  "origin": "notepadnext",
+  "source": "latex.lua",
+  "lexer": "latex",
+  "extensions": [
+    "tex",
+    "sty",
+    "ltx"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "%"
+  },
+  "keywords": {},
+  "styles": {
+    "WHITE SPACE": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMAND": {
+      "id": 1,
+      "fg": "#AA0000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "TAG OPENING": {
+      "id": 2,
+      "fg": "#880088",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "punctuation"
+    },
+    "MATH INLINE": {
+      "id": 3,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "COMMENT": {
+      "id": 4,
+      "fg": "#00AA00",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "TAG CLOSING": {
+      "id": 5,
+      "fg": "#880088",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "punctuation"
+    },
+    "MATH BLOCK": {
+      "id": 6,
+      "fg": "#0000AA",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "COMMENT BLOCK": {
+      "id": 7,
+      "fg": "#00AA00",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "VERBATIM SEGMENT": {
+      "id": 8,
+      "fg": "#666666",
+      "bg": "#FFFFFF",
+      "role": "verbatim"
+    },
+    "SHORT COMMAND": {
+      "id": 9,
+      "fg": "#AA6600",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "SPECIAL CHAR": {
+      "id": 10,
+      "fg": "#AAAA00",
+      "bg": "#FFFFFF",
+      "role": "stringEscape"
+    },
+    "COMMAND OPTIONAL ARGUMENT": {
+      "id": 11,
+      "fg": "#FF9900",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "SYNTAX ERROR": {
+      "id": 12,
+      "fg": "#FFFFFF",
+      "bg": "#FF0000",
+      "role": "error"
+    }
+  }
+}

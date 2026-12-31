@@ -1,0 +1,26 @@
+{
+  "id": "nfo",
+  "name": "Dos Style",
+  "origin": "notepadnext",
+  "source": "nfo.lua",
+  "lexer": "nfo",
+  "extensions": [
+    "nfo"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": ""
+  },
+  "keywords": {},
+  "styles": {
+    "DEFAULT": {
+      "id": 32,
+      "fg": "#2E2E2E",
+      "bg": "#FFFFFF",
+      "role": "default"
+    }
+  }
+}

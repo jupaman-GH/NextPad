@@ -1,0 +1,72 @@
+{
+  "id": "asp",
+  "name": "asp",
+  "origin": "notepadnext",
+  "source": "asp.lua",
+  "lexer": "asp",
+  "extensions": [
+    "asp"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "'"
+  },
+  "keywords": {
+    "0": "addhandler addressof andalso alias and ansi as assembly attribute auto begin boolean byref byte byval call case catch cbool cbyte cchar cdate cdec cdbl char cint class clng cobj compare const continue cshort csng cstr ctype currency date decimal declare default delegate dim do double each else elseif end enum erase error event exit explicit false finally for friend function get gettype global gosub goto handles if implement implements imports in inherits integer interface is let lib like load long loop lset me mid mod module mustinherit mustoverride mybase myclass namespace new next not nothing notinheritable notoverridable object on option optional or orelse overloads overridable overrides paramarray preserve private property protected public raiseevent readonly redim rem removehandler rset resume return select set shadows shared short single static step stop string structure sub synclock then throw to true try type typeof unload unicode until variant wend when while with withevents writeonly xor"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 81,
+      "fg": "#8000FF",
+      "bg": "#C4F9FD",
+      "role": "default"
+    },
+    "COMMENTLINE": {
+      "id": 82,
+      "fg": "#008000",
+      "bg": "#C4F9FD",
+      "role": "comment"
+    },
+    "NUMBER": {
+      "id": 83,
+      "fg": "#FF0000",
+      "bg": "#C4F9FD",
+      "role": "number"
+    },
+    "WORD": {
+      "id": 84,
+      "fg": "#000080",
+      "bg": "#C4F9FD",
+      "bold": true,
+      "role": "default"
+    },
+    "STRING": {
+      "id": 85,
+      "fg": "#808080",
+      "bg": "#C4F9FD",
+      "role": "string"
+    },
+    "IDENTIFIER": {
+      "id": 86,
+      "fg": "#000000",
+      "bg": "#C4F9FD",
+      "role": "default"
+    },
+    "ASPSYMBOL": {
+      "id": 15,
+      "fg": "#000000",
+      "bg": "#FFFF00",
+      "bold": true,
+      "role": "variable"
+    },
+    "SCRIPTTYPE": {
+      "id": 16,
+      "fg": "#000000",
+      "bg": "#FFC000",
+      "role": "keyword"
+    }
+  }
+}

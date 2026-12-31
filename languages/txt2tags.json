@@ -1,0 +1,186 @@
+{
+  "id": "txt2tags",
+  "name": "txt2tags",
+  "origin": "notepadnext",
+  "source": "txt2tags.lua",
+  "lexer": "txt2tags",
+  "extensions": [
+    "t2t"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "!"
+  },
+  "keywords": {},
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "SPECIAL": {
+      "id": 1,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "annotation"
+    },
+    "STRONG": {
+      "id": 2,
+      "fg": "#445675",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "markupBold"
+    },
+    "STRONG 2 (NOT USED)": {
+      "id": 3,
+      "fg": "#445675",
+      "bg": "#FFFFFF",
+      "role": "markupBold"
+    },
+    "EM1 (ITALIC)": {
+      "id": 4,
+      "fg": "#653A39",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "markupItalic"
+    },
+    "EM2 (UNDERLINE)": {
+      "id": 5,
+      "fg": "#386742",
+      "bg": "#FFFFFF",
+      "role": "markupItalic"
+    },
+    "H1": {
+      "id": 6,
+      "fg": "#E20700",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "H2": {
+      "id": 7,
+      "fg": "#E20700",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "H3": {
+      "id": 8,
+      "fg": "#A81D05",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "H4": {
+      "id": 9,
+      "fg": "#871704",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "H5": {
+      "id": 10,
+      "fg": "#871704",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "H6": {
+      "id": 11,
+      "fg": "#871704",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "PRECHAR (NOT USED)": {
+      "id": 12,
+      "fg": "#871704",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "markupCode"
+    },
+    "ULIST": {
+      "id": 13,
+      "fg": "#E300EE",
+      "bg": "#FFFFFF",
+      "role": "markupList"
+    },
+    "OLIST": {
+      "id": 14,
+      "fg": "#E300EE",
+      "bg": "#FFFFFF",
+      "role": "markupList"
+    },
+    "BLOCKQUOTE": {
+      "id": 15,
+      "fg": "#015F52",
+      "bg": "#FFFFFF",
+      "role": "markupQuote"
+    },
+    "STRIKEOUT": {
+      "id": 16,
+      "fg": "#644A9B",
+      "bg": "#FFFFFF",
+      "role": "markupStrike"
+    },
+    "HRULE": {
+      "id": 17,
+      "fg": "#FF901E",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "LINK": {
+      "id": 18,
+      "fg": "#0930DE",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "link"
+    },
+    "CODE": {
+      "id": 19,
+      "fg": "#009F00",
+      "bg": "#FFFFFF",
+      "role": "markupCode"
+    },
+    "CODE2": {
+      "id": 20,
+      "fg": "#009F00",
+      "bg": "#FFFFFF",
+      "role": "markupCode"
+    },
+    "CODEBLOCK": {
+      "id": 21,
+      "fg": "#005F00",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "COMMENT": {
+      "id": 22,
+      "fg": "#777777",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "OPTION": {
+      "id": 23,
+      "fg": "#C0036E",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "PREPROC": {
+      "id": 24,
+      "fg": "#848B00",
+      "bg": "#FFFFFF",
+      "role": "preprocessor"
+    },
+    "POSTPROC": {
+      "id": 25,
+      "fg": "#C05600",
+      "bg": "#FFFFFF",
+      "role": "preprocessor"
+    }
+  }
+}

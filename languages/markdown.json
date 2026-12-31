@@ -1,0 +1,155 @@
+{
+  "id": "markdown",
+  "name": "Markdown",
+  "origin": "notepadnext",
+  "source": "markdown.lua",
+  "lexer": "markdown",
+  "extensions": [
+    "md",
+    "markdown"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "",
+    "blockStart": "<!--",
+    "blockEnd": "-->"
+  },
+  "keywords": {},
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "SCE_MARKDOWN_STRONG1": {
+      "id": 2,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "markupBold"
+    },
+    "SCE_MARKDOWN_STRONG2": {
+      "id": 3,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "markupBold"
+    },
+    "SCE_MARKDOWN_EM1": {
+      "id": 4,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "markupItalic"
+    },
+    "SCE_MARKDOWN_EM2": {
+      "id": 5,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "markupItalic"
+    },
+    "SCE_MARKDOWN_HEADER1": {
+      "id": 6,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "SCE_MARKDOWN_HEADER2": {
+      "id": 7,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "SCE_MARKDOWN_HEADER3": {
+      "id": 8,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "SCE_MARKDOWN_HEADER4": {
+      "id": 9,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "SCE_MARKDOWN_HEADER5": {
+      "id": 10,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "SCE_MARKDOWN_HEADER6": {
+      "id": 11,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "SCE_MARKDOWN_PRECHAR": {
+      "id": 12,
+      "fg": "#000000",
+      "bg": "#EEEEAA",
+      "role": "markupCode"
+    },
+    "SCE_MARKDOWN_ULIST_ITEM": {
+      "id": 13,
+      "fg": "#555555",
+      "bg": "#FFFFFF",
+      "role": "markupList"
+    },
+    "SCE_MARKDOWN_OLIST_ITEM": {
+      "id": 15,
+      "fg": "#000088",
+      "bg": "#FFFFFF",
+      "role": "markupList"
+    },
+    "SCE_MARKDOWN_STRIKEOUT": {
+      "id": 16,
+      "fg": "#18453B",
+      "bg": "#A9BA9D",
+      "role": "markupStrike"
+    },
+    "SCE_MARKDOWN_HRULE": {
+      "id": 17,
+      "fg": "#555555",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "comment"
+    },
+    "SCE_MARKDOWN_LINK": {
+      "id": 18,
+      "fg": "#0000AA",
+      "bg": "#FFFFFF",
+      "underline": true,
+      "role": "link"
+    },
+    "SCE_MARKDOWN_CODE": {
+      "id": 19,
+      "fg": "#000088",
+      "bg": "#EEEEEE",
+      "role": "markupCode"
+    },
+    "SCE_MARKDOWN_CODE2": {
+      "id": 20,
+      "fg": "#000088",
+      "bg": "#EEEEEE",
+      "role": "markupCode"
+    },
+    "SCE_MARKDOWN_CODEBK": {
+      "id": 20,
+      "fg": "#000088",
+      "bg": "#EEEEEE",
+      "role": "markupCode"
+    }
+  }
+}

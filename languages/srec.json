@@ -1,0 +1,134 @@
+{
+  "id": "srec",
+  "name": "S-Record",
+  "origin": "notepadnext",
+  "source": "srec.lua",
+  "lexer": "srec",
+  "extensions": [
+    "mot",
+    "srec"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "#"
+  },
+  "keywords": {},
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "RECSTART": {
+      "id": 1,
+      "fg": "#7F0000",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "RECTYPE": {
+      "id": 2,
+      "fg": "#7F0000",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "RECTYPE_UNKNOWN": {
+      "id": 3,
+      "fg": "#7F0000",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "error"
+    },
+    "BYTECOUNT": {
+      "id": 4,
+      "fg": "#7F7F00",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "BYTECOUNT_WRONG": {
+      "id": 5,
+      "fg": "#FFFF00",
+      "bg": "#FF0000",
+      "role": "error"
+    },
+    "NOADDRESS": {
+      "id": 6,
+      "fg": "#7F00FF",
+      "bg": "#FFFFFF",
+      "role": "error"
+    },
+    "DATAADDRESS": {
+      "id": 7,
+      "fg": "#007FFF",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "RECCOUNT": {
+      "id": 8,
+      "fg": "#7F00FF",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "STARTADDRESS": {
+      "id": 9,
+      "fg": "#007FFF",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "ADDRESSFIELD_UNKNOWN": {
+      "id": 10,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "error"
+    },
+    "DATA_ODD": {
+      "id": 12,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "string"
+    },
+    "DATA_EVEN": {
+      "id": 13,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "DATA_UNKNOWN": {
+      "id": 14,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "error"
+    },
+    "DATA_EMPTY": {
+      "id": 15,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "error"
+    },
+    "CHECKSUM": {
+      "id": 16,
+      "fg": "#00BF00",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "CHECKSUM_WRONG": {
+      "id": 17,
+      "fg": "#FFFF00",
+      "bg": "#FF0000",
+      "role": "error"
+    },
+    "GARBAGE": {
+      "id": 18,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "italic": true,
+      "role": "error"
+    }
+  }
+}

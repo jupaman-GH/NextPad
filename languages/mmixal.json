@@ -1,0 +1,134 @@
+{
+  "id": "mmixal",
+  "name": "MMIXAL",
+  "origin": "notepadnext",
+  "source": "mmixal.lua",
+  "lexer": "mmixal",
+  "extensions": [
+    "mms"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "#"
+  },
+  "keywords": {
+    "0": "2ADDU 4ADDU 8ADDU 16ADDU ADD ADDU AND ANDNH ANDNL ANDNMH ANDNML BDIF BEV BN BNN BNP BNZ BOD BP BSPEC BYTE BZ CMP CMPU CSEV CSN CSNN CSNP CSNZ CSOD CSP CSWAP CSZ DIV DIVU ESPEC EXPR FADD FCMP FCMPE FDIV FEQL FEQLE FIX FIXU FLOT FLOTU FMUL FREM FSQRT FSUB FUN FUNE GET GETA GO GREG I_BIT INCH INCL INCMH INCML IS JMP LDA LDB LDBU LDHT LDO LDOU LDSF LDT LDTU LDUNC LDVTS LDW LDWU LOC LOCAL MOR MUL MULU MUX MXOR NAND NEG NEGU NNIX NOR NXOR O_BIT OCTA ODIF OR ORH ORL ORMH ORML ORN PBEV PBN PBNN PBNP PBNZ PBOD PBP PBZ POP PREFIX PREGO PRELD PREST PUSHGO PUSHJ PUT RESUME SAVE SET SETH SETL SETMH SETML SFLOT SFLOTU SL SLU SR SRU STB STBU STCO STHT STO STOU STSF STT STTU STUNC STW STWU SUB SUBU SWYM SYNC SYNCD TDIF TETRA TRAP TRIP UNSAVE WDIF WYDEXOR ZSEV ZSN ZSNN ZSNP ZSNZ ZSOD ZSP ZSZ",
+    "1": "rA rB rC rD rE rF rG rH rI rJ rK rL rM rN rO rP rQ rR rS rT rU rV rW rX rY rZ rBB rTT rWW rXX rYY rZZ",
+    "2": "@ Text_Segment Data_Segment Pool_Segment Stack_Segment StdErr StdIn StdOut Fopen Fclose Fread Fwrite Fgets Fputs Fgetws Fputws Ftell Fseek TextRead TextWrite BinaryRead BinaryWrite BinaryReadWrite"
+  },
+  "styles": {
+    "DIVSION OF LEADING WHITESPACE IN LINE": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#007F00",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "LABEL": {
+      "id": 2,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "annotation"
+    },
+    "OPCODE": {
+      "id": 3,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "DIVISION BETWEEN LABEL AND OPCODE": {
+      "id": 4,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "VALID OPCODE": {
+      "id": 5,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "UNKNOWN OPCODE": {
+      "id": 6,
+      "fg": "#FFFF00",
+      "bg": "#FF0000",
+      "role": "error"
+    },
+    "DIVISION BETWEEN OPCODE AND OPERANDS": {
+      "id": 7,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "DIVISION OF OPERANDS": {
+      "id": 8,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "NUMBER": {
+      "id": 9,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "REFERENCE (TO A LABEL)": {
+      "id": 10,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "attribute"
+    },
+    "CHAR": {
+      "id": 11,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "STRING": {
+      "id": 12,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "REGISTER": {
+      "id": 13,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "variable"
+    },
+    "HEXADECIMAL NUMBER": {
+      "id": 14,
+      "fg": "#7F0000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "OPERATOR": {
+      "id": 15,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "SYMBOL": {
+      "id": 16,
+      "fg": "#FF7777",
+      "bg": "#FFFFFF",
+      "role": "constant"
+    },
+    "COMMENT OTHERWISE": {
+      "id": 17,
+      "fg": "#007F00",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    }
+  }
+}

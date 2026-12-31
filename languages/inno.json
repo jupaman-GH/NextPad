@@ -1,0 +1,114 @@
+{
+  "id": "inno",
+  "name": "InnoSetup",
+  "origin": "notepadnext",
+  "source": "inno.lua",
+  "lexer": "inno",
+  "extensions": [
+    "iss"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": ";",
+    "blockStart": "{",
+    "blockEnd": "}"
+  },
+  "keywords": {
+    "0": "code components custommessages dirs files icons ini installdelete langoptions languages messages registry run setup types tasks uninstalldelete uninstallrun _istool",
+    "1": "allowcancelduringinstall allownoicons allowrootdirectory allowuncpath alwaysrestart alwaysshowcomponentslist alwaysshowdironreadypage alwaysshowgrouponreadypage alwaysusepersonalgroup appcomments appcontact appcopyright appenddefaultdirname appenddefaultgroupname appid appmodifypath appmutex appname apppublisher apppublisherurl appreadmefile appsupporturl appupdatesurl appvername appversion architecturesallowed architecturesinstallin64bitmode backcolor backcolor2 backcolordirection backsolid changesassociations changesenvironment compression copyrightfontname copyrightfontsize createappdir createuninstallregkey defaultdirname defaultgroupname defaultuserinfoname defaultuserinfoorg defaultuserinfoserial dialogfontname dialogfontsize direxistswarning disabledirpage disablefinishedpage disableprogramgrouppage disablereadymemo disablereadypage disablestartupprompt diskclustersize diskslicesize diskspanning enablesdirdoesntexistwarning encryption extradiskspacerequired flatcomponentslist infoafterfile infobeforefile internalcompresslevel languagedetectionmethod languagecodepage languageid languagename licensefile lzmanumfastbytes mergeduplicatefiles minversion onlybelowversion outputbasefilename outputdir outputmanifestfile password privilegesrequired reservebytes restartifneededbyrun setupiconfile showcomponentsizes showlanguagedialog showtaskstreelines slicesperdisk solidcompression sourcedir timestamprounding timestampsinutc titlefontname titlefontsize touchdate touchtime uninstallable uninstalldisplayicon uninstalldisplayname uninstallfilesdir uninstalllogmode uninstallrestartcomputer updateuninstalllogappname usepreviousappdir usepreviousgroup useprevioussetuptype useprevioustasks useprevioususerinfo userinfopage usesetupldr versioninfocompany versioninfocopyright versioninfodescription versioninfotextversion versioninfoversion welcomefontname welcomefontsize windowshowcaption windowstartmaximized windowresizable windowvisible wizardimagebackcolor wizardimagefile wizardimagestretch wizardsmallimagefile",
+    "2": "afterinstall attribs beforeinstall check comment components copymode description destdir destname excludes extradiskspacerequired filename flags fontinstall groupdescription hotkey infoafterfile infobeforefile iconfilename iconindex key languages licensefile messagesfile minversion name onlybelowversion parameters permissions root runonceid section source statusmsg string subkey tasks type types valuedata valuename valuetype workingdir",
+    "3": "append define dim elif else emit endif endsub error expr file for if ifdef ifexist ifndef ifnexist include insert pragma sub undef",
+    "4": "begin break case const continue do downto else end except finally for function if of procedure repeat then to try until uses var while with",
+    "5": "None"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "KEYWORD": {
+      "id": 2,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "PARAMETER": {
+      "id": 3,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "parameter"
+    },
+    "SECTION": {
+      "id": 4,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "heading"
+    },
+    "PREPROCESSOR": {
+      "id": 5,
+      "fg": "#800000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "preprocessor"
+    },
+    "PREPROCESSOR INLINE": {
+      "id": 6,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "preprocessor"
+    },
+    "COMMENT PASCAL": {
+      "id": 7,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "KEYWORD PASCAL": {
+      "id": 8,
+      "fg": "#0080C0",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "KEYWORD USER": {
+      "id": 9,
+      "fg": "#8080FF",
+      "bg": "#FFFFCC",
+      "bold": true,
+      "role": "keyword"
+    },
+    "STRING DOUBLE": {
+      "id": 10,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "STRING SINGLE": {
+      "id": 11,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "IDENTIFIER": {
+      "id": 12,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    }
+  }
+}

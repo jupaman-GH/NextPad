@@ -1,0 +1,64 @@
+{
+  "id": "diff",
+  "name": "DIFF",
+  "origin": "notepadnext",
+  "source": "diff.lua",
+  "lexer": "diff",
+  "extensions": [
+    "diff",
+    "patch"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": ""
+  },
+  "keywords": {},
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMAND": {
+      "id": 2,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "diffHeader"
+    },
+    "HEADER": {
+      "id": 3,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "diffHeader"
+    },
+    "POSITION": {
+      "id": 4,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "diffHeader"
+    },
+    "DELETED": {
+      "id": 5,
+      "fg": "#808040",
+      "bg": "#FFFFFF",
+      "role": "diffRemoved"
+    },
+    "ADDED": {
+      "id": 6,
+      "fg": "#0080FF",
+      "bg": "#FFFFFF",
+      "role": "diffAdded"
+    }
+  }
+}

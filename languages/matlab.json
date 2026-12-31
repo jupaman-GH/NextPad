@@ -1,0 +1,80 @@
+{
+  "id": "matlab",
+  "name": "Matlab",
+  "origin": "notepadnext",
+  "source": "matlab.lua",
+  "lexer": "matlab",
+  "extensions": [
+    "m"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "%",
+    "blockStart": "%{",
+    "blockEnd": "%}"
+  },
+  "keywords": {
+    "0": "break case catch classdef continue else elseif end for function global if otherwise parfor persistent return switch try while"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMAND": {
+      "id": 2,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "NUMBER": {
+      "id": 3,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "INSTRUCTION WORD": {
+      "id": 4,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "STRING": {
+      "id": 5,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "OPERATOR": {
+      "id": 6,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "IDENTIFIER": {
+      "id": 7,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "DOUBLE QUOTE STRING": {
+      "id": 8,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    }
+  }
+}

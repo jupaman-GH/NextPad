@@ -1,0 +1,157 @@
+{
+  "id": "ruby",
+  "name": "Ruby",
+  "origin": "notepadnext",
+  "source": "ruby.lua",
+  "lexer": "ruby",
+  "extensions": [
+    "rb",
+    "rbw"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "#",
+    "blockStart": "=begin",
+    "blockEnd": "=end"
+  },
+  "keywords": {
+    "0": "ARGF ARGV BEGIN END ENV FALSE DATA NIL RUBY_PATCHLEVEL RUBY_PLATFORM RUBY_RELEASE_DATE RUBY_VERSION PLATFORM RELEASE_DATE STDERR STDIN STDOUT TOPLEVEL_BINDING TRUE __ENCODING__ __END__ __FILE__ __LINE__ alias and begin break case class def defined? do else elsif end ensure false for if in module next nil not or redo rescue retry return self super then true undef unless until when while yield"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "ERROR": {
+      "id": 1,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "error"
+    },
+    "COMMENTLINE": {
+      "id": 2,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "POD": {
+      "id": 3,
+      "fg": "#004000",
+      "bg": "#C0FFC0",
+      "role": "comment"
+    },
+    "NUMBER": {
+      "id": 4,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "INSTRUCTION": {
+      "id": 5,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "STRING": {
+      "id": 6,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "CHARACTER": {
+      "id": 7,
+      "fg": "#808000",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "CLASS NAME": {
+      "id": 8,
+      "fg": "#0080C0",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "type"
+    },
+    "DEF NAME": {
+      "id": 9,
+      "fg": "#8080FF",
+      "bg": "#FFFFCC",
+      "bold": true,
+      "role": "function"
+    },
+    "OPERATOR": {
+      "id": 10,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "IDENTIFIER": {
+      "id": 11,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "REGEX": {
+      "id": 12,
+      "fg": "#0080FF",
+      "bg": "#FFFFFF",
+      "role": "regex"
+    },
+    "GLOBAL": {
+      "id": 13,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "variable"
+    },
+    "SYMBOL": {
+      "id": 14,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "constant"
+    },
+    "MODULE NAME": {
+      "id": 15,
+      "fg": "#804000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "namespace"
+    },
+    "INSTANCE VAR": {
+      "id": 16,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "variable"
+    },
+    "CLASS VAR": {
+      "id": 17,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "variable"
+    },
+    "BACKTICKS": {
+      "id": 18,
+      "fg": "#FFFF00",
+      "bg": "#A08080",
+      "role": "string"
+    },
+    "DATA SECTION": {
+      "id": 19,
+      "fg": "#600000",
+      "bg": "#FFF0D8",
+      "role": "annotation"
+    },
+    "STRING Q": {
+      "id": 24,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    }
+  }
+}

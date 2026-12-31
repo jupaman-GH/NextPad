@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>NextPad · prueba de rendimiento del editor</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+      }
+      #host {
+        width: 1200px;
+        height: 760px;
+        overflow: hidden;
+      }
+      #out {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 10;
+        background: #111;
+        color: #0f0;
+        font: 12px monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <pre id="out">RESULTADOS</pre>
+    <div id="host"></div>
+    <script type="module" src="./perf.ts"></script>
+  </body>
+</html>

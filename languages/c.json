@@ -1,0 +1,138 @@
+{
+  "id": "c",
+  "name": "C",
+  "origin": "notepadnext",
+  "source": "c.lua",
+  "lexer": "cpp",
+  "extensions": [
+    "c",
+    "lex"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "//",
+    "blockStart": "/*",
+    "blockEnd": "*/"
+  },
+  "keywords": {
+    "0": "if else switch case default break goto return for while do continue typedef sizeof offsetof alignof _Alignof _Generic _Static_assert and and_eq bitand bitor compl not not_eq or or_eq xor xor_eq NULL",
+    "1": "void struct union enum char short int long double float signed unsigned const static extern auto register volatile restrict _Atomic bool _Bool complex _Complex imaginary _Imaginary inline noreturn _Noreturn alignas _Alignas thread_local _Thread_local uint8_t uint16_t uint32_t uint64_t int8_t int16_t int32_t int64_t uint_least8_t uint_least16_t uint_least32_t uint_least64_t int_least8_t int_least16_t int_least32_t int_least64_t uint_fast8_t uint_fast16_t uint_fast32_t uint_fast64_t int_fast8_t int_fast16_t int_fast32_t int_fast64_t uintptr_t intptr_t uintmax_t intmax_t ptrdiff_t max_align_t div_t ldiv_t lldiv_t imaxdiv_t size_t time_t clock_t wchar_t char16_t char32_t sig_atomic_t FILE"
+  },
+  "styles": {
+    "PREPROCESSOR": {
+      "id": 9,
+      "fg": "#804000",
+      "bg": "#FFFFFF",
+      "role": "preprocessor"
+    },
+    "DEFAULT": {
+      "id": 11,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "INSTRUCTION WORD": {
+      "id": 5,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "TYPE WORD": {
+      "id": 16,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "type"
+    },
+    "NUMBER": {
+      "id": 4,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "STRING": {
+      "id": 6,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "CHARACTER": {
+      "id": 7,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "OPERATOR": {
+      "id": 10,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "VERBATIM": {
+      "id": 13,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "verbatim"
+    },
+    "REGEX": {
+      "id": 14,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "regex"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT LINE": {
+      "id": 2,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT DOC": {
+      "id": 3,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "COMMENT LINE DOC": {
+      "id": 15,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "COMMENT DOC KEYWORD": {
+      "id": 17,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "commentDoc"
+    },
+    "COMMENT DOC KEYWORD ERROR": {
+      "id": 18,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "PREPROCESSOR COMMENT": {
+      "id": 23,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "PREPROCESSOR COMMENT DOC": {
+      "id": 24,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    }
+  }
+}

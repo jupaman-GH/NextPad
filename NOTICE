@@ -1,0 +1,22 @@
+NextPad
+Copyright 2026 NextPad contributors
+Licencia: GPL-3.0-or-later (ver LICENSE)
+
+Este programa es software libre: se puede redistribuir y/o modificar bajo los
+términos de la Licencia Pública General de GNU versión 3 o posterior.
+
+Avisos de terceros
+------------------
+
+- Las definiciones de lenguajes de `languages/*.json` se extrajeron de los
+  scripts Lua de NotepadNext (https://github.com/dail8859/NotepadNext),
+  Copyright (c) NotepadNext contributors, bajo GPL-3.0. Los colores, palabras
+  clave, extensiones y estilos derivan de esos archivos.
+- NotepadNext usa Scintilla y Lexilla (https://www.scintilla.org/), bajo la
+  licencia histórica de Scintilla (permisiva, compatible con GPL). NextPad no
+  incluye su código; solo conserva los nombres de estilos y roles derivados.
+- CodeMirror 6 y los paquetes `@codemirror/*` (https://codemirror.net/),
+  Copyright (c) Marijn Haverbeke y colaboradores, licencia MIT.
+- Lezer y `@lezer/*` (https://lezer.codemirror.net/), licencia MIT.
+- React, React DOM y Tauri, licencias MIT / Apache-2.0 según cada proyecto.
+- Iconos y textos propios de NextPad: GPL-3.0-or-later.

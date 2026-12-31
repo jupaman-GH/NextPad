@@ -1,0 +1,59 @@
+{
+  "id": "tex",
+  "name": "TeX",
+  "origin": "notepadnext",
+  "source": "tex.lua",
+  "lexer": "tex",
+  "extensions": [
+    "tex"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "%"
+  },
+  "keywords": {},
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "SPECIAL": {
+      "id": 1,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "annotation"
+    },
+    "GROUP": {
+      "id": 2,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "punctuation"
+    },
+    "SYMBOL": {
+      "id": 3,
+      "fg": "#800000",
+      "bg": "#FFFFFF",
+      "role": "constant"
+    },
+    "COMMAND": {
+      "id": 4,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "TEXT": {
+      "id": 5,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    }
+  }
+}

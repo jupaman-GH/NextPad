@@ -1,0 +1,22 @@
+{
+  "id": "jsonl",
+  "name": "JSON Lines",
+  "origin": "nextpad",
+  "lexer": "json",
+  "extensions": ["jsonl", "ndjson"],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 2,
+  "useTabs": false,
+  "comments": { "line": "//" },
+  "keywords": { "0": "true false null" },
+  "styles": {
+    "DEFAULT": { "id": 0, "role": "default", "fg": "#000000" },
+    "PROPERTYNAME": { "id": 1, "role": "attribute", "fg": "#0000FF" },
+    "STRING": { "id": 2, "role": "string", "fg": "#808080" },
+    "NUMBER": { "id": 3, "role": "number", "fg": "#FF8000" },
+    "KEYWORD": { "id": 4, "role": "keyword", "fg": "#0000FF", "bold": true },
+    "OPERATOR": { "id": 5, "role": "operator", "fg": "#000080" },
+    "COMMENT": { "id": 6, "role": "comment", "fg": "#008000" }
+  }
+}

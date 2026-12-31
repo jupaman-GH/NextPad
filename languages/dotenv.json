@@ -1,0 +1,21 @@
+{
+  "id": "dotenv",
+  "name": ".env",
+  "origin": "nextpad",
+  "lexer": "dotenv",
+  "extensions": ["env"],
+  "filenames": [".env"],
+  "firstLine": [],
+  "tabSize": 2,
+  "useTabs": false,
+  "comments": { "line": "#" },
+  "keywords": { "0": "export unset set" },
+  "styles": {
+    "DEFAULT": { "id": 0, "role": "default", "fg": "#000000" },
+    "KEY": { "id": 1, "role": "property", "fg": "#0000FF" },
+    "VALUE": { "id": 2, "role": "string", "fg": "#808080" },
+    "KEYWORD": { "id": 3, "role": "keyword", "fg": "#0000FF", "bold": true },
+    "COMMENT": { "id": 4, "role": "comment", "fg": "#008000" },
+    "OPERATOR": { "id": 5, "role": "operator", "fg": "#000080" }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "haskell",
+  "name": "Haskell",
+  "origin": "notepadnext",
+  "source": "haskell.lua",
+  "lexer": "haskell",
+  "extensions": [
+    "hs",
+    "lhs",
+    "las"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "--",
+    "blockStart": "{-",
+    "blockEnd": "-}"
+  },
+  "keywords": {
+    "0": "as case class data default deriving do else hiding if import in infix infixl infixr instance let module newtype of proc qualified rec then type where _"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "IDENTIFIER": {
+      "id": 1,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "KEYWORD": {
+      "id": 2,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "NUMBER": {
+      "id": 3,
+      "fg": "#800080",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "STRING": {
+      "id": 4,
+      "fg": "#CA6500",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "CHARACTER": {
+      "id": 5,
+      "fg": "#CA6500",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "CLASS": {
+      "id": 6,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "attribute"
+    },
+    "MODULE": {
+      "id": 7,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "namespace"
+    },
+    "CAPITAL": {
+      "id": 8,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "type"
+    },
+    "DATA": {
+      "id": 9,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "IMPORT": {
+      "id": 10,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "OPERATOR": {
+      "id": 11,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "role": "operator"
+    },
+    "INSTANCE": {
+      "id": 12,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "variable"
+    },
+    "COMMENTLINE": {
+      "id": 13,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENTBLOCK": {
+      "id": 14,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENTBLOCK2": {
+      "id": 15,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENTBLOCK3": {
+      "id": 16,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    }
+  }
+}

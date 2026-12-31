@@ -1,0 +1,122 @@
+{
+  "id": "nimrod",
+  "name": "Nimrod",
+  "origin": "notepadnext",
+  "source": "nimrod.lua",
+  "lexer": "nimrod",
+  "extensions": [
+    "nim"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "!"
+  },
+  "keywords": {
+    "0": "addr and as asm block break case cast const continue converter discard div elif else end enum except exception finally for from generic if implies import in include is isnot iterator lambda macro method mod nil not notin object of or out proc ptr raise ref return shl shr template try tuple type var when where while with without xor yield"
+  },
+  "styles": {
+    "WHITE SPACE": {
+      "id": 0,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#007F00",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "NUMBER": {
+      "id": 2,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "STRING": {
+      "id": 3,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "SINGLE QUOTED STRING": {
+      "id": 4,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "KEYWORD": {
+      "id": 5,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "TRIPLE QUOTES": {
+      "id": 6,
+      "fg": "#7F0000",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "TRIPLE DOUBLE QUOTES": {
+      "id": 7,
+      "fg": "#7F0000",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "CLASS NAME DEFINITION": {
+      "id": 8,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "type"
+    },
+    "FUNCTION OR METHOD NAME DEFINITION": {
+      "id": 9,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "function"
+    },
+    "OPERATORS": {
+      "id": 10,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "IDENTIFIERS": {
+      "id": 11,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT-BLOCKS": {
+      "id": 12,
+      "fg": "#7F7F7F",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "END OF LINE WHERE STRING IS NOT CLOSED": {
+      "id": 13,
+      "fg": "#000000",
+      "bg": "#E0C0E0",
+      "role": "error"
+    },
+    "HIGHLIGHTED IDENTIFIERS": {
+      "id": 14,
+      "fg": "#407090",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "DECORATORS": {
+      "id": 15,
+      "fg": "#805000",
+      "bg": "#FFFFFF",
+      "role": "decorator"
+    }
+  }
+}

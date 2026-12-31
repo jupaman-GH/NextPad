@@ -1,0 +1,115 @@
+{
+  "id": "purebasic",
+  "name": "PureBasic",
+  "origin": "notepadnext",
+  "source": "purebasic.lua",
+  "lexer": "purebasic",
+  "extensions": [
+    "pb"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": ";"
+  },
+  "keywords": {
+    "0": "and break case continue data datasection declare declarecdll declaredll default deftype dim else elseif end enddatasection endenumeration endif endinterface endprocedure endselect endstructure endstructureunion enumeration extends fakereturn for foreach forever global gosub goto if includebinary includefile includepath interface newlist next or procedure procedurecdll proceduredll procedurereturn protected read repeat restore return select shared static step structure structureunion to until wend while xincludefile",
+    "1": "compilercase compilerdefault compilerelse compilerendif compilerendselect compilerif compilerselect",
+    "2": "None",
+    "3": "None"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#007F00",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "NUMBER": {
+      "id": 2,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "KEYWORD1": {
+      "id": 3,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "STRING": {
+      "id": 4,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "OPERATOR": {
+      "id": 6,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "operator"
+    },
+    "IDENTIFIER": {
+      "id": 7,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "KEYWORD2": {
+      "id": 10,
+      "fg": "#7F7F00",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "KEYWORD3": {
+      "id": 11,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "KEYWORD4": {
+      "id": 12,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "CONSTANT": {
+      "id": 13,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "constant"
+    },
+    "LABEL": {
+      "id": 15,
+      "fg": "#7F7F00",
+      "bg": "#FFFFFF",
+      "role": "annotation"
+    },
+    "ERROR": {
+      "id": 16,
+      "fg": "#FFFF00",
+      "bg": "#FF0000",
+      "role": "error"
+    },
+    "HEXNUMBER": {
+      "id": 17,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "BINNUMBER": {
+      "id": 18,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "number"
+    }
+  }
+}

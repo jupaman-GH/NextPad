@@ -1,0 +1,22 @@
+{
+  "id": "editorconfig",
+  "name": "EditorConfig",
+  "origin": "nextpad",
+  "lexer": "editorconfig",
+  "extensions": ["editorconfig"],
+  "filenames": [".editorconfig"],
+  "firstLine": [],
+  "tabSize": 2,
+  "useTabs": false,
+  "comments": { "line": "#" },
+  "keywords": { "0": "root" },
+  "styles": {
+    "DEFAULT": { "id": 0, "role": "default", "fg": "#000000" },
+    "HEADING": { "id": 1, "role": "heading", "fg": "#8000FF", "bold": true },
+    "KEY": { "id": 2, "role": "property", "fg": "#0000FF" },
+    "VALUE": { "id": 3, "role": "string", "fg": "#808080" },
+    "KEYWORD": { "id": 4, "role": "keyword", "fg": "#0000FF", "bold": true },
+    "COMMENT": { "id": 5, "role": "comment", "fg": "#008000" },
+    "OPERATOR": { "id": 6, "role": "operator", "fg": "#000080" }
+  }
+}

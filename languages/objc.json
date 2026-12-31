@@ -1,0 +1,141 @@
+{
+  "id": "objc",
+  "name": "Objective-C",
+  "origin": "notepadnext",
+  "source": "objc.lua",
+  "lexer": "objc",
+  "extensions": [
+    "mm"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "//",
+    "blockStart": "/*",
+    "blockEnd": "*/"
+  },
+  "keywords": {
+    "0": "if else switch case default break goto return for while do continue typedef sizeof NULL self super nil NIL",
+    "1": "interface implementation protocol end private protected public class selector encode defs",
+    "2": "void struct union enum char short int long double float signed unsigned const static extern auto register volatile id Class SEL IMP BOOL",
+    "3": "oneway in out inout bycopy byref"
+  },
+  "styles": {
+    "DIRECTIVE": {
+      "id": 19,
+      "fg": "#A001D6",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "DEFAULT": {
+      "id": 11,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "QUALIFIER": {
+      "id": 20,
+      "fg": "#95004A",
+      "bg": "#FFFFFF",
+      "role": "type"
+    },
+    "PREPROCESSOR": {
+      "id": 9,
+      "fg": "#804000",
+      "bg": "#FFFFFF",
+      "role": "preprocessor"
+    },
+    "INSTRUCTION WORD": {
+      "id": 5,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "TYPE WORD": {
+      "id": 16,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "type"
+    },
+    "NUMBER": {
+      "id": 4,
+      "fg": "#FF8000",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "STRING": {
+      "id": 6,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "CHARACTER": {
+      "id": 7,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "OPERATOR": {
+      "id": 10,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    },
+    "VERBATIM": {
+      "id": 13,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "verbatim"
+    },
+    "REGEX": {
+      "id": 14,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "regex"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT LINE": {
+      "id": 2,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT DOC": {
+      "id": 3,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "COMMENT LINE DOC": {
+      "id": 15,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    },
+    "COMMENT DOC KEYWORD": {
+      "id": 17,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "commentDoc"
+    },
+    "COMMENT DOC KEYWORD ERROR": {
+      "id": 18,
+      "fg": "#008080",
+      "bg": "#FFFFFF",
+      "role": "commentDoc"
+    }
+  }
+}

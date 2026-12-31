@@ -1,0 +1,167 @@
+{
+  "id": "visualprolog",
+  "name": "Visual Prolog",
+  "origin": "notepadnext",
+  "source": "visualprolog.lua",
+  "lexer": "visualprolog",
+  "extensions": [
+    "pro",
+    "cl",
+    "i",
+    "pack",
+    "ph"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "%"
+  },
+  "keywords": {
+    "0": "goal namespace interface class implement open inherits supports resolve delegate monitor constants domains predicates constructors properties clauses facts",
+    "1": "guard language stdcall apicall c thiscall prolog digits if then elseif else foreach do try catch finally erroneous failure procedure determ multi nondeterm anyflow and or externally from div mod rem quot in orelse otherwise",
+    "2": "include bininclude requires orrequires if then else elseif endif error message export externally options",
+    "3": "short detail end exception withdomain"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "MAJOR": {
+      "id": 1,
+      "fg": "#808000",
+      "bg": "#FFFFFF",
+      "role": "type"
+    },
+    "MINOR": {
+      "id": 2,
+      "fg": "#333399",
+      "bg": "#FFFFFF",
+      "role": "type"
+    },
+    "DIRECTIVE": {
+      "id": 3,
+      "fg": "#800080",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "COMMENT BLOCK": {
+      "id": 4,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT LINE": {
+      "id": 5,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT KEY": {
+      "id": 6,
+      "fg": "#8050A0",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT KEY ERROR": {
+      "id": 7,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "error"
+    },
+    "IDENTIFIER": {
+      "id": 8,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "VARIABLE": {
+      "id": 9,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "variable"
+    },
+    "ANONYMOUS": {
+      "id": 10,
+      "fg": "#A0A0C0",
+      "bg": "#FFFFFF",
+      "role": "variable"
+    },
+    "NUMBER": {
+      "id": 11,
+      "fg": "#0000C0",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "OPERATOR": {
+      "id": 12,
+      "fg": "#A00000",
+      "bg": "#FFFFFF",
+      "role": "operator"
+    },
+    "CHARACTER": {
+      "id": 13,
+      "fg": "#800000",
+      "bg": "#FFFFFF",
+      "role": "character"
+    },
+    "CHARACTER TOO MANY": {
+      "id": 14,
+      "fg": "#800000",
+      "bg": "#FFFFFF",
+      "role": "error"
+    },
+    "CHARACTER ESCAPE ERROR": {
+      "id": 15,
+      "fg": "#800000",
+      "bg": "#FFFFFF",
+      "role": "error"
+    },
+    "STRING": {
+      "id": 16,
+      "fg": "#3898B2",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "STRING ESCAPE": {
+      "id": 17,
+      "fg": "#FF8040",
+      "bg": "#FFFFFF",
+      "role": "stringEscape"
+    },
+    "STRING ESCAPE ERROR": {
+      "id": 18,
+      "fg": "#FF0000",
+      "bg": "#FFFFFF",
+      "role": "error"
+    },
+    "STRING EOL OPEN": {
+      "id": 19,
+      "fg": "#FFFFFF",
+      "bg": "#FF4040",
+      "role": "error"
+    },
+    "STRING VERBATIM": {
+      "id": 20,
+      "fg": "#8064A2",
+      "bg": "#FFFFFF",
+      "role": "verbatim"
+    },
+    "STRING VERBATIM SPECIAL": {
+      "id": 21,
+      "fg": "#800040",
+      "bg": "#FFFFFF",
+      "role": "stringEscape"
+    },
+    "STRING VERBATIM EOL": {
+      "id": 22,
+      "fg": "#FFFFFF",
+      "bg": "#FF8000",
+      "role": "verbatim"
+    }
+  }
+}

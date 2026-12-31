@@ -1,0 +1,117 @@
+{
+  "id": "freebasic",
+  "name": "FreeBasic",
+  "origin": "notepadnext",
+  "source": "freebasic.lua",
+  "lexer": "freebasic",
+  "extensions": [
+    "bas",
+    "bi"
+  ],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "'"
+  },
+  "keywords": {
+    "0": "append as asc asin asm atan2 atn beep bin binary bit bitreset bitset bload bsave byref byte byval call callocate case cbyte cdbl cdecl chain chdir chr cint circle clear clng clngint close cls color command common cons const continue cos cshort csign csng csrlin cubyte cuint culngint cunsg curdir cushort custom cvd cvi cvl cvlongint cvs cvshort data date deallocate declare defbyte defdbl defined defint deflng deflngint defshort defsng defstr defubyte defuint defulngint defushort dim dir do double draw dylibload dylibsymbol else elseif end enum environ environ$ eof eqv erase err error exec exepath exit exp export extern field fix flip for fre freefile function get getjoystick getkey getmouse gosub goto hex hibyte hiword if iif imagecreate imagedestroy imp inkey inp input instr int integer is kill lbound lcase left len let lib line lobyte loc local locate lock lof log long longint loop loword lset ltrim mid mkd mkdir mki mkl mklongint mks mkshort mod multikey mutexcreate mutexdestroy mutexlock mutexunlock name next not oct on once open option or out output overload paint palette pascal pcopy peek peeki peeks pipe pmap point pointer poke pokei pokes pos preserve preset print private procptr pset ptr public put random randomize read reallocate redim rem reset restore resume resume next return rgb rgba right rmdir rnd rset rtrim run sadd screen screencopy screeninfo screenlock screenptr screenres screenset screensync screenunlock seek statement seek function selectcase setdate setenviron setmouse settime sgn shared shell shl short shr sin single sizeof sleep space spc sqr static stdcall step stop str string string strptr sub swap system tab tan then threadcreate threadwait time time timer to trans trim type ubound ubyte ucase uinteger ulongint union unlock unsigned until ushort using va_arg va_first va_next val val64 valint varptr view viewprint wait wend while width window windowtitle with write xor zstring",
+    "1": "#define #dynamic #else #endif #error #if #ifdef #ifndef #inclib #include #print #static #undef",
+    "2": "None",
+    "3": "None"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT": {
+      "id": 1,
+      "fg": "#007F00",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "NUMBER": {
+      "id": 2,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "KEYWORD1": {
+      "id": 3,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "STRING": {
+      "id": 4,
+      "fg": "#7F007F",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "PREPROCESSOR": {
+      "id": 5,
+      "fg": "#7F7F00",
+      "bg": "#FFFFFF",
+      "role": "preprocessor"
+    },
+    "OPERATOR": {
+      "id": 6,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "operator"
+    },
+    "IDENTIFIER": {
+      "id": 7,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "KEYWORD2": {
+      "id": 10,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "KEYWORD3": {
+      "id": 11,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "KEYWORD4": {
+      "id": 12,
+      "fg": "#00007F",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "LABEL": {
+      "id": 15,
+      "fg": "#7F7F00",
+      "bg": "#FFFFFF",
+      "role": "annotation"
+    },
+    "ERROR": {
+      "id": 16,
+      "fg": "#FFFF00",
+      "bg": "#FF0000",
+      "role": "error"
+    },
+    "HEXNUMBER": {
+      "id": 17,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "number"
+    },
+    "BINNUMBER": {
+      "id": 18,
+      "fg": "#007F7F",
+      "bg": "#FFFFFF",
+      "role": "number"
+    }
+  }
+}

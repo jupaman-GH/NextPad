@@ -1,0 +1,87 @@
+{
+  "id": "gui4cli",
+  "name": "GUI4CLI",
+  "origin": "notepadnext",
+  "source": "gui4cli.lua",
+  "lexer": "gui4cli",
+  "extensions": [],
+  "filenames": [],
+  "firstLine": [],
+  "tabSize": 4,
+  "useTabs": true,
+  "comments": {
+    "line": "//"
+  },
+  "keywords": {
+    "0": "None",
+    "1": "None",
+    "2": "None",
+    "3": "None",
+    "4": "None"
+  },
+  "styles": {
+    "DEFAULT": {
+      "id": 0,
+      "fg": "#000000",
+      "bg": "#FFFFFF",
+      "role": "default"
+    },
+    "COMMENT LINE": {
+      "id": 1,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "COMMENT": {
+      "id": 2,
+      "fg": "#008000",
+      "bg": "#FFFFFF",
+      "role": "comment"
+    },
+    "GLOBAL": {
+      "id": 5,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "variable"
+    },
+    "EVENT": {
+      "id": 5,
+      "fg": "#0000FF",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "keyword"
+    },
+    "ATTRIBUTE": {
+      "id": 16,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "attribute"
+    },
+    "CONTROL": {
+      "id": 16,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "COMMAND": {
+      "id": 16,
+      "fg": "#8000FF",
+      "bg": "#FFFFFF",
+      "role": "keyword"
+    },
+    "STRING": {
+      "id": 6,
+      "fg": "#808080",
+      "bg": "#FFFFFF",
+      "role": "string"
+    },
+    "OPERATOR": {
+      "id": 10,
+      "fg": "#000080",
+      "bg": "#FFFFFF",
+      "bold": true,
+      "role": "operator"
+    }
+  }
+}
