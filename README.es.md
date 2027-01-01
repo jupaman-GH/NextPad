@@ -16,6 +16,16 @@ Este repositorio es la versión propia de NextPad. Toma como referencia funciona
 - Pruebas Rust y Vitest.
 - Barra de accesos rápidos, panel lateral persistente y actualización automática desde GitHub Releases.
 
+## Capturas
+
+Formato de código y detección de lenguaje:
+
+![Formato de código y detección de lenguaje](assets/screenshot-code-format.png)
+
+Editor de temas con material acrílico:
+
+![Editor de temas](assets/screenshot-theme-editor.png)
+
 ## Instalación y actualizaciones
 
 Descarga `NextPad_0.8.0_x64-setup.exe` en [Releases](https://github.com/jupaman-GH/NextPad/releases). La app comprueba al iniciar si hay una versión nueva y la instala en modo pasivo con barra de progreso. Para firmar una compilación nueva se necesita la clave privada del actualizador (`TAURI_SIGNING_PRIVATE_KEY`); no se guarda en el repositorio.

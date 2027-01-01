@@ -16,6 +16,16 @@ This repository is the own version of NextPad. It takes the NotepadNext fork (C+
 - Rust and Vitest tests.
 - Quick access toolbar, persistent side panel and automatic update from GitHub Releases.
 
+## Screenshots
+
+Code format and language detection:
+
+![Code format and language detection](assets/screenshot-code-format.png)
+
+Theme editor with acrylic material:
+
+![Theme editor](assets/screenshot-theme-editor.png)
+
 ## Install and updates
 
 Download `NextPad_0.8.0_x64-setup.exe` from [Releases](https://github.com/jupaman-GH/NextPad/releases). The app checks for a new version at start and installs it in passive mode with a progress bar. To sign a new build, you need the updater private key (`TAURI_SIGNING_PRIVATE_KEY`); it is not stored in the repository.
