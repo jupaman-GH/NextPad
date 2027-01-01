@@ -6,7 +6,7 @@ Desktop notepad and code editor for Windows, built with **Tauri 2 + React 19 + T
 
 This repository is the own version of NextPad. It takes the NotepadNext fork (C++/Qt) as a functional reference and follows the migration plan in [`PLAN.md`](PLAN.md).
 
-## Current status: version 0.8.0
+## Current status: version 1.0.2
 
 - Tauri 2 + React 19 + TypeScript + Vite skeleton.
 - Rust core `crates/nextpad-core`: read and save files with UTF-8/UTF-16, BOM, line endings and atomic save.
@@ -28,7 +28,7 @@ Theme editor with acrylic material:
 
 ## Install and updates
 
-Download `NextPad_0.8.0_x64-setup.exe` from [Releases](https://github.com/jupaman-GH/NextPad/releases). The app checks for a new version at start and installs it in passive mode with a progress bar. To sign a new build, you need the updater private key (`TAURI_SIGNING_PRIVATE_KEY`); it is not stored in the repository.
+Download `NextPad_1.0.2_x64-setup.exe` from [Releases](https://github.com/jupaman-GH/NextPad/releases). The app checks for a new version at start and installs it in passive mode with a progress bar. To sign a new build, you need the updater private key (`TAURI_SIGNING_PRIVATE_KEY`); it is not stored in the repository.
 
 ## Requirements
 
